@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Örümcek Temizlik Robotu · Rehber</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light dark; --bg: #f6f5f1; --fg: #1d1f22; --mut: #5d6168; --card: #ffffff; --line: #dedbd3; --acc: #b5502c; }
+@media (prefers-color-scheme: dark) { :root { --bg: #15171a; --fg: #e8e6e1; --mut: #a2a6ad; --card: #1e2125; --line: #30343a; --acc: #e0794f; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.8rem; margin: 0 0 6px; }
+.lead { color: var(--mut); margin: 0 0 20px; max-width: 70ch; }
+.top { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+.top a, a.doc { display: inline-block; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); text-decoration: none; }
+.top a:hover, a.doc:hover { border-color: var(--acc); }
+.st { border-top: 1px solid var(--line); padding: 18px 0 8px; }
+.st h2 { font-size: 1.2rem; margin: 0 0 8px; }
+.st h2 span { color: var(--acc); font-size: .85rem; letter-spacing: .04em; margin-right: 6px; }
+.figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 8px 0 12px; }
+.fig { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; color: var(--fg); text-decoration: none; }
+.fig:hover { border-color: var(--acc); }
+.fig .im { overflow: hidden; aspect-ratio: 16 / 10; background: #1b1d21; }
+.fig img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.fig.q img { object-fit: cover; object-position: 50% 0; transform: scale(1.9); transform-origin: 50% 12%; background: none; }
+.fig span { display: block; padding: 8px 10px; font-size: .9rem; color: var(--mut); }
+footer { color: var(--mut); font-size: .85rem; margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Örümcek Temizlik Robotu</h1>
+<p class="lead">Evde kendi temizlik robotunu yapman için adım adım rehber. Her aşamada bir rehber ve etkileşimli 3B model var. Bir resme tıkla: 3B model açılır. Modeli parmağınla veya fareyle döndür. <b>Ayır</b> düğmesi parçaları ayırır. Bir parçaya tıkla: alttaki kart ne işe yaradığını ve nasıl yapıldığını gösterir.</p>
+<nav class="top">
+  <a href="docs/00-baslamadan-once.html">Başlamadan önce</a>
+  <a href="docs/02-malzeme-listesi.html">Alışveriş listesi</a>
+  <a href="docs/03-guvenlik.html">Güvenlik</a>
+  <a href="https://github.com/kaansavukduran/temizrobot">Kaynak kod</a>
+</nav>
+<section class="st" id="a0">
+  <h2><span>AŞAMA 0</span> Başlamadan önce</h2>
+  <p><a class="doc" href="docs/00-baslamadan-once.html">Rehberi aç</a></p>
+  
+</section>
+<section class="st" id="a1">
+  <h2><span>AŞAMA 1</span> Robotun anatomisi</h2>
+  <p><a class="doc" href="docs/01-robot-anatomisi.html">Rehberi aç</a></p>
+  <div class="figs"><a class="fig q" href="visuals/01-robot-3b.html"><div class="im"><img loading="lazy" src="visuals/png/01-robot-3b.png" alt="Bütün robot, 3B. Parçala ve parçaya tıkla."></div><span>Bütün robot, 3B. Parçala ve parçaya tıkla.</span></a><a class="fig" href="visuals/01-robot-anatomisi.html"><div class="im"><img loading="lazy" src="visuals/png/01-robot-anatomisi.png" alt="Patlatılmış izometrik figür."></div><span>Patlatılmış izometrik figür.</span></a><a class="fig" href="visuals/01-blok-sema.html"><div class="im"><img loading="lazy" src="visuals/png/01-blok-sema.png" alt="Güç ve sinyal blok şeması."></div><span>Güç ve sinyal blok şeması.</span></a></div>
+</section>
+<section class="st" id="a2">
+  <h2><span>AŞAMA 2</span> Malzeme ve alet listesi</h2>
+  <p><a class="doc" href="docs/02-malzeme-listesi.html">Rehberi aç</a></p>
+  
+</section>
+<section class="st" id="a3">
+  <h2><span>AŞAMA 3</span> Güvenlik ve çalışma alanı</h2>
+  <p><a class="doc" href="docs/03-guvenlik.html">Rehberi aç</a></p>
+  
+</section>
+<section class="st" id="a4">
+  <h2><span>AŞAMA 4</span> Lehim dersi</h2>
+  <p><a class="doc" href="docs/04-lehim-dersi.html">Rehberi aç</a></p>
+  <div class="figs"><a class="fig q" href="visuals/04-lehim-noktasi-3b.html"><div class="im"><img loading="lazy" src="visuals/png/04-lehim-noktasi-3b.png" alt="Lehim noktası, 3B."></div><span>Lehim noktası, 3B.</span></a><a class="fig q" href="visuals/04-lehim-kalite-3b.html"><div class="im"><img loading="lazy" src="visuals/png/04-lehim-kalite-3b.png" alt="İyi ve kötü lehim, 3B."></div><span>İyi ve kötü lehim, 3B.</span></a><a class="fig q" href="visuals/04-kablo-ekleme-3b.html"><div class="im"><img loading="lazy" src="visuals/png/04-kablo-ekleme-3b.png" alt="Kablo ekleme, 3B."></div><span>Kablo ekleme, 3B.</span></a></div>
+</section>
+<section class="st" id="a5">
+  <h2><span>AŞAMA 5</span> Multimetre ve ilk program</h2>
+  <p><a class="doc" href="docs/05-multimetre-ve-ilk-program.html">Rehberi aç</a></p>
+  <div class="figs"><a class="fig q" href="visuals/05-multimetre-3b.html"><div class="im"><img loading="lazy" src="visuals/png/05-multimetre-3b.png" alt="Multimetre ile ölçüm, 3B."></div><span>Multimetre ile ölçüm, 3B.</span></a></div>
+</section>
+<section class="st" id="a6">
+  <h2><span>AŞAMA 6</span> Güç sistemi</h2>
+  <p><a class="doc" href="docs/06-guc-sistemi.html">Rehberi aç</a></p>
+  <div class="figs"><a class="fig q" href="visuals/06-guc-sistemi-3b.html"><div class="im"><img loading="lazy" src="visuals/png/06-guc-sistemi.png" alt="Güç kartı ve kablo yolu, 3B."></div><span>Güç kartı ve kablo yolu, 3B.</span></a></div>
+</section>
+<section class="st" id="a7">
+  <h2><span>AŞAMA 7</span> Tekerlek motorları</h2>
+  <p><a class="doc" href="docs/07-motorlar.html">Rehberi aç</a></p>
+  <div class="figs"><a class="fig q" href="visuals/07-motorlar-3b.html"><div class="im"><img loading="lazy" src="visuals/png/07-motorlar.png" alt="Kontrol kartı ve motorlar, 3B."></div><span>Kontrol kartı ve motorlar, 3B.</span></a></div>
+</section>
+<section class="st" id="a8">
+  <h2><span>AŞAMA 8</span> Enkoder ve düz gitme</h2>
+  <p><a class="doc" href="docs/08-enkoder.html">Rehberi aç</a></p>
+  <div class="figs"><a class="fig q" href="visuals/08-enkoder-3b.html"><div class="im"><img loading="lazy" src="visuals/png/08-enkoder.png" alt="Enkoder kabloları, 3B."></div><span>Enkoder kabloları, 3B.</span></a></div>
+</section>
+<section class="st" id="a9">
+  <h2><span>AŞAMA 9</span> Mesafe sensörleri</h2>
+  <p><a class="doc" href="docs/09-mesafe-sensorleri.html">Rehberi aç</a></p>
+  <div class="figs"><a class="fig q" href="visuals/09-mesafe-sensorleri-3b.html"><div class="im"><img loading="lazy" src="visuals/png/09-mesafe-sensorleri.png" alt="Üç mesafe sensörü, 3B."></div><span>Üç mesafe sensörü, 3B.</span></a></div>
+</section>
+<section class="st" id="a10">
+  <h2><span>AŞAMA 10</span> Uçurum sensörü ve tampon</h2>
+  <p><a class="doc" href="docs/10-ucurum-ve-tampon.html">Rehberi aç</a></p>
+  <div class="figs"><a class="fig q" href="visuals/10-ucurum-ve-tampon-3b.html"><div class="im"><img loading="lazy" src="visuals/png/10-ucurum-ve-tampon.png" alt="Uçurum sensörleri ve tampon switch'leri, 3B."></div><span>Uçurum sensörleri ve tampon switch'leri, 3B.</span></a></div>
+</section>
+<section class="st" id="a11">
+  <h2><span>AŞAMA 11</span> Pil ölçümü</h2>
+  <p><a class="doc" href="docs/11-pil-olcumu.html">Rehberi aç</a></p>
+  <div class="figs"><a class="fig q" href="visuals/11-pil-olcumu-3b.html"><div class="im"><img loading="lazy" src="visuals/png/11-pil-olcumu.png" alt="Pil voltaj bölücüsü, 3B."></div><span>Pil voltaj bölücüsü, 3B.</span></a></div>
+</section>
+<section class="st" id="a12">
+  <h2><span>AŞAMA 12</span> Fan ve yan fırça</h2>
+  <p><a class="doc" href="docs/12-fan-ve-firca.html">Rehberi aç</a></p>
+  <div class="figs"><a class="fig q" href="visuals/12-fan-ve-firca-3b.html"><div class="im"><img loading="lazy" src="visuals/png/12-fan-ve-firca-3b.png" alt="MOSFET kanalları, fan ve fırça, 3B."></div><span>MOSFET kanalları, fan ve fırça, 3B.</span></a></div>
+</section>
+<footer>Bu sayfa <code>node site/src/build-index.mjs</code> komutuyla üretilir. Elle düzenleme.</footer>
+</main>
+</body>
+</html>
