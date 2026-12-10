@@ -159,7 +159,10 @@ site/              GitHub Pages
 ## 6. Dosya adları
 
 - Rehber: `docs/NN-kisa-ad.md`. NN aşama numarasıdır. Türkçe karakter yerine ASCII kullan (`guc`, `ucurum`).
-- Figür: `visuals/NN-kisa-ad.svg` veya `.html`. Rehberdeki adım bu figüre link verir.
+- Figür: `visuals/NN-kisa-ad.html` (açık tema) ve `visuals/NN-kisa-ad-koyu.html`. Rehberdeki adım bu figüre link verir. GitHub önizlemesi için `visuals/png/NN-kisa-ad.png` ekle.
+- Figür kaynağı: `visuals/src/build-*.mjs`. Çizim kiti: `visuals/kit/` (anatomy kiti, MIT).
+- Parça adı, adet ve görev için tek kaynak: `visuals/src/parts.mjs`. Ad değişirse `node visuals/src/check-codes.mjs` çalıştır.
+- Figür bitmeden önce anatomy skill çizgi ucu denetimi (`scripts/lines.mjs`) 0 hata vermeli.
 - Test programı: her klasör kendi `platformio.ini` dosyasını taşır.
 
 ## 7. Aşama sonu kontrol listesi
