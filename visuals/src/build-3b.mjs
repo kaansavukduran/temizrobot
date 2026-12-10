@@ -181,6 +181,7 @@ window.__audit = {
   ...[
     { n: 7, file: "07-motorlar-3b.html", doc: "07-motorlar.md", title: "Kontrol kartı ve tekerlek motorları", aria: "ESP32, TB6612 motor sürücü, iki N20 motor ve test standının parçalanabilir 3B modeli", readout: "P01–P04 · P23–P28 · P30", runHint: "7.5'te <b>Adımları oynat</b> tekerleklerin test sırasını oynatır.", colors: "Kırmızı = artı, siyah = eksi (GND), sarı = PWM (hız), mavi ve yeşil = yön, turuncu = 3V3.", extraAllow: [] },
     { n: 8, file: "08-enkoder-3b.html", doc: "08-enkoder.md", title: "Enkoderler ve düz gitme", aria: "Kontrol kartı, iki N20 motorun enkoder kabloları ve 10 kΩ çekme dirençlerinin parçalanabilir 3B modeli", readout: "P01–P04 · P22–P28 · P30", runHint: "8.4–8.5'te <b>Adımları oynat</b> tekerlekleri döndürür ve enkoder darbelerini sayar.", colors: "Turuncu = 3V3, siyah = GND, beyaz = enkoder A sinyali.", extraAllow: [["P22", "P25"], ["P28-3", "P22"]] },
+    { n: 9, file: "09-mesafe-sensorleri-3b.html", doc: "09-mesafe-sensorleri.md", title: "Mesafe sensörleri", aria: "Kontrol kartı, üç VL53L0X mesafe sensörü, karton tutucu ve sensör kablolarının parçalanabilir 3B modeli", readout: "P01–P06 · P22–P28 · P30", runHint: "9.4'te sensörler sırayla açılır ve adres alır. 9.5'te karton sensörlerin önünde gezer, kırmızı koni ölçüm alanını gösterir.", colors: "Turuncu = 3V3, siyah = GND, mor = SDA, camgöbeği = SCL, gri = XSHUT.", extraAllow: [["P22", "P25"], ["P28-3", "P22"], ["P06", "TUTUCU"]] },
   ].map((b) => ({
     file: b.file,
     title: `Şekil ${b.n}.1 · ${b.title} (3B)`,
@@ -214,7 +215,8 @@ const v = mountViewer({
     kart: { label: "Kontrol kartı", pos: [40, 110, -90], target: [5, 15, -5] },
     alt: { label: "Alt yüz", pos: [6, 150, 150], target: [6, 6, 25] },
     motor: { label: "Motorlar", pos: [190, 90, -40], target: [90, 35, -55] },
-    ust: { label: "Üstten", pos: [1, 460, 0], target: [10, 0, -5] },
+    ust: { label: "Üstten", pos: [1, 460, 0], target: [10, 0, -5] },${b.n >= 9 ? `
+    sensor: { label: "Sensörler", pos: [70, 110, 260], target: [40, 10, 90] },` : ""}
   },
   explodeView: { pos: [240, 280, -290], target: [5, 35, -5] },
   tour: [

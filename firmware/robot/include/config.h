@@ -88,3 +88,12 @@
 #define STRAIGHT_KP       0.15f    // düz gitme düzeltme katsayısı: sol-sağ darbe farkı başına hız yüzdesi
 #define STRAIGHT_SPEED    50       // düz gitme testi hızı, %
 #define STRAIGHT_TEST_MM  2000     // düz gitme testi mesafesi, mm
+
+// Mesafe sensörleri VL53L0X (AŞAMA 9).
+#define TOF_TIMING_US     33000    // bir ölçümün süresi, µs. 33000 = varsayılan doğruluk. Kısaltma.
+#define TOF_TIMEOUT_MS    100      // sensör bu sürede cevap vermezse ölçüm geçersiz sayılır, ms
+#define TOF_MAX_MM        1200     // bu değerin üstü "engel yok" sayılır, mm
+#define TOF_OBSTACLE_MM   150      // ön sensör bu değerin altını görürse engel var, mm
+#define TOF_WALL_MM       80       // duvar takibinde yan sensörün hedef uzaklığı, mm
+#define TOF_XSHUT_DRIVE   0        // 0 = XSHUT pinini bırak (modüldeki direnç yükseltir). Sensör açılmazsa 1 yap. DOĞRULANMADI.
+#define I2C_FREQ_HZ       400000   // I2C saat hızı, Hz. Kablolar uzunsa 100000 yap.

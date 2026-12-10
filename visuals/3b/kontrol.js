@@ -69,10 +69,17 @@ export const STEPS8 = [
   { n: 4, name: "8.4 Kalibrasyon", text: "Seri ekrandan l ve r komutları: tekerlek 10 tur dönünce x. Darbe sayısını 10'a böl, config.h içine yaz." },
   { n: 5, name: "8.5 Düz gitme", text: "Geçici şaseyi zemine koy. BOOT'a bas: robot 2 m düz gider. Sapma 10 cm'den az olmalı." },
 ];
-export const STEPS = { 7: STEPS7, 8: STEPS8 };
+export const STEPS9 = [
+  { n: 1, name: "9.1 Sensör tutucu", text: "Üç VL53L0X modülünü çift taraflı bantla karton tutucuya yapıştır: sol, ön, sağ. Koruyucu filmi sensörden çıkar." },
+  { n: 2, name: "9.2 Sensör kabloları", text: "Her modülün VIN, GND, SCL, SDA ve XSHUT deliklerine 15 cm kablo lehimle. GPIO1 boş kalır. Lehim noktası 2." },
+  { n: 3, name: "9.3 Kart ve alt yüz", text: "Kabloları kartın ön kenarındaki 15 deliğe lehimle. Alt yüzde: VIN→3V3, GND→GND, SDA→21, SCL→22, XSHUT→17/16/4. Lehim noktası 3." },
+  { n: 4, name: "9.4 Adres verme", text: "Programı yükle. Seri ekran sensörleri sırayla açar: ön 0x30, sol 0x31, sağ 0x32. Tarama üç adresi gösterir." },
+  { n: 5, name: "9.5 Test", text: "Beyaz kartonu sensörlerin önünde gezdir. Seri ekrandaki mm değeri karton yaklaşınca düşer." },
+];
+export const STEPS = { 7: STEPS7, 8: STEPS8, 9: STEPS9 };
 
-const G1 = "Kontrol kartı", G2 = "Motorlar", G3 = "Kablolar ve lehim", G4 = "Tezgâh";
-export const GROUPS7 = [G1, G2, G3, G4];
+const G1 = "Kontrol kartı", G2 = "Motorlar", G3 = "Kablolar ve lehim", G4 = "Tezgâh", G5 = "Sensörler";
+export const GROUPS7 = [G1, G2, G5, G3, G4];
 export const INFO7 = {
   P01: { name: "ESP32 DevKit V1 (38 pin)", short: "ESP32", group: G1, role: "Robotun beyni. Programı çalıştırır, motor sürücüye yön ve hız sinyali gönderir.", like: "Bir orkestranın şefi: kendisi çalmaz, herkese ne zaman ne yapacağını söyler.", without: "Hiçbir motor hareket etmez. Kart sadece bekler.", detail: "Dişi soketlere takılır, lehimlenmez. Bozulursa çıkarıp yenisini takarsın. BOOT düğmesi motor testini başlatır (GPIO0)." },
   P26: { name: "Dişi pin soketi ×2 sıra (19 pin)", short: "ESP32 soketi", group: G1, role: "ESP32'yi karta lehimsiz bağlar. Bütün ESP32 bağlantıları bu soketlerin alt uçlarından yapılır.", like: "Ampul duyu: ampul takılır ve çıkarılır.", without: "ESP32'yi karta doğrudan lehimlersin. Değiştirmek çok zor olur.", detail: "Soketleri lehimlerken ESP32'yi soketlere takılı tut. Böylece iki sıranın arası tam karta uyar." },
@@ -103,6 +110,17 @@ export const INFO7 = {
   "LEHIM-8.1": { name: "Lehim noktaları 8.1", short: "Lehim 8.1", group: G3, role: "Enkoder kartı pedleri: motor başına 3 nokta (VCC, GND, C1)." },
   "LEHIM-8.2": { name: "Lehim noktaları 8.2", short: "Lehim 8.2", group: G3, role: "İki direncin dört bacağı." },
   "LEHIM-8.3": { name: "Lehim noktaları 8.3", short: "Lehim 8.3", group: G3, role: "Enkoder kablolarının karttaki uçları ve alt yüz bağlantıları." },
+  "P28-8": { name: "AŞAMA 8 kabloları", short: "Kablolar (8)", group: G3, role: "Enkoder kabloları ve alt yüz bağlantıları. AŞAMA 8'de lehimlendi." },
+  "LEHIM-8": { name: "AŞAMA 8 lehimleri", short: "Lehim (8)", group: G3, role: "Enkoder pedleri, dirençler ve enkoder delikleri. AŞAMA 8'de yapıldı." },
+  P06: { name: "VL53L0X mesafe sensörü ×3", short: "VL53L0X", group: "Sensörler", role: "Görünmez kızılötesi ışık gönderir. Işığın dönüş süresinden engelin uzaklığını mm olarak ölçer.", like: "Yarasanın sesi: ses gider, yankı döner, yarasa uzaklığı bilir. Burada ses yerine ışık var.", without: "Robot duvarı göremez. Sadece tampon ile çarpınca anlar.", detail: "Üç modül aynı adresle (0x29) gelir. XSHUT pini modülü kapatır. Program modülleri tek tek açar ve yeni adres verir: ön 0x30, sol 0x31, sağ 0x32. Ölçüm alanı yaklaşık 25°'lik bir konidir. Işık 940 nm'dir: göz görmez, telefon kamerası bazen görür." },
+  TUTUCU: { name: "Karton sensör tutucu (geçici)", short: "Sensör tutucu", group: "Sensörler", role: "Test boyunca üç sensörü dik ve aynı yönde tutar.", like: "Fotoğraf çerçevesinin arka ayağı.", without: "Sensörler masaya yatar ve tavanı ölçer.", detail: "Karton veya köpük blok. Sensörler çift taraflı bantla yapışır. AŞAMA 14'te sensörler gövdedeki tutuculara taşınır." },
+  ENGEL: { name: "Beyaz karton (engel)", short: "Engel kartonu", group: "Sensörler", role: "Test engelidir. Sensörün önünde gezdirilir.", like: "Göz doktorunun okuma kartı.", without: "Ölçümü elinle denersin. El de olur, ama beyaz karton daha düzgün yansıtır." },
+  "P28-9.2": { name: "Sensör kabloları (Adım 9.2)", short: "Sensör kabloları", group: G3, role: "Her sensörden beş kablo: turuncu VIN (3,3 V), siyah GND, mor SDA, camgöbeği SCL, gri XSHUT.", like: "Bir apartmanın ortak hattı: hepsi aynı iki telden (SDA, SCL) konuşur, her birinin kendi zili (XSHUT) vardır.", without: "ESP32 sensörlere ulaşamaz.", detail: "SDA ve SCL I2C hattıdır (I2C: iki telle çok cihaz konuşturma yöntemi). Üç sensör bu iki teli paylaşır." },
+  "P28-9.3": { name: "Sensör alt yüz kabloları (Adım 9.3)", short: "Alt yüz (9)", group: G3, role: "Ortak hatları (VIN, GND, SDA, SCL) kalay köprüyle birleştirir ve ESP32'ye bağlar. Her XSHUT ayrı pine gider.", like: "Duvar içindeki ek hatlar.", without: "Sensörler güç alamaz veya ESP32 onları açamaz." },
+  "LEHIM-9.2": { name: "Lehim noktaları 9.2", short: "Lehim 9.2", group: G3, role: "Sensör modülü delikleri: modül başına 5 nokta." },
+  "LEHIM-9.3": { name: "Lehim noktaları 9.3", short: "Lehim 9.3", group: G3, role: "Kart ön kenarındaki 15 delik ve alt yüz köprüleri." },
+  "P28-9": { name: "AŞAMA 9 kabloları", short: "Kablolar (9)", group: G3, role: "Mesafe sensörü kabloları. AŞAMA 9'da lehimlendi." },
+  "LEHIM-9": { name: "AŞAMA 9 lehimleri", short: "Lehim (9)", group: G3, role: "Sensör ve kart delikleri. AŞAMA 9'da yapıldı." },
   MAT: { name: "Yanmaz silikon altlık", short: "Silikon altlık", group: G4, color: "#b9b4aa", role: "Çalışma yüzeyi (Adım 3.1)." },
 };
 
@@ -142,6 +160,30 @@ const UNDER8 = [
   ...RES.map((r) => [r.top, ESP(r.pin), "tin"]),
 ];
 
+// AŞAMA 9: mesafe sensörleri. Kartın ön kenarında 3 sütun × 5 satır delik.
+// Sütun = sensör (sol, ön, sağ). Satır = sinyal. Ortak satırlar (VIN, GND, SDA, SCL) alt yüzde kalay köprüyle birleşir.
+const SIG = ["V", "G", "X", "D", "C"]; // satır sırası (en az kesişme için seçildi)
+const SROW = Object.fromEntries(SIG.map((s, i) => [s, 3 + i * P]));
+const SCOL = [56, 56 + 3 * P, 56 + 6 * P];
+const SENS = [ // tutucu üstündeki modüller, soldan sağa
+  { id: "sol", x: 50, xs: "17", addr: "0x31" },
+  { id: "ön", x: 80, xs: "16", addr: "0x30" },
+  { id: "sağ", x: 110, xs: "4", addr: "0x32" },
+];
+const TUT = { x: 34, y: -40, w: 92, d: 12, h: 14 }; // karton tutucu
+const SPCB = { z0: 6, h: 10.7, w: 25, t: 1.6, holeZ: 15.4 }; // modül kartı (DOĞRULANMADI: ölçü üreticiye göre değişir)
+const SPIN = ["VIN", "GND", "SCL", "SDA", "GPIO1", "XSHUT"]; // modül pin sırası (DOĞRULANMADI)
+const SPIN_SIG = { VIN: "V", GND: "G", SCL: "C", SDA: "D", XSHUT: "X" };
+const sHole = (k, pin) => [SENS[k].x - 6.35 + SPIN.indexOf(pin) * P, TUT.y, SPCB.holeZ];
+const UNDER9 = [
+  ...["V", "G", "D", "C"].flatMap((s) => [[[SCOL[0], SROW[s]], [SCOL[1], SROW[s]], "tin"], [[SCOL[1], SROW[s]], [SCOL[2], SROW[s]], "tin"]]),
+  [[SCOL[0], SROW.V], ESP("3V3"), "orange"],
+  [[SCOL[0], SROW.G], ESP("GND"), "black"],
+  [[SCOL[0], SROW.D], ESP("21"), "purple"],
+  [[SCOL[0], SROW.C], ESP("22"), "cyan"],
+  ...SENS.map((s, k) => [[SCOL[k], SROW.X], ESP(s.xs), "gray"]),
+];
+
 // İki düzlem doğrusu kesişiyor mu (uçlar hariç)?
 function crosses(a, b, c, d) {
   const o = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
@@ -152,9 +194,10 @@ function crosses(a, b, c, d) {
 // Her kabloya bir derinlik seviyesi ver: kesişen iki kablo aynı seviyede olmaz.
 function levels(list) {
   const lv = [];
-  list.forEach(([a, b], i) => {
+  list.forEach(([a, b, col], i) => {
     const used = new Set();
-    for (let j = 0; j < i; j++) if (crosses(a, b, list[j][0], list[j][1])) used.add(lv[j]);
+    if (col === "tin") { lv.push(0); return; } // kalaylı köprüler pin ucunda, kabloların üstünde kalır
+    for (let j = 0; j < i; j++) if (list[j][2] !== "tin" && crosses(a, b, list[j][0], list[j][1])) used.add(lv[j]);
     let k = 0;
     while (used.has(k)) k++;
     lv.push(k);
@@ -196,6 +239,11 @@ export function buildBench(api, opts = {}) {
     green: mat(0x2e9a4e, { rough: 0.55 }),
     orange: mat(0xe07a20, { rough: 0.55 }),
     white: mat(0xeeeeea, { rough: 0.55 }),
+    purple: mat(0x8e44ad, { rough: 0.55 }),
+    cyan: mat(0x1aa0b0, { rough: 0.55 }),
+    gray: mat(0x9aa0a8, { rough: 0.55 }),
+    sensPcb: mat(0x4b2a7a, { rough: 0.5 }),
+    card: mat(0xcfa86e, { rough: 0.95 }),
     tin: M.solder,
     gear: M.plastic(0xd8d4c8),
     wheel: M.rubber,
@@ -276,14 +324,14 @@ export function buildBench(api, opts = {}) {
 
   // ---------- Alt yüz kabloları (P28-3) ----------
   {
-    const ALL = [...UNDER7.map((u) => [...u, 7]), ...(STG >= 8 ? UNDER8.map((u) => [...u, 8]) : [])];
+    const ALL = [...UNDER7.map((u) => [...u, 7]), ...(STG >= 8 ? UNDER8.map((u) => [...u, 8]) : []), ...(STG >= 9 ? UNDER9.map((u) => [...u, 9]) : [])];
     const lv = levels(ALL);
-    const G = { 7: [group(), group()], 8: [group(), group()] };
+    const G = { 7: [group(), group()], 8: [group(), group()], 9: [group(), group()] };
     ALL.forEach(([a, b, col, st], i) => {
       const [g3, g4] = G[st];
       const tin = col === "tin";
-      const z = tin ? TAIL - 0.6 : TAIL - 1.2 - lv[i] * 1.25;
-      const r = tin ? 0.35 : 0.45;
+      const z = tin ? TAIL - 0.6 : TAIL - 1.0 - lv[i] * 0.95;
+      const r = tin ? 0.35 : 0.42;
       const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
       const pts = tin
         ? [[a[0], a[1], TAIL + 0.4], [a[0], a[1], z], [b[0], b[1], z], [b[0], b[1], TAIL + 0.4]]
@@ -296,6 +344,8 @@ export function buildBench(api, opts = {}) {
     add("LEHIM-4", G[7][1], { ex: [0, 0, -30], stage: 0, step: 4 });
     add("P28-3", G[8][0], { ex: [0, 0, -30], stage: 0, step: 3, st: 8 });
     add("LEHIM-3", G[8][1], { ex: [0, 0, -30], stage: 0, step: 3, st: 8 });
+    add("P28-3", G[9][0], { ex: [0, 0, -30], stage: 0, step: 3, st: 9 });
+    add("LEHIM-3", G[9][1], { ex: [0, 0, -30], stage: 0, step: 3, st: 9 });
   }
   // ---------- AŞAMA 8: 10 kΩ çekme dirençleri (P22) ----------
   {
@@ -311,6 +361,44 @@ export function buildBench(api, opts = {}) {
       }
     }
     add("P22", g, { ex: [0, 0, 26], stage: 1, step: 2, st: 8 });
+  }
+
+  // ---------- AŞAMA 9: sensör tutucu, üç VL53L0X, engel kartonu ----------
+  const chips = [], cones = [];
+  let engel = null;
+  if (STG >= 9) {
+    add("TUTUCU", group(box(TUT.x, TUT.y, 0, TUT.w, TUT.d, TUT.h, C.card, 0.8)), { ex: [0, -25, 0], stage: 4, step: 1, st: 9 });
+    const sg = group();
+    SENS.forEach((s, k) => {
+      const y0 = TUT.y - SPCB.t;
+      sg.add(box(s.x - SPCB.w / 2, y0, SPCB.z0, SPCB.w, SPCB.t, SPCB.h, C.sensPcb, 0.3));
+      // Sensör yongası: siyah gövde ve iki küçük pencere (gönderici, alıcı).
+      const zc = SPCB.z0 + 4.6;
+      const chip = box(s.x - 2.2, y0 - 1, zc - 1.2, 4.4, 1, 2.4, mat(0x15161a, { rough: 0.35, emissive: 0x000000 }));
+      sg.add(chip, ...[-1, 1].map((d) => cylAlong([s.x + d * 1.1, y0 - 1.05, zc], [0, 1, 0], 0.45, 0.1, mat(0x3a3f4a, { rough: 0.1 }), 12)));
+      chips.push(chip);
+      // Regülatör ve küçük parçalar.
+      sg.add(box(s.x + 5, y0 - 1.1, SPCB.z0 + 1.2, 3, 1.1, 1.6, M.chip), box(s.x - 9, y0 - 0.6, SPCB.z0 + 1.5, 2, 0.6, 1.2, mat(0xc9a86a, { rough: 0.5 })), box(s.x - 6.5, y0 - 0.6, SPCB.z0 + 1.5, 2, 0.6, 1.2, mat(0xc9a86a, { rough: 0.5 })));
+      sg.add(label(s.id.toUpperCase(), [s.x, y0 - 0.02, SPCB.z0 + 0.15], 10, 1.4, { color: "#ffffff", size: 0.8, normal: [0, -1, 0] }));
+      // Altı delik (GPIO1 boş), bakır halka.
+      for (const pin of SPIN) { const h = sHole(k, pin); sg.add(cylAlong([h[0], y0 + SPCB.t / 2, h[2]], [0, 1, 0], 0.75, SPCB.t + 0.1, M.gold, 12)); }
+    });
+    add("P06", sg, { ex: [0, -25, 12], stage: 3, step: 1, st: 9 });
+    // Ölçüm konileri (görünmez ışığı temsil eder). Parça değildir: seçilmez, denetime girmez.
+    for (const s of SENS) {
+      const g = new THREE.Group();
+      const geo = new THREE.ConeGeometry(Math.tan((12.5 * Math.PI) / 180), 1, 32, 1, true);
+      geo.translate(0, -0.5, 0);
+      const cm = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xff4d4d, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }));
+      g.add(cm);
+      g.position.set(s.x + OX, TUT.y - SPCB.t - 1.1 + OY, SPCB.z0 + 4.6 + OZ);
+      g.visible = false;
+      api.root.add(g);
+      cones.push(g);
+    }
+    engel = group(box(-20, -1, 0, 40, 2, 46, M.white, 0.5));
+    engel.position.set(150, -55, 2);
+    add("ENGEL", engel, { ex: [0, -20, 0], stage: 4, st: 9 });
   }
 
   // ---------- Test standı, motorlar, tekerlekler ----------
@@ -388,6 +476,7 @@ export function buildBench(api, opts = {}) {
     boxCol(MX - WR, WHEEL_Y.R - 6, MZ - WR, 2 * WR, 12, 2 * WR),
     boxCol(PWR.x, PWR.y, 0, PWR.w, PWR.d, PWR.h),
     ...HDR5.map(([x, y]) => boxCol(x - 1.3, y - 1.3, BT + 2.5, 2.6, 2.6, 14)),
+    ...(STG >= 9 ? [boxCol(TUT.x, TUT.y, 0, TUT.w, TUT.d, TUT.h), ...SENS.map((s) => boxCol(s.x - SPCB.w / 2, TUT.y - SPCB.t - 1.2, SPCB.z0, SPCB.w, SPCB.t + 1.2, SPCB.h))] : []),
     ...[[3.5, 3.5], [88.5, 3.5], [3.5, 66.5], [88.5, 66.5]].map(([x, y]) => ({ type: "cylZ", c: [x, y], r: 2.6, z0: 0, z1: BT + 1 })),
   ];
   const top = (xy, z) => [xy[0], xy[1], z];
@@ -417,6 +506,18 @@ export function buildBench(api, opts = {}) {
       WIRES.push({ st: 8, step: 1, cls, r: 0.5, a: encPad(k, ang), b: top(h, BT + 0.2), via: [[MX + 7, gy + (k === "L" ? 1 : -1) * ord[sig] * 0.9, MZ + 1 - ord[sig]], [ST.x + ST.w + 3 + o * 1.3, gy - 4, 22], [ST.x + ST.w + 5 + o * 1.3, gy - 14, 1], [ST.x + ST.w + 5 + o * 1.3, 60, 1], [118, h[1] + 3, 1], [97, h[1], 1.5], [94, h[1], 12], [91.5, h[1], 15]] });
     }
   }
+  // AŞAMA 9 · Sensör kabloları: modülün arka yüzünden tutucunun üstüne, boşlukta masaya sarkar, kartın ön kenarındaki deliklere girer.
+  if (STG >= 9) {
+    const cls = { V: "orange", G: "black", X: "gray", D: "purple", C: "cyan" };
+    SENS.forEach((s, k) => SPIN.filter((p) => SPIN_SIG[p]).forEach((pin, j) => {
+      const sig = SPIN_SIG[pin];
+      const a = sHole(k, pin);
+      a[1] = TUT.y + 0.4;
+      const hx = SCOL[k], hy = SROW[sig];
+      const mx = (a[0] + hx) / 2;
+      WIRES.push({ st: 9, step: 2, sk: k, cls: cls[sig], r: 0.5, k: 1.04, a, b: [hx, hy, BT + 0.2], via: [[a[0], -35, 18], [a[0] * 0.7 + hx * 0.3, -29, 17], [mx, -18, 4 + j * 1.1], [hx + (j - 2) * 1.2, -5, 5 + j * 1.1], [hx + (j - 2) * 0.6, -1, BT + 3 + j], [hx, hy - 1.5, BT + 6]] });
+    }));
+  }
   // Elle döşenen kablo köşe yapmaz: yol Chaikin yöntemiyle yumuşatılır (uçlar sabit).
   const smooth = (route, k = 3) => {
     let pts = route.map((p) => new THREE.Vector3(...p));
@@ -442,16 +543,18 @@ export function buildBench(api, opts = {}) {
     r.name = `kablo ${w.step}.${i}`;
     r.wstep = w.step;
     r.wst = w.st || 7;
+    r.sk = w.sk;
     return r;
   });
   // Sadece yan yana giden kablolar birbirine çarpar (hesap süresi kısa kalır): motor, güç ve enkoder demetleri.
-  const bundle = (r) => (r.wst === 8 ? "enc" : r.wstep === 1 ? "mot" : "pwr");
-  for (const b of ["mot", "pwr", "enc"]) linkRopes(...ropes.filter((r) => bundle(r) === b));
+  const bundle = (r) => (r.wst === 9 ? "tof" + r.sk : r.wst === 8 ? "enc" : r.wstep === 1 ? "mot" : "pwr");
+  for (const b of ["mot", "pwr", "enc", "tof0", "tof1", "tof2"]) linkRopes(...ropes.filter((r) => bundle(r) === b));
   for (let t = 0; t < 1.2; t += 1 / 240) for (const r of ropes) r.step(1 / 240, 16);
   for (let k = 0; k < 200; k++) for (const r of ropes) r.relax(1);
   for (const r of ropes) r.update();
   add("P28-1", group(...ropes.filter((r) => r.wst === 7 && r.wstep === 1).map((r) => r.mesh)), { ex: [0, 0, 60], stage: 0, step: 1 });
   add("P28-1", group(...ropes.filter((r) => r.wst === 8 && r.wstep === 1).map((r) => r.mesh)), { ex: [0, 0, 60], stage: 0, step: 1, st: 8 });
+  add("P28-2", group(...ropes.filter((r) => r.wst === 9).map((r) => r.mesh)), { ex: [0, -10, 50], stage: 0, step: 2, st: 9 });
   // Dupont fişleri buck kablolarının ucunda (5V header'ının üstünde).
   add("P28-4", group(...ropes.filter((r) => r.wst === 7 && r.wstep === 4).map((r) => r.mesh), ...HDR5.map(([x, y]) => boxC(x, y, BT + 2.6, 2.5, 2.5, 14, C.dupont, 0.3))), { ex: [0, 0, 60], stage: 0, step: 4 });
 
@@ -476,6 +579,12 @@ export function buildBench(api, opts = {}) {
     add("LEHIM-3", group(solder(Object.values(EH).flatMap((e) => Object.values(e)).map(([x, y]) => [x, y, BT - 0.2]), 0.95, 1.2), badge(82, 15, BT + 0.05, 3, 8)), { ex: [0, 0, 20], stage: 0, step: 3, st: 8 });
   }
 
+  if (STG >= 9) {
+    const sj = SENS.flatMap((s, k) => SPIN.filter((p) => SPIN_SIG[p]).map((pin) => { const h = sHole(k, pin); return cylAlong([h[0], TUT.y + 0.25, h[2]], [0, 1, 0], 0.85, 0.5, M.solder, 12); }));
+    add("LEHIM-2", group(...sj, badge(TUT.x + TUT.w - 6, TUT.y + 6, TUT.h + 0.05, 2, 9)), { ex: [0, -10, 40], stage: 0, step: 2, st: 9 });
+    add("LEHIM-3", group(solder(SCOL.flatMap((x) => SIG.map((sg) => [x, SROW[sg], BT - 0.2])), 0.95, 1.2), solder(SCOL.flatMap((x) => SIG.map((sg) => [x, SROW[sg], BZ - 1.1]))), badge(84, 8, BT + 0.05, 3, 9)), { ex: [0, 0, 20], stage: 0, step: 3, st: 9 });
+  }
+
   // ---------- Adımlar ve test hareketi ----------
   const SEQ = [
     { t: "İleri", l: 1, r: 1 }, { t: "Dur", l: 0, r: 0 },
@@ -485,6 +594,8 @@ export function buildBench(api, opts = {}) {
   ];
   let mode = steps.length - 1, modeT = 0, seqT = 0, spd = { l: 0, r: 0 };
   const cnt = { l: 0, r: 0 };
+  const tofMm = [1200, 1200, 1200];
+  let tofMsg = "";
   function setMode(i) {
     mode = (i + steps.length) % steps.length;
     const n = steps[mode].n;
@@ -500,10 +611,43 @@ export function buildBench(api, opts = {}) {
     settle(i) { setMode(i); },
     status: (st) => {
       if (STG === 7 && steps[mode].n === 5 && st.run) return `7.5 Test · ${seqNow().t}`;
+      if (STG === 9 && st.run && steps[mode].n === 4) return `9.4 Adres verme · ${tofMsg}`;
+      if (STG === 9 && st.run && steps[mode].n === 5) return `9.5 Test · ${SENS.map((s, k) => `${s.id} ${tofMm[k] >= 1200 ? "1200+" : Math.round(tofMm[k])} mm`).join(" | ")}${tofMm[1] < 150 ? " · ENGEL" : ""}`;
       if (STG === 8 && steps[mode].n >= 4 && st.run) return `${steps[mode].name} · sol ${Math.round(cnt.l)} darbe · sağ ${Math.round(cnt.r)} darbe`;
       return steps[mode].name + " · " + steps[mode].text;
     },
     tick(dt, st) {
+      if (STG === 9) {
+        const show = st.run && steps[mode].n === 5;
+        for (const c of cones) c.visible = show;
+        if (!st.run) { for (const c of chips) c.material.emissive?.setHex(0); return; }
+        modeT += dt;
+        if (steps[mode].n < 4) { if (modeT > 4) { modeT = 0; setMode(mode + 1); } return; }
+        if (steps[mode].n === 4) {
+          // XSHUT sırası: hepsi kapalı → ön açılır, 0x30 → sol, 0x31 → sağ, 0x32 → tarama.
+          const order = [1, 0, 2];
+          const i = Math.min(3, Math.floor(modeT / 1.6));
+          chips.forEach((c, k) => c.material.emissive?.setHex(order.indexOf(k) < i ? 0x203a20 : order.indexOf(k) === i ? 0x2f6f2f : 0));
+          tofMsg = i < 3 ? `${SENS[order[i]].id} sensörü açılıyor → adres ${SENS[order[i]].addr}` : "I2C tarama: 0x30 0x31 0x32 (3 cihaz)";
+          if (modeT > 8) { modeT = 0; setMode(mode + 1); }
+          return;
+        }
+        // 9.5: engel kartonu sensörlerin önünde gezer. Uzaklık kartonun sensöre olan uzaklığıdır.
+        const u = modeT / 12;
+        const ex = 30 + 100 * (0.5 - 0.5 * Math.cos(u * Math.PI * 2));
+        const ey = TUT.y - SPCB.t - 25 - 70 * (0.5 + 0.5 * Math.sin(u * Math.PI * 4));
+        engel.position.set(ex, ey, 2);
+        SENS.forEach((s, k) => {
+          const d = Math.abs(ex - s.x) < 20 ? TUT.y - SPCB.t - 1.1 - (ey + 1) : 1200;
+          tofMm[k] = d;
+          const len = Math.min(d, 110);
+          cones[k].scale.set(len, len, len);
+          chips[k].material.emissive?.setHex(0x202020);
+        });
+        led.material.emissive?.setHex(tofMm[1] < 150 ? 0x2060ff : 0);
+        if (modeT > 12) { modeT = 0; engel.position.set(150, -55, 2); setMode(0); }
+        return;
+      }
       if (!st.run) return;
       if (STG === 8) {
         // 8.4–8.5: iki tekerlek ileri döner, enkoder darbeleri sayılır (örnek: tur başı 700 darbe, DOĞRULANMADI).

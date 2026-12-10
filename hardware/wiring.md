@@ -4,7 +4,7 @@ Bu dosya robotun bütün bağlantılarını tablo olarak verir. Pin numaraları 
 
 Renk kuralı: kırmızı = artı, siyah = eksi (GND). Denge kabloları ince ve renklidir.
 
-Durum: "Güç" (AŞAMA 6), "Motorlar" (AŞAMA 7) ve "Enkoderler" (AŞAMA 8) bölümleri hazır. Diğer bölümler AŞAMA 9–14'te eklenir.
+Durum: "Güç" (AŞAMA 6), "Motorlar" (AŞAMA 7), "Enkoderler" (AŞAMA 8) ve "Mesafe sensörleri" (AŞAMA 9) bölümleri hazır. Diğer bölümler AŞAMA 10–14'te eklenir.
 
 ## Güç (AŞAMA 6)
 
@@ -89,3 +89,27 @@ Figür: [Şekil 8.1 · 3B](../visuals/08-enkoder-3b.html). Rehber: [docs/08-enko
 | E10 | P22 10 kΩ (GPIO36) arka bacağı | GPIO36 soket pini | Kalaylı tel | — | 8.3 |
 
 Enkoder C2 (B) pedi boş kalır.
+
+## Mesafe sensörleri (AŞAMA 9)
+
+Figür: [Şekil 9.1 · 3B](../visuals/09-mesafe-sensorleri-3b.html). Rehber: [docs/09-mesafe-sensorleri.md](../docs/09-mesafe-sensorleri.md).
+
+Kartın ön kenarında 3 sütun × 5 satır delik. Sütun: SOL, ÖN, SAĞ. Satır (kenardan içe): VIN, GND, XSHUT, SDA, SCL.
+
+| No | Nereden | Nereye | Kablo | Renk | Adım |
+|---|---|---|---|---|---|
+| T01 | VL53L0X ×3 VIN | VIN satırı, kendi sütunu | 24–26 AWG | Turuncu | 9.2 / 9.3 |
+| T02 | VL53L0X ×3 GND | GND satırı, kendi sütunu | 24–26 AWG | Siyah | 9.2 / 9.3 |
+| T03 | VL53L0X ×3 XSHUT | XSHUT satırı, kendi sütunu | 24–26 AWG | Gri | 9.2 / 9.3 |
+| T04 | VL53L0X ×3 SDA | SDA satırı, kendi sütunu | 24–26 AWG | Mor | 9.2 / 9.3 |
+| T05 | VL53L0X ×3 SCL | SCL satırı, kendi sütunu | 24–26 AWG | Camgöbeği | 9.2 / 9.3 |
+| T06–T09 | VIN, GND, SDA, SCL satırları | Satırın 3 deliği birbirine (alt yüz) | Kalaylı tel | — | 9.3 |
+| T10 | VIN satırı | ESP32 3V3 | 24–26 AWG | Turuncu | 9.3 |
+| T11 | GND satırı | ESP32 GND (A sırası) | 24–26 AWG | Siyah | 9.3 |
+| T12 | SDA satırı | ESP32 GPIO21 | 24–26 AWG | Mor | 9.3 |
+| T13 | SCL satırı | ESP32 GPIO22 | 24–26 AWG | Camgöbeği | 9.3 |
+| T14 | XSHUT, SOL | ESP32 GPIO17 (adres 0x31) | 24–26 AWG | Gri | 9.3 |
+| T15 | XSHUT, ÖN | ESP32 GPIO16 (adres 0x30) | 24–26 AWG | Gri | 9.3 |
+| T16 | XSHUT, SAĞ | ESP32 GPIO4 (adres 0x32) | 24–26 AWG | Gri | 9.3 |
+
+Modülün GPIO1 deliği boş kalır.

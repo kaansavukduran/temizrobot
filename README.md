@@ -54,7 +54,7 @@ Bu depo, evde kendi temizlik robotunu yapman için adım adım bir rehberdir. Re
 | 6 | Güç sistemi | `docs/06-guc-sistemi.md`, `hardware/wiring.md` | Bitti |
 | 7 | Tekerlek motorları | `docs/07-motorlar.md`, `firmware/tests/motors` | Bitti |
 | 8 | Enkoder ve düz gitme | `docs/08-enkoder.md`, `firmware/tests/encoders` | Bitti |
-| 9 | Mesafe sensörleri | `docs/09-...`, `firmware/tests/tof` | Bekliyor |
+| 9 | Mesafe sensörleri | `docs/09-mesafe-sensorleri.md`, `firmware/tests/tof` | Bitti |
 | 10 | Uçurum sensörü ve tampon | `docs/10-...`, `firmware/tests/safety` | Bekliyor |
 | 11 | Pil ölçümü | `docs/11-pil-olcumu.md`, `firmware/tests/battery` | Bekliyor |
 | 12 | Fan ve yan fırça | `docs/12-fan-ve-firca.md`, `firmware/tests/cleaning` | Bekliyor |
