@@ -71,7 +71,7 @@ export const JOINT_INFO = {
   "P27": { name: "Header pinleri ve plastik gövde", short: "Header pinleri", group: "Kart", role: "Kare kesitli metal pinler. Plastik gövde kartın altına dayanır, pinler pedlerin ortasından çıkar." },
   "LEHIM": { name: "Lehim noktası", short: "Lehim noktası", group: "Kart", role: "İyi lehim pedin tamamını kaplar ve pine doğru incelen parlak bir koni olur. Erirken parlak sarı, soğuyunca gümüş renkli." },
   "A01": { name: "Havya", short: "Havya", group: "Aletler", role: "Ucu 330–350 °C'ye ayarlanır. Sadece sap kısmından tutulur (HV-02). Uç yatayla yaklaşık 45° açı yapar." },
-  "A02": { name: "Lehim teli, 0,8 mm", short: "Lehim teli", group: "Aletler", role: "Havyanın karşı tarafından birleşme yerine verilir. Erir ve pede akar. Tel fizik kablosu gibi hafifçe sarkar." },
+  "A02": { name: "Lehim teli, 0,8 mm", short: "Lehim teli", group: "Aletler", role: "Havyanın karşı tarafından birleşme yerine verilir. Erir ve pede akar. Tel elde tutulur ve hafifçe sarkar." },
   "MAT": { name: "Yanmaz silikon altlık", short: "Silikon altlık", group: "Çalışma yeri", role: "Çalışma yüzeyi (Adım 3.1)." },
 };
 export const JOINT_GROUPS = ["Kart", "Aletler", "Çalışma yeri"];
@@ -329,7 +329,7 @@ export function buildQuality(api) {
 export const SPLICE_INFO = {
   "MAT": { name: "Yanmaz silikon altlık", short: "Silikon altlık", group: "Çalışma yeri", role: "Çalışma yüzeyi. Isıya dayanır; kablolar ve ek üstünde durur." },
   "A05": { name: "Ağırlık takozları", short: "Takozlar", group: "Çalışma yeri", role: "Kabloları kanallarından tutar, lehim sırasında oynamaz. Elinle tutma: bakır çok ısınır." },
-  "P28-A": { name: "Silikon kablo, 24–26 AWG (sol)", short: "Sol kablo", group: "Kablolar", role: "Ucundan 7 mm yalıtım soyulur. Bakır teller bükülüp düzlenir. Kablo fizik kablosu gibi eğilir." },
+  "P28-A": { name: "Silikon kablo, 24–26 AWG (sol)", short: "Sol kablo", group: "Kablolar", role: "Ucundan 7 mm yalıtım soyulur. Bakır teller bükülüp düzlenir. Kablo esnektir; masada serbest kıvrılır." },
   "P28-B": { name: "Silikon kablo, 24–26 AWG (sağ)", short: "Sağ kablo", group: "Kablolar", role: "Bakır ucu sol kablonun bakırının yanına konur. Uçlar 7 mm üst üste biner." },
   "YALITIM": { name: "Soyulan yalıtım parçaları", short: "Soyulan yalıtım", group: "Kablolar", role: "Kablo soyucu ile çıkarılan 7 mm'lik silikon kılıflar. At." },
   "LEHIM": { name: "Lehim", short: "Lehim", group: "Kablolar", role: "İki bakır ucu tek parça yapar. İyi lehim parlak ve düzgündür. Tellerin şekli altından görünür." },
@@ -432,11 +432,13 @@ export function buildSplice(api) {
 
   const P = {
     b: V(19, 0.3, JZ), bGoal: V(19, 0.3, JZ), sx: -60, sxGoal: -60, fillGoal: 0, sr: 1, srGoal: 1, strip: 1, stripGoal: 1, fill: 0, lit: 0, heat: 0,
-    iron: V(0, 0, 0), ironGoal: V(0, 0, 0), gun: V(0, 0, 0), gunGoal: V(0, 0, 0),
+    iron: V(0, 0, 0), ironGoal: V(0, 0, 0), gun: V(0, 0, 0), gunGoal: V(0, 0, 0), flip: 1,
   };
   const C_I = V(0, -0.85, JZ + 0.9);
   const IRON_FAR = C_I.clone().addScaledVector(IDIR, 60).add(V(0, 0, 10));
-  const GUN_FAR = V(50, 70, 70), GUN_ON = V(0, -6, 40);
+  // Tabanca kullanılmazken masanın yanında arka ucunun üstünde dik durur (ağız yukarı).
+  const GUN_FAR = V(60, 75, 84), GUN_ON = V(0, -6, 40);
+  const FLIP = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI), NOQ = new THREE.Quaternion();
   const POSES = [
     // [b ucu, makaron x, makaron r, soyma, lehim, havya, tabanca]
     [V(19, 0.3, JZ), -60, 1, 1, 0, IRON_FAR, GUN_FAR],
@@ -454,7 +456,7 @@ export function buildSplice(api) {
     P.bGoal.copy(b); P.sxGoal = sx; P.srGoal = sr; P.stripGoal = i === 0 ? 1 : 0; P.ironGoal.copy(ig); P.gunGoal.copy(gg);
     P.fillGoal = fill;
     if (i === 0) { P.strip = 1; P.fill = 0; P.sr = 1; P.sx = -60; P.b.copy(b); }
-    if (instant) { P.b.copy(b); P.sx = sx; P.sr = sr; P.strip = strip; P.fill = fill; P.iron.copy(ig); P.gun.copy(gg); P.lit = i === 3 ? 1 : 0; P.heat = i === 6 ? 1 : 0; }
+    if (instant) { P.b.copy(b); P.sx = sx; P.sr = sr; P.strip = strip; P.fill = fill; P.iron.copy(ig); P.gun.copy(gg); P.flip = gg === GUN_FAR ? 1 : 0; P.lit = i === 3 ? 1 : 0; P.heat = i === 6 ? 1 : 0; }
     wake = 3;
   });
   const ironMeshes = [];
@@ -496,6 +498,7 @@ export function buildSplice(api) {
     iron.g.position.copy(P.iron);
     iron.g.quaternion.setFromUnitVectors(UP, IDIR);
     gun.position.copy(P.gun);
+    gun.quaternion.slerpQuaternions(NOQ, FLIP, P.flip);
   }
   function settle() {
     place();
@@ -526,6 +529,7 @@ export function buildSplice(api) {
       else if (i < 3) P.fill = 0;
       P.iron.lerp(P.ironGoal, k(dt, 3));
       P.gun.lerp(P.gunGoal, k(dt, 2.5));
+      P.flip += ((P.gunGoal === GUN_FAR ? 1 : 0) - P.flip) * k(dt, 2.5);
       P.lit += ((i === 3 ? 1 : 0) - P.lit) * k(dt, i === 4 ? 1 : 4);
       P.heat += ((i === 6 ? 1 : 0) - P.heat) * k(dt, 3);
       place();
