@@ -1,0 +1,136 @@
+// 3B sayfa üreticisi (exploded-3d-q standardı). Kullanım: node visuals/src/build-q.mjs [dosya-adı-parçası]
+// Motor: .claude/skills/exploded-3d-q/assets/starter.html (ENGINE bölümü değişmez).
+// İçerik: var olan kurucular (visuals/3b/*.js) visuals/3b/q.js köprüsüyle PARTS olur. Yapım verisi: visuals/3b/make.js.
+// three.js CDN yerine depodaki kopyadan yüklenir (visuals/3b/vendor/three, r181).
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const VIS = join(here, "..");
+const starter = readFileSync(join(here, "../../.claude/skills/exploded-3d-q/assets/starter.html"), "utf8");
+
+const IMPORTMAP = `<script type="importmap">
+{ "imports": {
+  "three": "./3b/vendor/three/three.module.min.js",
+  "three/addons/controls/OrbitControls.js": "./3b/vendor/three/OrbitControls.js",
+  "three/addons/geometries/RoundedBoxGeometry.js": "./3b/vendor/three/RoundedBoxGeometry.js",
+  "three/addons/environments/RoomEnvironment.js": "./3b/vendor/three/RoomEnvironment.js"
+} }
+</script>`;
+
+function page(spec) {
+  let h = starter;
+  h = h.replace(/<script type="importmap">[\s\S]*?<\/script>/, IMPORTMAP);
+  h = h.replace(/<title>[^<]*<\/title>/, `<title>${spec.title}</title>`);
+  h = h.replace(/<!-- exploded-3d-q starter[^>]*-->/, `<!-- Üretildi: node visuals/src/build-q.mjs. Elle düzenleme. Standart: exploded-3d-q (.claude/skills/exploded-3d-q). -->`);
+  const a = h.indexOf("/* =====================================================================\n   CONTENT");
+  const bMark = "const MOTIONS = [];";
+  const b = h.indexOf(bMark, a);
+  if (a < 0 || b < 0) throw new Error("starter.html: CONTENT bölümü bulunamadı");
+  const content = `/* =====================================================================
+   CONTENT: ${spec.file}. Kurucu: ${spec.from}. Köprü: ./3b/q.js. Yapım verisi: ./3b/make.js.
+   Birim: cm. y yukarı. Nesne y = 0 üstünde durur.
+   ===================================================================== */
+${spec.imports}
+const TITLE = ${JSON.stringify(spec.heading)};
+const Q = toParts(${spec.build}, ${spec.opts});
+const PARTS = Q.PARTS;
+const MOTIONS = Q.MOTIONS;`;
+  h = h.slice(0, a) + content + h.slice(b + bMark.length);
+  // Rehbere geri dönüş bağlantısı (başlığın altında).
+  h = h.replace(/(<header><h1 id="title"><\/h1><p>[^<]*)<\/p>/, `$1 · <a href="../docs/${spec.doc}" style="color:inherit">Rehber: docs/${spec.doc}</a></p>`);
+  return h;
+}
+
+// Ortak izinler: lehim pini ve kablo ucunu sarar; pin karta ve sokete girer.
+const BENCH_ALLOW = `[
+  ["LEHIM-*", "P01", "lehim pini sarar"], ["LEHIM-*", "P02", "lehim pini sarar"], ["LEHIM-*", "P03", "lehim motor ucunu sarar"], ["LEHIM-*", "P06", "lehim pini sarar"], ["LEHIM-*", "P07", "lehim pini sarar"], ["LEHIM-*", "P08", "lehim switch ucunu sarar"],
+  ["LEHIM-*", "P22*", "lehim direnç bacağını sarar"], ["LEHIM-*", "P23*", "lehim kondansatör bacağını sarar"], ["LEHIM-*", "P24", "lehim bacağı sarar"], ["LEHIM-*", "P25", "lehim pedin üstünde, pin delikten geçer"],
+  ["LEHIM-*", "P26", "lehim soket pinini sarar"], ["LEHIM-*", "P27", "lehim header pinini sarar"], ["LEHIM-*", "P28*", "kablo ucu lehimin içindedir"],
+  ["P01", "P26", "ESP32 pinleri sokete girer"], ["P02", "P25", "pinler karttaki deliklerden geçer"], ["P26", "P25", "soket pinleri delikten geçer"], ["P27", "P25", "header pinleri delikten geçer"],
+  ["P24", "P25", "bacaklar delikten geçer"], ["P30", "P25", "vida kart deliğinden geçer"], ["P04", "P03", "mil tekerleğe girer"], ["P23*", "P03", "kondansatör bacağı motor ucuna lehimli"],
+  ["BANT", "P03", "bant motoru sarar"], ["BANT", "STAND", "bant standı sarar"], ["P03", "STAND", "motor standa bastırılır"], ["OK", "STAND", "kâğıt ok standa yapışık"],
+  ["GUC", "P28*", "kablo güç kartına girer"], ["P22*", "P25", "direnç bacakları delikten geçer"], ["P23*", "P25", "kondansatör bacakları delikten geçer"], ["P06", "TUTUCU", "sensör tutucu kesiğine oturur"], ["P07", "STUT", "sensör bloğa bantlı"], ["P08", "BTUT", "switch bloğa bantlı"],
+  ["P28*", "P26", "kablo ucu soket pinine lehimli"], ["P28*", "P02", "kablo ucu pine lehimli"], ["P28*", "P27", "Dupont fişi kablo ucunu sarar"], ["P28*", "P24", "kablo ucu bacağa lehimli"], ["P28*", "P03", "kablo ucu motor ucuna lehimli"],
+  ["P28*", "P23*", "kablo ucu bacağa lehimli"], ["P28*", "P25", "kablo delikten geçer"], ["P28*", "P22*", "kablo ucu bacağa lehimli"], ["P28*", "P06", "kablo ucu pine lehimli"], ["P28*", "P07", "kablo ucu pine lehimli"], ["P28*", "P08", "kablo ucu switch ucuna lehimli"],
+  ["P28*", "P28*", "kablolar aynı lehim noktasında birleşir"]
+]`;
+
+const POWER_ALLOW = `[
+  ["LEHIM-*", "P09", "lehim kulağı sarar"], ["LEHIM-*", "P11", "lehim pedi sarar"], ["LEHIM-*", "P13", "lehim pedi sarar"], ["LEHIM-*", "P14", "lehim kulağı sarar"], ["LEHIM-*", "P15", "lehim kulağı sarar"],
+  ["LEHIM-*", "P16-D", "lehim kabı doldurur"], ["LEHIM-*", "P16-E", "lehim kabı doldurur"], ["LEHIM-*", "P25", "lehim pedin üstünde"], ["LEHIM-*", "P33", "lehim kulağı sarar"], ["LEHIM-*", "BARA-*", "lehim baraya akar"],
+  ["LEHIM-*", "P28*", "kablo ucu lehimin içindedir"], ["LEHIM-*", "P29", "makaron lehim kabını örter"],
+  ["P29", "P16-D", "makaron lehim kabını örter"], ["P29", "P16-E", "makaron lehim kabını örter"], ["P29", "P28*", "makaron kabloyu sarar"],
+  ["P15", "PLAKA", "anahtar plakadaki delikten geçer"], ["P33", "PLAKA", "soket plakadaki delikten geçer"], ["P10", "P09", "hücre kontak yayına dayanır"],
+  ["P28*", "BARA-*", "kablo ucu baraya lehimli"], ["P27", "P28*", "Dupont fişi kablo ucunu sarar"], ["P28*", "P28*", "kablolar aynı lehim noktasında birleşir"],
+  ["P28*", "P09", "kablo ucu kulağa lehimli"], ["P28*", "P11", "kablo ucu pede lehimli"], ["P28*", "P13", "kablo ucu pede lehimli"], ["P28*", "P14", "kablo ucu kulağa lehimli"], ["P28*", "P15", "kablo ucu kulağa lehimli"], ["P28*", "P16-*", "kablo ucu lehim kabına girer"], ["P28*", "P33", "kablo ucu kulağa lehimli"], ["P28*", "P25", "kablo delikten geçer"]
+]`;
+
+const benchPage = (n, file, doc, heading) => ({
+  file, doc, title: `Şekil ${n}.1 · ${heading} (3B)`, heading: `${heading}: parçaları tanı, yap, birleştir`, from: "3b/kontrol.js",
+  imports: `import { toParts } from "./3b/q.js";\nimport { benchFor } from "./3b/kontrol.js";\nconst B = benchFor(${n});`,
+  build: "B.build",
+  opts: `{ info: B.INFO, groups: B.GROUPS, under: [0, 0, 0], exMul: { P04: 2, P03: 1.5 }, ex: { OK: [0, 0, 12] }, stages: { BANT: 0, P28: 0, P04: 2, P23: 2, P03: 3, OK: 4 }, floating: ["ENGEL", "KAGIT", "KALEM"], allowPairs: ${BENCH_ALLOW} }`,
+});
+
+export const PAGES = [
+  {
+    file: "06-guc-sistemi-3b.html", doc: "06-guc-sistemi.md", title: "Şekil 6.1 · Güç sistemi (3B)", heading: "Güç sistemi: parçaları tanı, yap, birleştir", from: "3b/guc.js",
+    imports: `import { toParts } from "./3b/q.js";\nimport { buildPower, INFO, GROUPS } from "./3b/guc.js";`,
+    build: "buildPower",
+    opts: `{ info: INFO, groups: GROUPS, ex: { P33: [0, -30, 0] }, allowPairs: ${POWER_ALLOW} }`,
+  },
+  benchPage(7, "07-motorlar-3b.html", "07-motorlar.md", "Kontrol kartı ve tekerlek motorları"),
+  benchPage(8, "08-enkoder-3b.html", "08-enkoder.md", "Enkoderler ve düz gitme"),
+  benchPage(9, "09-mesafe-sensorleri-3b.html", "09-mesafe-sensorleri.md", "Mesafe sensörleri"),
+  benchPage(10, "10-ucurum-ve-tampon-3b.html", "10-ucurum-ve-tampon.md", "Uçurum sensörü ve tampon"),
+  benchPage(11, "11-pil-olcumu-3b.html", "11-pil-olcumu.md", "Pil ölçümü"),
+  {
+    file: "12-fan-ve-firca-3b.html", doc: "12-fan-ve-firca.md", title: "Şekil 12.1 · Fan ve yan fırça (3B)", heading: "Fan ve yan fırça: parçaları tanı, yap, birleştir", from: "3b/temizlik.js",
+    imports: `import { toParts } from "./3b/q.js";\nimport { buildClean, INFO, GROUPS } from "./3b/temizlik.js";`,
+    build: "buildClean",
+    opts: `{ info: INFO, groups: GROUPS, under: [0, 0, 0], ex: { P33: [0, -30, 0] }, allowPairs: ${POWER_ALLOW}.concat([
+      ["LEHIM-*", "P20", "lehim pini sarar"], ["LEHIM-*", "P21", "lehim bacağı sarar"], ["LEHIM-*", "P22*", "lehim bacağı sarar"], ["LEHIM-*", "P17", "lehim kablo ucunu sarar"], ["LEHIM-*", "P18", "lehim motor ucunu sarar"],
+      ["P20", "P25", "pinler delikten geçer"], ["P21", "P25", "bacaklar delikten geçer"], ["P22*", "P25", "bacaklar delikten geçer"],
+      ["P28*", "P20", "kablo ucu pine lehimli"], ["P28*", "P21", "kablo ucu bacağa lehimli"], ["P28*", "P22*", "kablo ucu bacağa lehimli"], ["P28*", "P17", "kablo fan kablosuna lehimli"], ["P28*", "P18", "kablo motor ucuna lehimli"], ["P28*", "KONTROL", "kablo kontrol kartına lehimli"],
+      ["BANT", "P18", "bant motoru sarar"], ["BANT", "FSTAND", "bant standı sarar"], ["P18", "FSTAND", "motor standa bastırılır"], ["P19", "P18", "fırça göbeği mile geçer"]]) }`,
+  },
+  {
+    file: "01-robot-3b.html", doc: "01-robot-anatomisi.md", title: "Şekil 1 · Robotun anatomisi (3B)", heading: "Örümcek temizlik robotu: parçaları tanı, yap, birleştir", from: "3b/robot.js",
+    imports: `import { toParts } from "./3b/q.js";\nimport { buildRobot } from "./3b/robot.js";\nimport { INFO, GROUPS } from "./3b/parts.js";`,
+    build: "buildRobot",
+    opts: `{ info: INFO, groups: GROUPS, layers: { A: [0, 0, 0], B: [0, 0, 95], BUMP: [95, 0, 95], C: [0, 0, 215], D: [0, 0, 350] }, allowPairs: [["P01", "P26", "ESP32 pinleri sokete girer"]] }`,
+  },
+  {
+    file: "05-multimetre-3b.html", doc: "05-multimetre-ve-ilk-program.md", title: "Şekil 5.1 · Multimetre ile ölçüm (3B)", heading: "Multimetre ile ilk ölçüm: parçaları tanı", from: "3b/multimetre.js",
+    imports: `import { toParts } from "./3b/q.js";\nimport { buildMultimeter, INFO, GROUPS } from "./3b/multimetre.js";`,
+    build: "buildMultimeter",
+    opts: `{ info: INFO, groups: GROUPS, allowPairs: [["A06-soket", "A06-kirmizi", "prob fişi sokete girer"], ["A06-soket", "A06-siyah", "prob fişi sokete girer"], ["A06", "A06-soket", "soket gövdeye gömülü"], ["P28", "P29", "makaron kabloyu sarar"], ["KOPUK", "P01", "pinler altlığa batar"], ["P01", "USB", "USB fişi kart soketine girer"]] }`,
+  },
+  {
+    file: "04-lehim-noktasi-3b.html", doc: "04-lehim-dersi.md", title: "Şekil 4.1 · Lehim noktası (3B)", heading: "Lehim noktası: aletleri ve sırayı tanı", from: "3b/lehim.js",
+    imports: `import { toParts } from "./3b/q.js";\nimport { buildJoint, JOINT_INFO, JOINT_GROUPS } from "./3b/lehim.js";`,
+    build: "buildJoint",
+    opts: `{ info: JOINT_INFO, groups: JOINT_GROUPS, allowPairs: [["P27", "P25", "pin delikten geçer"], ["P27", "P25-ped", "pin pedin deliğinden geçer"], ["LEHIM", "P27", "lehim pini sarar"], ["LEHIM", "A01", "havya ucu lehime değer"], ["LEHIM", "A02", "tel ucu lehimde erir"], ["LEHIM", "P25-ped", "lehim pede akar"], ["LEHIM", "P25", "lehim kartın yüzeyinde"]] }`,
+  },
+  {
+    file: "04-lehim-kalite-3b.html", doc: "04-lehim-dersi.md", title: "Şekil 4.2 · İyi ve kötü lehim (3B)", heading: "Lehim kalitesi: iyi ve kötü lehimi tanı", from: "3b/lehim.js",
+    imports: `import { toParts } from "./3b/q.js";\nimport { buildQuality, QUALITY_INFO, QUALITY_GROUPS } from "./3b/lehim.js";`,
+    build: "buildQuality",
+    opts: `{ info: QUALITY_INFO, groups: QUALITY_GROUPS, allowPairs: [["J-*", "P27", "lehim pini sarar"], ["J-*", "P25", "lehim pedin üstünde"], ["P27", "P25", "pin delikten geçer"]] }`,
+  },
+  {
+    file: "04-kablo-ekleme-3b.html", doc: "04-lehim-dersi.md", title: "Şekil 4.3 · Kablo ekleme (3B)", heading: "Kablo ekleme: iki kabloyu lehimle ve yalıt", from: "3b/lehim.js",
+    imports: `import { toParts } from "./3b/q.js";\nimport { buildSplice, SPLICE_INFO, SPLICE_GROUPS } from "./3b/lehim.js";`,
+    build: "buildSplice",
+    opts: `{ info: SPLICE_INFO, groups: SPLICE_GROUPS, allowPairs: [["LEHIM", "P28-A", "kablo ucu lehimin içindedir"], ["LEHIM", "P28-B", "kablo ucu lehimin içindedir"], ["P28-A", "P28-B", "bakır uçlar üst üste biner"], ["YALITIM", "P28-A", "soyulan kılıf kablo ucunda"], ["YALITIM", "P28-B", "soyulan kılıf kablo ucunda"]] }`,
+  },
+];
+
+const only = process.argv[2];
+for (const p of PAGES) {
+  if (only && !p.file.includes(only)) continue;
+  writeFileSync(join(VIS, p.file), page(p));
+  console.log("yazıldı:", p.file);
+}
