@@ -238,7 +238,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Yap: `docs/01-robot-anatomisi.md`. Robotun her parçasını ve görevini anlat.
 - Görsel: anatomy skill ile patlatılmış (parçaları ayrık) izometrik figür. Kullanıcı bir parçanın üstüne gelince adı ve görevi görünsün.
 - İkinci görsel: blok şema. Güç akışı ve sinyal akışı ayrı renkte.
-- 3B görsel: exploded-3d-q ile bütün robot (`visuals/01-robot-3b.html`). Kabul ölçütleri: 3B STANDARDI.
+- 3B görsel: exploded-3d-q ile bütün robot (`visuals/01-robot-3b.html`). Kabul ölçütleri: 3B STANDARDI. (revize edildi: 32884c0; ortak altyapı: bed7d65)
 - Kabul ölçütü: P01–P33 kodları figürde ve metinde aynı.
 
 ### AŞAMA 2 · Malzeme ve alet listesi
@@ -261,7 +261,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Adımlar: havyayı 330–350 °C'ye ayarla, ucu kalayla, pertinaksa 10 pin header lehimle, iki kabloyu uç uca ekle ve makaronla kapat.
 - İyi lehim ve kötü lehim (soğuk lehim, köprü, fazla lehim) karşılaştırması.
 - Görsel: anatomy skill ile "havya ucu – pad – pin – lehim teli" yakın plan izometrik figür; doğru açı ve sıra animasyonlu.
-- 3B görsel: exploded-3d-q ile lehim noktası, iyi ve kötü lehim, kablo ekleme (`visuals/04-*-3b.html`). Kabul ölçütleri: 3B STANDARDI.
+- 3B görsel: exploded-3d-q ile lehim noktası, iyi ve kötü lehim, kablo ekleme (`visuals/04-*-3b.html`). Kabul ölçütleri: 3B STANDARDI. (revize edildi: 067f1bf; ortak altyapı: bed7d65)
 - Kabul ölçütü: okuyucu 10 temiz header lehimini kontrol listesiyle doğrulayabiliyor.
 
 ### AŞAMA 5 · Multimetre ve ilk program
@@ -269,7 +269,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Yap: `docs/05-multimetre-ve-ilk-program.md`, `firmware/tests/blink`.
 - Multimetre: DC voltaj ölçme, süreklilik testi (bip), kutup (artı/eksi) kontrolü.
 - Bilgisayar: VS Code + PlatformIO kurulumu, USB sürücüsü (CP2102 veya CH340), ESP32'ye LED yakma programı yükleme.
-- 3B görsel: exploded-3d-q ile multimetre ve ESP32 ölçümü (`visuals/05-multimetre-3b.html`). Kabul ölçütleri: 3B STANDARDI.
+- 3B görsel: exploded-3d-q ile multimetre ve ESP32 ölçümü (`visuals/05-multimetre-3b.html`). Kabul ölçütleri: 3B STANDARDI. (revize edildi: 0604fee; ortak altyapı: bed7d65)
 - Kabul ölçütü: GPIO2 LED'i yanıp sönüyor. Seri ekranda "ESP32 hazir" yazısı görünüyor.
 
 ### AŞAMA 6 · Güç sistemi
@@ -281,7 +281,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
   3. Sigorta ve anahtarı seri bağla.
   4. Buck kartını bağla. ESP32 bağlamadan çıkışı 5,0 V'a ayarla.
   5. Pilleri tak. Multimetreyle VBAT ve 5 V'u ölç.
-- Görsel: exploded-3d-q ile kablo yolu 3B modeli (`visuals/06-guc-sistemi-3b.html`); her lehim noktası numaralı. Kabul ölçütleri: 3B STANDARDI.
+- Görsel: exploded-3d-q ile kablo yolu 3B modeli (`visuals/06-guc-sistemi-3b.html`); her lehim noktası numaralı. Kabul ölçütleri: 3B STANDARDI. (revize edildi: d88ae9c; ortak altyapı: bed7d65)
 - Kabul ölçütü: VBAT 9,0–12,6 V arası. Buck çıkışı 4,9–5,1 V. Anahtar kapalıyken çıkış 0 V.
 
 ### AŞAMA 7 · Tekerlek motorları
@@ -290,7 +290,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Lehim: her motor ucuna kablo; iki uç arasına 100 nF kondansatör. TB6612 kartına header.
 - Masa üstü test: robot tekerlekleri havada. İleri, geri, sol, sağ, dur.
 - Kod: PWM tavanı ayarlanabilir. Yön yanlışsa koddan ters çevirme seçeneği.
-- Görsel: exploded-3d-q ile kontrol kartı ve motorlar (`visuals/07-motorlar-3b.html`). Montaj sırası sekmesi 7.1–7.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI.
+- Görsel: exploded-3d-q ile kontrol kartı ve motorlar (`visuals/07-motorlar-3b.html`). Montaj sırası sekmesi 7.1–7.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI. (revize edildi: a04fd0b; ortak altyapı: bed7d65)
 - Kabul ölçütü: her iki motor iki yönde dönüyor. "İleri" komutunda iki tekerlek de ileri dönüyor.
 
 ### AŞAMA 8 · Enkoder ve düz gitme
@@ -298,14 +298,14 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Yap: `docs/08-enkoder.md`, `firmware/tests/encoders`.
 - Enkoder darbelerini say. Tekerlek tur başı darbe sayısını kalibre et.
 - Basit hız eşitleme (P kontrol) ile düz gitme.
-- Görsel: exploded-3d-q ile enkoder kabloları ve çekme dirençleri (`visuals/08-enkoder-3b.html`). Montaj sırası sekmesi 8.1–8.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI.
+- Görsel: exploded-3d-q ile enkoder kabloları ve çekme dirençleri (`visuals/08-enkoder-3b.html`). Montaj sırası sekmesi 8.1–8.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI. (revize edildi: a04fd0b; ortak altyapı: bed7d65)
 - Kabul ölçütü: robot 2 m düz zeminde 10 cm'den az sapıyor.
 
 ### AŞAMA 9 · Mesafe sensörleri
 
 - Yap: `docs/09-mesafe-sensorleri.md`, `firmware/tests/tof`.
 - Üç VL53L0X aynı I2C adresiyle gelir. XSHUT ile sırayla aç ve 0x30, 0x31, 0x32 adresi ver.
-- Görsel: exploded-3d-q ile üç mesafe sensörü ve tutucu (`visuals/09-mesafe-sensorleri-3b.html`). Montaj sırası sekmesi 9.1–9.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI.
+- Görsel: exploded-3d-q ile üç mesafe sensörü ve tutucu (`visuals/09-mesafe-sensorleri-3b.html`). Montaj sırası sekmesi 9.1–9.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI. (revize edildi: a04fd0b; ortak altyapı: bed7d65)
 - Kabul ölçütü: seri ekranda üç sensör ayrı mm değeri veriyor. Elle kapatınca değer düşüyor.
 
 ### AŞAMA 10 · Uçurum sensörü ve tampon
@@ -313,7 +313,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Yap: `docs/10-ucurum-ve-tampon.md`, `firmware/tests/safety`.
 - TCRT5000 potansiyometresini masa kenarında ayarla.
 - Tampon: mikro switch, ön tampon kolu bastırır.
-- Görsel: exploded-3d-q ile uçurum sensörleri ve tampon switch'leri (`visuals/10-ucurum-ve-tampon-3b.html`). Montaj sırası sekmesi 10.1–10.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI.
+- Görsel: exploded-3d-q ile uçurum sensörleri ve tampon switch'leri (`visuals/10-ucurum-ve-tampon-3b.html`). Montaj sırası sekmesi 10.1–10.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI. (revize edildi: a04fd0b; ortak altyapı: bed7d65)
 - Kabul ölçütü: sensör masa kenarına gelince "UCURUM" yazıyor. Tampona basınca "CARPMA" yazıyor.
 
 ### AŞAMA 11 · Pil ölçümü
@@ -321,14 +321,14 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Yap: `docs/11-pil-olcumu.md`, `firmware/tests/battery`.
 - 100 kΩ / 33 kΩ bölücü. Multimetre değeriyle kod değerini karşılaştırıp düzeltme katsayısı bul.
 - Eşikler: 10,5 V altında "düşük pil" ve eve dönüş yok, sadece dur ve uyar. 9,9 V altında motorları kapat.
-- Görsel: exploded-3d-q ile pil voltaj bölücüsü (`visuals/11-pil-olcumu-3b.html`). Montaj sırası sekmesi 11.1–11.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI.
+- Görsel: exploded-3d-q ile pil voltaj bölücüsü (`visuals/11-pil-olcumu-3b.html`). Montaj sırası sekmesi 11.1–11.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI. (revize edildi: a04fd0b; ortak altyapı: bed7d65)
 - Kabul ölçütü: kod ile multimetre farkı 0,1 V'tan az.
 
 ### AŞAMA 12 · Fan ve yan fırça
 
 - Yap: `docs/12-fan-ve-firca.md`, `firmware/tests/cleaning`.
 - MOSFET devresi: kapıya 100 Ω seri, 10 kΩ GND'ye, yüke ters paralel 1N5819.
-- Görsel: exploded-3d-q ile pertinaks üstünde MOSFET yerleşimi, fan ve fırça (`visuals/12-fan-ve-firca-3b.html`). Montaj sırası sekmesi 12.1–12.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI.
+- Görsel: exploded-3d-q ile pertinaks üstünde MOSFET yerleşimi, fan ve fırça (`visuals/12-fan-ve-firca-3b.html`). Montaj sırası sekmesi 12.1–12.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI. (revize edildi: 664cd7f; ortak altyapı: bed7d65)
 - Kabul ölçütü: fan ve fırça PWM ile yavaş-hızlı değişiyor. ESP32 resetlenmiyor.
 
 ### AŞAMA 13 · Gövde tasarımı ve üretimi
