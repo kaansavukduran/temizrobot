@@ -207,7 +207,7 @@ export class Rope {
       }
       // Diğer kablolarla çarpışma (kablolar birbirinin içinden geçmez). Uzak noktalar karekök almadan elenir.
       for (const o of this.others) {
-        const R = this.r + o.r + 0.3, R2 = R * R;
+        const R = this.r + o.r + (this.linkPad ?? 0.3), R2 = R * R;
         const op = o.p, on = o.n - 3;
         for (let i = 3; i < n - 3; i++) {
           const pi = p[i];

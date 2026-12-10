@@ -1,39 +1,53 @@
 # visuals · Figürler
 
-Bu klasör rehberin etkileşimli figürlerini tutar. AŞAMA 6'dan başlayarak bütün figürler `exploded-3d` skill tarzında parçalanabilir 3B modeldir (kullanıcı isteği 2026-12-10). AŞAMA 1–5'in izometrik SVG figürleri (`anatomy` skill) yerinde kalır.
+Bu klasör rehberin etkileşimli figürlerini tutar. Bütün 3B figürler `exploded-3d-q` skill'i ile üretilir (kullanıcı isteği 2026-12-10; kurallar: `PLAN.md` "3B STANDARDI"). AŞAMA 1–5'in düz izometrik SVG figürleri (`anatomy` skill) yerinde kalır.
 
-## 3B figürler
+## 3B figürler (exploded-3d-q)
 
-3B figürler Three.js (MIT lisanslı 3B çizim kütüphanesi, `3b/vendor/three/`) ile çalışır. Okuyucu modeli fareyle döndürür, yakınlaştırır ve parçalara ayırır. Bir parçaya tıklayınca kodu, adı ve görevi görünür. "Sadece bunu göster" düğmesi parçayı tek başına gösterir. "Çalıştır" düğmesi hareketli parçaları oynatır. Bir parça seçilince diğerleri solar (%28). Bilgi kartı parçanın görevini, neye benzediğini ve yoksa ne olacağını yazar. Parçalar sökme sırasıyla (kademeli) ayrılır. Koyu tema için adrese `?tema=koyu` ekle.
+Sayfa iki bölümdür. Üstte 3B model durur: okuyucu modeli döndürür, yakınlaştırır ve parçalara ayırır. Altta öğrenme paneli durur. Solda parça listesi vardır; her satırda yapım yolu yazar (kendin yap, hazırı uyarla, hazır al). Sağda üç sekme vardır:
 
-Kısayollar: E parçala / birleştir, C renk kodu (her parça tek renk; aynı grup aynı renk ailesi), L etiketler, I sadece seçili, R sıfırla, Esc seçimi kaldır, Boşluk adımları oynat. Etiketler üst üste binmez; çakışan etiket gizlenir.
+- **Parça:** ne işe yarar, yapılabilir mi, nasıl yapılır veya uyarlanır (malzeme, araç, adım, doğru oldu mu testi), nereden temin edilir (piyasadaki adı, alırken bak, arama terimleri, satıcı türü), nasıl bağlanır, güvenlik.
+- **Malzeme listesi:** bütün parçalar ve bütün iş için araçlar.
+- **Montaj sırası:** numaralı adımlar. Sıra rehberdeki adım sırasıyla aynıdır. Bir adım seçilince modelde sadece o adıma kadar takılan parçalar kalır.
+
+Kısayollar: E ayır, C renk kodu, L etiketler, I sadece seçili, R sıfırla, M hareket (varsa), ← → önceki ve sonraki parça, Esc seçimi kaldır.
 
 | Dosya | İçerik |
 |---|---|
-| `01-robot-3b.html` | Şekil 1 · 3B robot. Katlar ayrılır. Çalıştırınca tekerlekler, fırça ve fan döner; robot zeminde dolaşır. |
-| `04-lehim-noktasi-3b.html` | Şekil 4.1 · 3B lehim noktası. 8 adım: havya, lehim teli, ped ve pin. Lehim teli fizik kablosudur. |
-| `04-lehim-kalite-3b.html` | Şekil 4.2 · 3B iyi ve kötü lehim. Beş lehim türü; düğme veya fare ile nedeni ve düzeltmesi görünür. |
-| `04-kablo-ekleme-3b.html` | Şekil 4.3 · 3B kablo ekleme. 8 adım: soy, makaronu geçir, lehimle, makaronu kaydır ve daralt. Kablolar fizik kablosudur. |
-| `05-multimetre-3b.html` | Şekil 5.1 · 3B multimetre sahnesi. Mod düğmeleri kadranı çevirir, probları pine taşır, ekran değerini gösterir. |
-| `06-guc-sistemi-3b.html` | Şekil 6.1 · 3B güç kartı. 5 adım (6.1–6.5): pil yuvası, BMS, XT60, sigorta, anahtar, şarj soketi, buck. 16 fizik kablosu, numaralı lehim noktaları. |
-| `07-motorlar-3b.html` | Şekil 7.1 · 3B kontrol kartı: ESP32, TB6612, iki N20 motor, test standı. 5 adım; 7.5 tekerlek test sırasını oynatır. "Kartı saydam yap" alt yüz kablolarını gösterir. |
-| `08-enkoder-3b.html` | Şekil 8.1 · 3B: AŞAMA 7 kartına enkoder kabloları ve 10 kΩ çekme dirençleri. 8.4–8.5 tekerlekleri döndürür, darbe sayar. |
-| `09-mesafe-sensorleri-3b.html` | Şekil 9.1 · 3B: üç VL53L0X, karton tutucu, 15 delik ve alt yüz köprüleri. 9.4 adres verme sırası, 9.5 ölçüm konisi ve engel kartonu. |
-| `10-ucurum-ve-tampon-3b.html` | Şekil 10.1 · 3B: iki TCRT5000, iki mikro switch, karton bloklar, 10 delik. 10.4 eşik ayarı, 10.5 siyah kâğıt ve kalem testi. |
-| `11-pil-olcumu-3b.html` | Şekil 11.1 · 3B: 100 kΩ / 33 kΩ bölücü ve 100 nF. 11.4 kalibrasyon, 11.5 DUSUK ve KESME durumları. |
-| `3b/viewer.js` | Ortak görüntüleyici: döndürme, parçalama, seçim, liste, bakış açıları, tema. |
+| `01-robot-3b.html` | Şekil 1 · Bütün robot. Katlar ayrılır. Hareket: tekerlekler, fırça ve fan döner. |
+| `04-lehim-noktasi-3b.html` | Şekil 4.1 · Lehim noktası: havya, lehim teli, ped ve pin. |
+| `04-lehim-kalite-3b.html` | Şekil 4.2 · İyi ve kötü lehim: beş lehim türü. |
+| `04-kablo-ekleme-3b.html` | Şekil 4.3 · Kablo ekleme ve daralan makaron. |
+| `05-multimetre-3b.html` | Şekil 5.1 · Multimetre ve ESP32 ölçüm sahnesi. |
+| `06-guc-sistemi-3b.html` | Şekil 6.1 · Güç kartı: pil yuvası, BMS, XT60, sigorta, anahtar, şarj soketi, buck. Montaj 6.1–6.5. |
+| `07-motorlar-3b.html` | Şekil 7.1 · Kontrol kartı: ESP32, TB6612, iki N20 motor, test standı. Montaj 7.1–7.5. |
+| `08-enkoder-3b.html` | Şekil 8.1 · Enkoder kabloları ve 10 kΩ çekme dirençleri. Montaj 8.1–8.5. |
+| `09-mesafe-sensorleri-3b.html` | Şekil 9.1 · Üç VL53L0X ve karton tutucu. Montaj 9.1–9.5. |
+| `10-ucurum-ve-tampon-3b.html` | Şekil 10.1 · İki TCRT5000, iki mikro switch, karton bloklar. Montaj 10.1–10.5. |
+| `11-pil-olcumu-3b.html` | Şekil 11.1 · 100 kΩ / 33 kΩ bölücü ve 100 nF. Montaj 11.1–11.5. |
+| `12-fan-ve-firca-3b.html` | Şekil 12.1 · İki MOSFET kanalı, radyal fan, fırça motoru ve yan fırça. Montaj 12.1–12.5. |
+| `../.claude/skills/exploded-3d-q/` | Skill: motor (`assets/starter.html`), fizik denetimi (`scripts/audit.js`), test aracı (`scripts/check.mjs`), yapım kuralları (`references/making.md`). |
+| `3b/q.js` | Köprü: kurucu modülleri exploded-3d-q motoruna `PARTS` olarak verir. mm ve z yukarı → cm ve y yukarı. |
+| `3b/make.js` | Yapım ve temin verisi (`make`) ve kütle tablosu. Parça kodu başına tek kaynak. |
 | `3b/kit.js` | Model yardımcıları (kutu, silindir, kablo, etiket). |
-| `3b/robot.js`, `3b/multimetre.js`, `3b/lehim.js`, `3b/guc.js` | Modeller. Ölçüler mm. |
-| `3b/kontrol.js` | Kontrol kartı tezgâhı (AŞAMA 7–12). Aşama aşama büyür: `benchFor(n)` n. aşamanın sayfasını verir. Önceki aşamaların parçaları hazır görünür. |
+| `3b/robot.js`, `3b/multimetre.js`, `3b/lehim.js`, `3b/guc.js`, `3b/temizlik.js` | Kurucu modüller. Ölçüler mm. |
+| `3b/kontrol.js` | Kontrol kartı tezgâhı (AŞAMA 7–11). `benchFor(n)` n. aşamanın modelini verir. Önceki aşamaların parçaları hazır görünür. |
 | `3b/guc-data.mjs` | Güç kartı ölçüleri, kablo yolları, lehim noktaları ve adım metinleri. |
 | `3b/parts.js` | `src/parts.mjs` kopyası. Elle düzenleme. |
-| `3b/rope.js` | Fizik kablosu (Verlet ip modeli): sabit boy, yerçekimi, bükülme sınırı (komşu parçalar arası en çok 22°), sürtünme. Kablo cisimlerin ve diğer kabloların içinden geçmez. |
-| `3b/audit.js` | İç içe geçme denetimi: bir parçanın yüzey noktası başka bir parçanın kapalı hacmine girerse raporlar. |
-| `src/audit-3b.cjs` | Denetim aracı. Her 3B sayfayı tarayıcıda açar, her pozda çakışmaları ve kablo bükülmesini ölçer. |
+| `3b/rope.js` | Fizik kablosu (Verlet ip modeli): sabit boy, yerçekimi, bükülme sınırı, sürtünme. |
+| `src/build-q.mjs` | Sayfa üretici (sayfa listesi, izinli çakışmalar ve nedenleri). |
 
 Üretme: `node visuals/src/build-3b.mjs`.
 
-Denetim: `node visuals/src/audit-3b.cjs` (veya tek sayfa: `node visuals/src/audit-3b.cjs 01-robot-3b.html`). Sonuç "GEÇTİ" olmalı: hiçbir parça başka bir parçanın içine girmez, hiçbir kablo 35°'den keskin kırılmaz ve %3'ten çok uzamaz. Bilerek iç içe olan çiftler (pin header içindeki pin, soket içindeki fiş) sayfadaki `window.__audit.allow` listesinde durur. Sayfalar ES modül kullanır. Yerelde denemek için bir HTTP sunucusu aç: `python3 -m http.server` (`visuals/` içinde). Dosyaya çift tıklayınca tarayıcı modülleri yüklemez.
+Denetim (her sayfa için):
+
+```bash
+mkdir -p /tmp/e3 && cd /tmp/e3 && npm i three three-mesh-bvh playwright-core
+ln -sfn <depo>/visuals/3b /tmp/e3/3b
+node <depo>/.claude/skills/exploded-3d-q/scripts/check.mjs <depo>/visuals/07-motorlar-3b.html /tmp/e3/shots-07
+```
+
+Sonuç: fizik hatası 0, içerik hatası 0, konsol hatası 0. Araç 7 ekran görüntüsü alır; hepsine bak. Bilerek iç içe olan çiftler (sokete giren pin, lehim içindeki kablo ucu) `src/build-q.mjs` içinde nedeniyle yazılır (`allowOverlap`). Sayfalar ES modül kullanır. Yerelde denemek için `visuals/` içinde bir HTTP sunucusu aç: `python3 -m http.server`.
 
 ## Dosyalar
 

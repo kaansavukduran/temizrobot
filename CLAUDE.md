@@ -198,11 +198,12 @@ Bu maddeler Bölüm B'yi değiştirmez. İlgili aşamadan önce kullanıcıya so
 
 ## 9. Görsel kuralları
 
-- Kullanıcı isteği (2026-12-10): AŞAMA 6'dan başlayarak bütün figürler `exploded-3d` skill tarzında 3B modeldir. İzometrik SVG figür üretme. Model döner, parçalara ayrılır, her parça tek tek seçilip anlatılır (ad, görev, neye benzer, yoksa ne olur), renk kodu ve etiket gösterir.
-- AŞAMA 1–5 için üretilmiş izometrik figürler yerinde kalır. Yeni izometrik figür ekleme.
-- 3B model denetimi: `node visuals/src/audit-3b.cjs` "GEÇTİ" vermeli (çakışma yok, kablo bükülmesi 35° altında, uzama %3 altında).
-- Kısayollar: E parçala, C renk kodu, L etiketler, I sadece seçili, R sıfırla, Esc seçimi kaldır.
-- Kullanıcı isteği (2026-12-10): her figürün ayrıca 3B sürümü olur. 3B figür döndürülür, yakınlaştırılır, parçalara ayrılır, parça parça gösterilir ve hareketli parçaları oynatılır. Araç: Three.js, `visuals/3b/`. Sayfa üretici: `node visuals/src/build-3b.mjs`. Dosya adı: `visuals/NN-kisa-ad-3b.html`.
-- Fare bir parçanın üstüne gelince parça kodu (P01 vb.), adı ve görevi görünür.
+- Kullanıcı isteği (2026-12-10): her 3B model, döndürülebilir görsel ve "parçaları göster" işi `exploded-3d-q` skill'i ile yapılır (`.claude/skills/exploded-3d-q/`). Tam kural: PLAN.md "3B STANDARDI".
+- Her parçada `make` alanı olur: yol (kendin yap / hazırı uyarla / hazır al), malzeme, araç, adımlar, doğru oldu mu testi, piyasadaki adı, satıcı türü, nasıl bağlanır, güvenlik. Kaynak: `visuals/3b/make.js`. Mağaza adı, fiyat ve bağlantı uydurma.
+- Sayfada üç sekme olur: Parça, Malzeme listesi, Montaj sırası. Montaj sırası rehberin adım sırasıyla aynıdır.
+- `anatomy` skill'i sadece düz, sabit açılı SVG figür içindir. AŞAMA 1–5 için üretilmiş izometrik figürler yerinde kalır. 3B istenen yerde anatomy kullanma.
+- Sayfa üretici: `node visuals/src/build-3b.mjs` (içinde `visuals/src/build-q.mjs`). Kurucu modüller: `visuals/3b/*.js`. Köprü: `visuals/3b/q.js`. Dosya adı: `visuals/NN-kisa-ad-3b.html`.
+- 3B denetimi: `node .claude/skills/exploded-3d-q/scripts/check.mjs <sayfa> <klasör>`. Kabul: audit hatası 0, içerik hatası 0, konsol hatası 0, 7 görüntü denetlendi.
+- Kısayollar: E parçala, C renk kodu, L etiketler, I sadece seçili, R sıfırla, M hareket, Esc seçimi kaldır.
 - Güç hattı ve sinyal hattı farklı renkte çizilir. Kırmızı = artı, siyah = eksi (GND).
 - Lehim noktaları numaralıdır. Numara rehberdeki adım numarasıyla aynıdır.

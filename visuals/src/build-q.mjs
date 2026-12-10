@@ -71,7 +71,7 @@ const benchPage = (n, file, doc, heading) => ({
   file, doc, title: `Şekil ${n}.1 · ${heading} (3B)`, heading: `${heading}: parçaları tanı, yap, birleştir`, from: "3b/kontrol.js",
   imports: `import { toParts } from "./3b/q.js";\nimport { benchFor } from "./3b/kontrol.js";\nconst B = benchFor(${n});`,
   build: "B.build",
-  opts: `{ info: B.INFO, groups: B.GROUPS, under: [0, 0, 0], exMul: { P04: 2, P03: 1.5 }, ex: { OK: [0, 0, 12] }, stages: { BANT: 0, P28: 0, P04: 2, P23: 2, P03: 3, OK: 4 }, floating: ["ENGEL", "KAGIT", "KALEM"], allowPairs: ${BENCH_ALLOW} }`,
+  opts: `{ info: B.INFO, groups: B.GROUPS, st0: 7, make: { "P23-11": { joins: "Bacakları GPIO32 hattı ile GND barası arasına, 33 kΩ direncin yanına lehimlenir. Yönü yoktur.", connects: ["P25"] } }, under: [0, 0, 0], exMul: { P04: 2, P03: 1.5 }, ex: { OK: [0, 0, 12], "P04-2": [0, 0, 40] }, stages: { BANT: 0, P04: 0, P28: 2, P23: 2, P03: 3, OK: 4 }, allowPairs: ${BENCH_ALLOW} }`,
 });
 
 export const PAGES = [
@@ -93,38 +93,38 @@ export const PAGES = [
     opts: `{ info: INFO, groups: GROUPS, under: [0, 0, 0], ex: { P33: [0, -30, 0] }, allowPairs: ${POWER_ALLOW}.concat([
       ["LEHIM-*", "P20", "lehim pini sarar"], ["LEHIM-*", "P21", "lehim bacağı sarar"], ["LEHIM-*", "P22*", "lehim bacağı sarar"], ["LEHIM-*", "P17", "lehim kablo ucunu sarar"], ["LEHIM-*", "P18", "lehim motor ucunu sarar"],
       ["P20", "P25", "pinler delikten geçer"], ["P21", "P25", "bacaklar delikten geçer"], ["P22*", "P25", "bacaklar delikten geçer"],
-      ["P28*", "P20", "kablo ucu pine lehimli"], ["P28*", "P21", "kablo ucu bacağa lehimli"], ["P28*", "P22*", "kablo ucu bacağa lehimli"], ["P28*", "P17", "kablo fan kablosuna lehimli"], ["P28*", "P18", "kablo motor ucuna lehimli"], ["P28*", "KONTROL", "kablo kontrol kartına lehimli"],
+      ["P28*", "P20", "kablo ucu pine lehimli"], ["P28*", "P21", "kablo ucu bacağa lehimli"], ["P28*", "P22*", "kablo ucu bacağa lehimli"], ["P28*", "P17", "kablo fan kablosuna lehimli"], ["P28*", "P18", "kablo motor ucuna lehimli"], ["P19", "P18", "ara parça mile geçer"], ["LEHIM-*", "LEHIM-*", "aynı delikte lehimler birleşir"], ["P28*", "KONTROL", "kablo kontrol kartına lehimli"],
       ["BANT", "P18", "bant motoru sarar"], ["BANT", "FSTAND", "bant standı sarar"], ["P18", "FSTAND", "motor standa bastırılır"], ["P19", "P18", "fırça göbeği mile geçer"]]) }`,
   },
   {
     file: "01-robot-3b.html", doc: "01-robot-anatomisi.md", title: "Şekil 1 · Robotun anatomisi (3B)", heading: "Örümcek temizlik robotu: parçaları tanı, yap, birleştir", from: "3b/robot.js",
     imports: `import { toParts } from "./3b/q.js";\nimport { buildRobot } from "./3b/robot.js";\nimport { INFO, GROUPS } from "./3b/parts.js";`,
     build: "buildRobot",
-    opts: `{ info: INFO, groups: GROUPS, layers: { A: [0, 0, 0], B: [0, 0, 95], BUMP: [95, 0, 95], C: [0, 0, 215], D: [0, 0, 350] }, allowPairs: [["P01", "P26", "ESP32 pinleri sokete girer"]] }`,
+    opts: `{ info: INFO, groups: GROUPS, layers: { A: [0, 0, 45], B: [0, 0, 140], BUMP: [95, 0, 140], C: [0, 0, 260], D: [0, 0, 395] }, allowPairs: [["P01", "P26", "ESP32 pinleri sokete girer"], ["G4", "P08", "switch kolu tampona dayanır"], ["G2", "P28", "kablo ara kattaki delikten geçer"], ["P02", "P25", "pinler kart deliğinden geçer"], ["P20", "P25", "bacaklar kart deliğinden geçer"], ["P23", "P03", "kondansatör bacakları motor pinlerine lehimli"]] }`,
   },
   {
     file: "05-multimetre-3b.html", doc: "05-multimetre-ve-ilk-program.md", title: "Şekil 5.1 · Multimetre ile ölçüm (3B)", heading: "Multimetre ile ilk ölçüm: parçaları tanı", from: "3b/multimetre.js",
-    imports: `import { toParts } from "./3b/q.js";\nimport { buildMultimeter, INFO, GROUPS } from "./3b/multimetre.js";`,
+    imports: `import { toParts } from "./3b/q.js";\nimport { buildMultimeter, INFO, GROUPS, MAKE } from "./3b/multimetre.js";`,
     build: "buildMultimeter",
-    opts: `{ info: INFO, groups: GROUPS, allowPairs: [["A06-soket", "A06-kirmizi", "prob fişi sokete girer"], ["A06-soket", "A06-siyah", "prob fişi sokete girer"], ["A06", "A06-soket", "soket gövdeye gömülü"], ["P28", "P29", "makaron kabloyu sarar"], ["KOPUK", "P01", "pinler altlığa batar"], ["P01", "USB", "USB fişi kart soketine girer"]] }`,
+    opts: `{ info: INFO, groups: GROUPS, make: MAKE, allowPairs: [["A06-soket", "A06-kirmizi", "prob fişi sokete girer"], ["A06-soket", "A06-siyah", "prob fişi sokete girer"], ["A06", "A06-soket", "soket gövdeye gömülü"], ["P28", "P29", "makaron kabloyu sarar"], ["KOPUK", "P01", "pinler altlığa batar"], ["P01", "USB", "USB fişi kart soketine girer"]] }`,
   },
   {
     file: "04-lehim-noktasi-3b.html", doc: "04-lehim-dersi.md", title: "Şekil 4.1 · Lehim noktası (3B)", heading: "Lehim noktası: aletleri ve sırayı tanı", from: "3b/lehim.js",
     imports: `import { toParts } from "./3b/q.js";\nimport { buildJoint, JOINT_INFO, JOINT_GROUPS } from "./3b/lehim.js";`,
     build: "buildJoint",
-    opts: `{ info: JOINT_INFO, groups: JOINT_GROUPS, allowPairs: [["P27", "P25", "pin delikten geçer"], ["P27", "P25-ped", "pin pedin deliğinden geçer"], ["LEHIM", "P27", "lehim pini sarar"], ["LEHIM", "A01", "havya ucu lehime değer"], ["LEHIM", "A02", "tel ucu lehimde erir"], ["LEHIM", "P25-ped", "lehim pede akar"], ["LEHIM", "P25", "lehim kartın yüzeyinde"]] }`,
+    opts: `{ info: JOINT_INFO, groups: JOINT_GROUPS, make: { P25: { joins: "Kart desteğinin (A05) üstüne konur. Header pinleri alttan deliklere takılır." }, "P25-ped": { joins: "Pertinaksın parçasıdır. Pin ped deliğinden geçer. Lehim pede ve pine birlikte akar.", connects: ["P27", "LEHIM"] } }, order: (c) => ["MAT", "A05", "P25", "P27", "P25-ped", "A01", "A02", "LEHIM"].indexOf(c), lift: 2, mode: 4, ex: { P25: [0, 0, 25], "P25-ped": [0, 0, 25], LEHIM: [0, 0, 45], A05: [0, 0, 0], P27: [0, 0, 0] }, stages: { A01: 0, A02: 0, LEHIM: 1, P25: 2 }, allowPairs: [["P27", "P25", "pin delikten geçer"], ["P27", "P25-ped", "pin pedin deliğinden geçer"], ["LEHIM", "P27", "lehim pini sarar"], ["LEHIM", "A01", "havya ucu lehime değer"], ["LEHIM", "A02", "tel ucu lehimde erir"], ["LEHIM", "P25-ped", "lehim pede akar"], ["LEHIM", "P25", "lehim kartın yüzeyinde"]] }`,
   },
   {
     file: "04-lehim-kalite-3b.html", doc: "04-lehim-dersi.md", title: "Şekil 4.2 · İyi ve kötü lehim (3B)", heading: "Lehim kalitesi: iyi ve kötü lehimi tanı", from: "3b/lehim.js",
     imports: `import { toParts } from "./3b/q.js";\nimport { buildQuality, QUALITY_INFO, QUALITY_GROUPS } from "./3b/lehim.js";`,
     build: "buildQuality",
-    opts: `{ info: QUALITY_INFO, groups: QUALITY_GROUPS, allowPairs: [["J-*", "P27", "lehim pini sarar"], ["J-*", "P25", "lehim pedin üstünde"], ["P27", "P25", "pin delikten geçer"]] }`,
+    opts: `{ info: QUALITY_INFO, groups: QUALITY_GROUPS, make: { P25: { joins: "Kart desteğinin (A05) üstüne konur. Header pinleri alttan deliklere takılır." } }, lift: 2, ex: { P25: [0, 0, 25], "J-*": [0, 0, 45], A05: [0, 0, 0], P27: [0, 0, 0] }, allowPairs: [["J-*", "P27", "lehim pini sarar"], ["J-*", "P25", "lehim pedin üstünde"], ["P27", "P25", "pin delikten geçer"]] }`,
   },
   {
     file: "04-kablo-ekleme-3b.html", doc: "04-lehim-dersi.md", title: "Şekil 4.3 · Kablo ekleme (3B)", heading: "Kablo ekleme: iki kabloyu lehimle ve yalıt", from: "3b/lehim.js",
     imports: `import { toParts } from "./3b/q.js";\nimport { buildSplice, SPLICE_INFO, SPLICE_GROUPS } from "./3b/lehim.js";`,
     build: "buildSplice",
-    opts: `{ info: SPLICE_INFO, groups: SPLICE_GROUPS, allowPairs: [["LEHIM", "P28-A", "kablo ucu lehimin içindedir"], ["LEHIM", "P28-B", "kablo ucu lehimin içindedir"], ["P28-A", "P28-B", "bakır uçlar üst üste biner"], ["YALITIM", "P28-A", "soyulan kılıf kablo ucunda"], ["YALITIM", "P28-B", "soyulan kılıf kablo ucunda"]] }`,
+    opts: `{ info: SPLICE_INFO, groups: SPLICE_GROUPS, order: (c) => ["MAT", "A05", "P28-A", "P28-B", "YALITIM", "P29", "A01", "LEHIM", "A08"].indexOf(c), lift: 2, mode: 3, allowPairs: [["P28-A", "P29", "makaron kabloyu sarar"], ["P28-B", "P29", "makaron kabloyu sarar"], ["LEHIM", "P28-A", "kablo ucu lehimin içindedir"], ["LEHIM", "P28-B", "kablo ucu lehimin içindedir"], ["P28-A", "P28-B", "bakır uçlar üst üste biner"], ["YALITIM", "P28-A", "soyulan kılıf kablo ucunda"], ["YALITIM", "P28-B", "soyulan kılıf kablo ucunda"]] }`,
   },
 ];
 

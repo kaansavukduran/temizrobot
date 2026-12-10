@@ -13,6 +13,44 @@ Kullanım:
 
 ---
 
+## 3B STANDARDI (kullanıcı isteği 2026-12-10)
+
+Bu bölüm bütün aşamalar için geçerlidir. Başka bir maddeyle çelişirse bu bölüm geçerlidir.
+
+Kurallar:
+
+1. Her 3B model, her döndürülebilir görsel ve her "parçaları göster" işi `exploded-3d-q` skill'i ile yapılır. Skill depodadır: `.claude/skills/exploded-3d-q/`.
+2. Her parçada `make` alanı olur: yol (kendin yap / hazırı uyarla / hazır al), malzeme, araç, adımlar, "doğru oldu mu" testi, piyasadaki adı, satıcı türü, nasıl bağlanır ve güvenlik. Kaynak: `visuals/3b/make.js`. Kurallar: `.claude/skills/exploded-3d-q/references/making.md`.
+3. Sayfada üç sekme olur: Parça, Malzeme listesi, Montaj sırası.
+4. Montaj sırası sekmesi rehberdeki montaj adımlarıyla aynı sıradadır (adım N.1, N.2 …). Kurucudaki `step` değeri bu sırayı verir.
+5. Mağaza adı, fiyat ve bağlantı uydurulmaz. Satıcı türü yazılır. Model kodu "Örnek:" ile verilir.
+6. `anatomy` skill'i sadece düz, sabit açılı SVG figür için kalır. 3B istenen yerde `anatomy` kullanılmaz.
+7. Sayfa üretimi: `node visuals/src/build-3b.mjs` (içinde `visuals/src/build-q.mjs`). Kurucu modüller `visuals/3b/*.js` içindedir. Köprü: `visuals/3b/q.js`.
+8. Fizik kuralları skill'in güncel sürümündedir (2026-12-10 18:39). Havada duran parça `floating: true` ile susturulmaz. Parça gerçek bir yere dayanır: elde tutulan alet çalışma anında işe değer, test nesnesi altlıkta durur.
+9. Bilerek iç içe olan çift (delikten geçen pin, lehim içindeki kablo ucu) sadece `allowOverlap` ile ve nedeni yazılarak izinlidir. Liste: `visuals/src/build-q.mjs`.
+10. Köprü ölçeği geometriye gömer (mm → cm). Böylece denetim payları (temas 0,12 cm, çakışma 0,05 cm) gerçek cm ile ölçülür.
+
+Kabul ölçütleri (her 3B sayfa için):
+
+- Denetim: `node .claude/skills/exploded-3d-q/scripts/check.mjs <sayfa.html> <klasör>` çalışır.
+- Fizik denetimi (audit) hatası 0.
+- İçerik denetimi (content) hatası 0.
+- Konsol hatası 0.
+- 7 ekran görüntüsü denetlendi: monte, ayrılmış, renk kodu, seçili parça kartı, malzeme listesi, montaj adımı, telefon. Kartta boş bölüm yok. Telefonda yatay taşma yok.
+- Denetim çalıştırılamazsa (tarayıcı yok, paket kurulmadı) bu açıkça yazılır. "Fiziğe uygun" denmez.
+
+Test ortamı:
+
+```bash
+mkdir -p /tmp/e3 && cd /tmp/e3 && npm i three three-mesh-bvh playwright-core
+ln -sfn <depo>/visuals/3b /tmp/e3/3b   # sayfa ./3b/ modüllerini buradan yükler
+node <depo>/.claude/skills/exploded-3d-q/scripts/check.mjs <depo>/visuals/<sayfa>.html /tmp/e3/shots-<ad>
+```
+
+Revize edilen işler: AŞAMA 1, 4, 5, 6–12 bölümlerindeki "revize edildi" satırlarına bak.
+
+---
+
 ## BÖLÜM A · Ana prompt (ilk mesaj)
 
 Aşağıdaki metni olduğu gibi Claude Code'a gönder:
@@ -26,7 +64,7 @@ Kurallar:
 1. Rehber dili Türkçe. ASD-STE100 tarzı yaz: kısa cümle, bir cümlede bir talimat, edilgen yok, deyim yok, emoji yok.
 2. Her teknik terimi ilk kullanımda tanımla.
 3. Her adım şu yapıda olsun: GEREKENLER > numaralı adımlar > BAŞARI KONTROLÜ > OLMAZSA > NEDEN.
-4. Her lehim ve bağlantı adımına bir görsel ekle. Görselleri "exploded-3d" skill tarzında, parçalanabilir etkileşimli 3B model olarak üret (kullanıcı isteği 2026-12-10; AŞAMA 1–5'in izometrik figürleri yerinde kalır). Görsel yoksa adımı bitmiş sayma.
+4. Her lehim ve bağlantı adımına bir görsel ekle. Görselleri "exploded-3d-q" skill'i ile, parçalanabilir etkileşimli 3B model olarak üret. Her parçada yapım ve temin bilgisi olsun. Kurallar: "3B STANDARDI" bölümü (kullanıcı isteği 2026-12-10). AŞAMA 1–5'in düz izometrik SVG figürleri anatomy skill'i ile yerinde kalır. Görsel yoksa adımı bitmiş sayma.
 5. Güvenlik uyarılarını (lityum pil, havya, kısa devre) ilgili adımın başına koy, sonuna değil.
 6. Fiyat, mağaza linki ve stok bilgisi uydurma. Bilmiyorsan "satın alırken kontrol et" yaz.
 7. Kodu PlatformIO + Arduino framework ile yaz. Hedef kart: ESP32 DevKit V1.
@@ -167,7 +205,7 @@ docs/                     (rehber, Türkçe, adım adım)
   00-baslamadan-once.md
   01-robot-anatomisi.md
   ...
-visuals/                  (anatomy skill SVG/HTML figürleri)
+visuals/                  (3B: exploded-3d-q sayfaları NN-ad-3b.html; düz SVG: anatomy figürleri)
 hardware/
   bom.csv
   wiring.md               (kablo tablosu)
@@ -200,6 +238,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Yap: `docs/01-robot-anatomisi.md`. Robotun her parçasını ve görevini anlat.
 - Görsel: anatomy skill ile patlatılmış (parçaları ayrık) izometrik figür. Kullanıcı bir parçanın üstüne gelince adı ve görevi görünsün.
 - İkinci görsel: blok şema. Güç akışı ve sinyal akışı ayrı renkte.
+- 3B görsel: exploded-3d-q ile bütün robot (`visuals/01-robot-3b.html`). Kabul ölçütleri: 3B STANDARDI.
 - Kabul ölçütü: P01–P33 kodları figürde ve metinde aynı.
 
 ### AŞAMA 2 · Malzeme ve alet listesi
@@ -222,6 +261,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Adımlar: havyayı 330–350 °C'ye ayarla, ucu kalayla, pertinaksa 10 pin header lehimle, iki kabloyu uç uca ekle ve makaronla kapat.
 - İyi lehim ve kötü lehim (soğuk lehim, köprü, fazla lehim) karşılaştırması.
 - Görsel: anatomy skill ile "havya ucu – pad – pin – lehim teli" yakın plan izometrik figür; doğru açı ve sıra animasyonlu.
+- 3B görsel: exploded-3d-q ile lehim noktası, iyi ve kötü lehim, kablo ekleme (`visuals/04-*-3b.html`). Kabul ölçütleri: 3B STANDARDI.
 - Kabul ölçütü: okuyucu 10 temiz header lehimini kontrol listesiyle doğrulayabiliyor.
 
 ### AŞAMA 5 · Multimetre ve ilk program
@@ -229,6 +269,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Yap: `docs/05-multimetre-ve-ilk-program.md`, `firmware/tests/blink`.
 - Multimetre: DC voltaj ölçme, süreklilik testi (bip), kutup (artı/eksi) kontrolü.
 - Bilgisayar: VS Code + PlatformIO kurulumu, USB sürücüsü (CP2102 veya CH340), ESP32'ye LED yakma programı yükleme.
+- 3B görsel: exploded-3d-q ile multimetre ve ESP32 ölçümü (`visuals/05-multimetre-3b.html`). Kabul ölçütleri: 3B STANDARDI.
 - Kabul ölçütü: GPIO2 LED'i yanıp sönüyor. Seri ekranda "ESP32 hazir" yazısı görünüyor.
 
 ### AŞAMA 6 · Güç sistemi
@@ -240,7 +281,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
   3. Sigorta ve anahtarı seri bağla.
   4. Buck kartını bağla. ESP32 bağlamadan çıkışı 5,0 V'a ayarla.
   5. Pilleri tak. Multimetreyle VBAT ve 5 V'u ölç.
-- Görsel: kablo yolu 3B model (exploded-3d tarzı); her lehim noktası numaralı.
+- Görsel: exploded-3d-q ile kablo yolu 3B modeli (`visuals/06-guc-sistemi-3b.html`); her lehim noktası numaralı. Kabul ölçütleri: 3B STANDARDI.
 - Kabul ölçütü: VBAT 9,0–12,6 V arası. Buck çıkışı 4,9–5,1 V. Anahtar kapalıyken çıkış 0 V.
 
 ### AŞAMA 7 · Tekerlek motorları
@@ -249,6 +290,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Lehim: her motor ucuna kablo; iki uç arasına 100 nF kondansatör. TB6612 kartına header.
 - Masa üstü test: robot tekerlekleri havada. İleri, geri, sol, sağ, dur.
 - Kod: PWM tavanı ayarlanabilir. Yön yanlışsa koddan ters çevirme seçeneği.
+- Görsel: exploded-3d-q ile kontrol kartı ve motorlar (`visuals/07-motorlar-3b.html`). Montaj sırası sekmesi 7.1–7.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI.
 - Kabul ölçütü: her iki motor iki yönde dönüyor. "İleri" komutunda iki tekerlek de ileri dönüyor.
 
 ### AŞAMA 8 · Enkoder ve düz gitme
@@ -256,12 +298,14 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Yap: `docs/08-enkoder.md`, `firmware/tests/encoders`.
 - Enkoder darbelerini say. Tekerlek tur başı darbe sayısını kalibre et.
 - Basit hız eşitleme (P kontrol) ile düz gitme.
+- Görsel: exploded-3d-q ile enkoder kabloları ve çekme dirençleri (`visuals/08-enkoder-3b.html`). Montaj sırası sekmesi 8.1–8.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI.
 - Kabul ölçütü: robot 2 m düz zeminde 10 cm'den az sapıyor.
 
 ### AŞAMA 9 · Mesafe sensörleri
 
 - Yap: `docs/09-mesafe-sensorleri.md`, `firmware/tests/tof`.
 - Üç VL53L0X aynı I2C adresiyle gelir. XSHUT ile sırayla aç ve 0x30, 0x31, 0x32 adresi ver.
+- Görsel: exploded-3d-q ile üç mesafe sensörü ve tutucu (`visuals/09-mesafe-sensorleri-3b.html`). Montaj sırası sekmesi 9.1–9.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI.
 - Kabul ölçütü: seri ekranda üç sensör ayrı mm değeri veriyor. Elle kapatınca değer düşüyor.
 
 ### AŞAMA 10 · Uçurum sensörü ve tampon
@@ -269,6 +313,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Yap: `docs/10-ucurum-ve-tampon.md`, `firmware/tests/safety`.
 - TCRT5000 potansiyometresini masa kenarında ayarla.
 - Tampon: mikro switch, ön tampon kolu bastırır.
+- Görsel: exploded-3d-q ile uçurum sensörleri ve tampon switch'leri (`visuals/10-ucurum-ve-tampon-3b.html`). Montaj sırası sekmesi 10.1–10.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI.
 - Kabul ölçütü: sensör masa kenarına gelince "UCURUM" yazıyor. Tampona basınca "CARPMA" yazıyor.
 
 ### AŞAMA 11 · Pil ölçümü
@@ -276,13 +321,14 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Yap: `docs/11-pil-olcumu.md`, `firmware/tests/battery`.
 - 100 kΩ / 33 kΩ bölücü. Multimetre değeriyle kod değerini karşılaştırıp düzeltme katsayısı bul.
 - Eşikler: 10,5 V altında "düşük pil" ve eve dönüş yok, sadece dur ve uyar. 9,9 V altında motorları kapat.
+- Görsel: exploded-3d-q ile pil voltaj bölücüsü (`visuals/11-pil-olcumu-3b.html`). Montaj sırası sekmesi 11.1–11.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI.
 - Kabul ölçütü: kod ile multimetre farkı 0,1 V'tan az.
 
 ### AŞAMA 12 · Fan ve yan fırça
 
 - Yap: `docs/12-fan-ve-firca.md`, `firmware/tests/cleaning`.
 - MOSFET devresi: kapıya 100 Ω seri, 10 kΩ GND'ye, yüke ters paralel 1N5819.
-- Görsel: pertinaks üstünde MOSFET yerleşimi, 3B model (üstten görünüm düğmesi ile).
+- Görsel: exploded-3d-q ile pertinaks üstünde MOSFET yerleşimi, fan ve fırça (`visuals/12-fan-ve-firca-3b.html`). Montaj sırası sekmesi 12.1–12.5 sırasındadır. Kabul ölçütleri: 3B STANDARDI.
 - Kabul ölçütü: fan ve fırça PWM ile yavaş-hızlı değişiyor. ESP32 resetlenmiyor.
 
 ### AŞAMA 13 · Gövde tasarımı ve üretimi
@@ -290,7 +336,8 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Yap: `hardware/cad/` içinde OpenSCAD parametrik modeller: taban, toz haznesi, tampon, motor yuvası, sensör tutucu, örümcek kabuk, 8 bacak (2'si fırça kolu).
 - STL dışa aktar. Baskı ayarı tablosu (PLA veya PETG, doluluk, destek).
 - Yazıcı yoksa: dekota için 1:1 kesim şablonu (A4 sayfalara bölünmüş PDF).
-- Görsel: patlatılmış montaj figürü (anatomy skill) ve `site/` içinde döndürülebilir 3B STL görüntüleyici.
+- Görsel: exploded-3d-q ile gövde montaj modeli (`visuals/13-govde-3b.html`): her gövde parçasında baskı veya dekota yapım adımları. Kabul ölçütleri: 3B STANDARDI.
+- `site/` içindeki döndürülebilir model de exploded-3d-q sayfasıdır. Ayrı bir STL görüntüleyici yazılmaz.
 - Kabul ölçütü: tüm parçalar 28 cm çap ve 9 cm yükseklik içinde. Motor ve sensör ölçüleri BOM ile uyumlu.
 
 ### AŞAMA 14 · Ana devre kartı ve montaj
@@ -298,7 +345,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Yap: `docs/14-ana-kart-ve-montaj.md`, `hardware/wiring.md` tam tablo.
 - Pertinaks üstünde: ESP32 dişi soket, güç dağıtımı, 470 µF kondansatörler, MOSFET'ler, bölücü, JST konnektörler.
 - Sıra: kartı lehimle > süreklilik testi > ESP32 takmadan güç ver > 5 V ve 3,3 V ölç > ESP32'yi tak > gövdeye monte et.
-- Görsel: kartın üstten yerleşim planı ve alttan lehim izleri. Her kablo tabloda numaralı.
+- Görsel: exploded-3d-q ile ana kart ve robot montajı (`visuals/14-ana-kart-3b.html`): kartın üst yüzü, alt yüzdeki kablolar ve gövdeye montaj sırası. Her kablo tabloda numaralı. Kabul ölçütleri: 3B STANDARDI.
 - Kabul ölçütü: tüm test programları monte edilmiş robotta tekrar geçiyor.
 
 ### AŞAMA 15 · Ana yazılım (davranış)
@@ -318,6 +365,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 
 - Yap: `docs/17-orumcek-kabugu.md`. Kabuk ve bacak montajı, boyama.
 - İsteğe bağlı: PCA9685 + SG90 servo ile bacak sallama. Servolar için ayrı 5 V 3 A buck kullan. ESP32'nin 5 V hattını kullanma.
+- Görsel: exploded-3d-q ile kabuk ve bacaklar (`visuals/17-orumcek-kabugu-3b.html`). Başlangıç: `.claude/skills/exploded-3d-q/examples/spider-robot.html`. Ölçüler, parçalar ve kararlar bu projenin değerleridir (28 cm çap, 9 cm yükseklik, bacakla yürüme yok, servo sadece isteğe bağlı). Kabul ölçütleri: 3B STANDARDI.
 - Kabul ölçütü: kabuk takılıyken sensör görüşü kapanmıyor. Bacaklar 9 cm yükseklik sınırını aşmıyor.
 
 ### AŞAMA 18 · Kalibrasyon, test parkuru, sorun giderme
@@ -330,7 +378,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 ### AŞAMA 19 · Bakım ve yayın
 
 - Yap: `docs/19-bakim.md` (hazne boşaltma, fırça temizliği, saç sarılması, paspas yıkama, pil saklama). `site/` GitHub Pages yayını.
-- Son kontrol: tüm linkler çalışıyor, tüm görseller açılıyor, tüm test programları derleniyor.
+- Son kontrol: tüm linkler çalışıyor, tüm görseller açılıyor, tüm test programları derleniyor. Her 3B sayfa exploded-3d-q denetiminden 0 hatayla geçiyor.
 - Kabul ölçütü: GitHub Pages adresi açılıyor. Rehber baştan sona gezilebiliyor.
 
 ---
@@ -349,7 +397,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 Bu bölüm, ilk konuşmadaki ek istekleri kayda alır. Bölüm B kararlarını değiştirmez. Sadece C aşamalarının çıktısına şart ekler.
 
 - E1. Rehber GitHub Pages ile yayınlanır. Site etkileşimlidir: okuyucu figürlerde parçaların üstüne gelir, adı ve görevi görür.
-- E2. Robot, bir bilgisayar kasasının parça parça anlatımı gibi gösterilir: her parça ayrı, 3B görünümlü bir figürdedir. AŞAMA 6'dan başlayarak figürler `exploded-3d` skill tarzında parçalanabilir 3B modeldir (kullanıcı isteği 2026-12-10).
+- E2. Robot, bir bilgisayar kasasının parça parça anlatımı gibi gösterilir: her parça ayrı, 3B görünümlü bir figürdedir. Bütün 3B figürler `exploded-3d-q` skill'i ile parçalanabilir 3B modeldir. Her parçada yapım ve temin bilgisi vardır (kullanıcı isteği 2026-12-10; 3B STANDARDI bölümü).
 - E3. Alışveriş listesi rehberin başındadır. Okuyucu ilk lehimden önce tüm parçaları alır. Sıra: AŞAMA 2 (liste) önce, AŞAMA 4 (lehim) sonra.
 - E4. Her parça için en az bir alternatif yazılır. Alternatif, Bölüm B'deki pin haritasını ve güç mimarisini bozmamalıdır. Bozan alternatif "UYUMSUZ: neden" notuyla yazılır.
 - E5. Robotun tüm kodunu Claude Code yazar. Okuyucu kod yazmaz. Okuyucu sadece kodu yükler ve gerekirse `config.h` içindeki sayıları değiştirir.

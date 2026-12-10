@@ -20,6 +20,20 @@ const FAMILIES = [
 const v3 = (ex = [0, 0, 0]) => [ex[0] * MM, ex[2] * MM, -ex[1] * MM];
 
 // build(api, buildOpts) → model. o: { info, groups, layers, mode, allow, order, masses, rename, motion, title }
+// Bütün alt nesnelerin konumunu ve geometrisini k ile ölçekle (bir kez). Dönüşler ve ölçekler değişmez.
+const scaledGeo = new WeakSet();
+function bakeScale(root, k) {
+  const tmp = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+  root.traverse((o) => {
+    o.position.multiplyScalar(k);
+    if (o.geometry && !scaledGeo.has(o.geometry)) { o.geometry.scale(k, k, k); scaledGeo.add(o.geometry); }
+    if (o.isInstancedMesh) {
+      for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, tmp); tmp.decompose(p, q, sc); p.multiplyScalar(k); tmp.compose(p, q, sc); o.setMatrixAt(i, tmp); }
+      o.instanceMatrix.needsUpdate = true;
+    }
+  });
+}
+
 export function toParts(build, o = {}) {
   const items = new Map();
   const spinners = [];
@@ -44,13 +58,19 @@ export function toParts(build, o = {}) {
       }
       if (!it) items.set(code, (it = { code, objs: [], ex, stage: opt.stage || 0, step: opt.step ?? null, layer: opt.layer }));
       if (opt.step != null && (it.step == null || opt.step < it.step)) it.step = opt.step;
+      // st: parçanın takıldığı aşama (önceki aşamaların parçaları montaj sırasında önce gelir).
+      if (opt.st != null && (it.st == null || opt.st < it.st)) it.st = opt.st;
       it.objs.push(w);
       return w;
     },
   };
   const model = build(api, o.buildOpts) || {};
   // Bütün adımlar görünür: montaj sırasını motor yönetir.
-  if (model.MODES && model.setMode && o.mode !== false) model.setMode(o.mode ?? model.MODES.length - 1);
+  if (model.MODES && model.setMode && o.mode !== false) {
+    // Sahne durumu anında kurulur (geçiş animasyonu yok); kablolar varsa yeniden oturtulur.
+    const mi = o.mode ?? model.MODES.length - 1;
+    if (model.settle) model.settle(mi); else model.setMode(mi, true);
+  }
   // Konileri ve benzeri yardımcıları gizle (motor her nesneyi bir parçaya bağlar).
   loose.traverse((m) => { if (m.isMesh) m.userData.noCollide = true; });
 
@@ -78,7 +98,7 @@ export function toParts(build, o = {}) {
     const make = base ? { ...base, ...(o.make?.[code] || {}) } : { mode: "buy", joins: "—" };
     make.connects = [...new Set((make.connects || []).map(resolve).filter((c) => c && c !== code))];
     const layerEx = it.layer && o.layers?.[it.layer] ? o.layers[it.layer] : [0, 0, 0];
-    let ex0 = o.ex?.[code] || it.ex;
+    let ex0 = o.ex?.[code] || Object.entries(o.ex || {}).find(([k]) => k.endsWith("*") && code.startsWith(k.slice(0, -1)))?.[1] || it.ex;
     // Alt yüz parçaları aşağı ayrılamaz (zemin). o.under verilirse yana çıkar.
     if (o.under && ex0[2] < 0) ex0 = o.under;
     const mul = o.exMul?.[code.split("-")[0]] ?? o.exMul?.[code];
@@ -101,18 +121,20 @@ export function toParts(build, o = {}) {
       build() {
         const g = new THREE.Group();
         g.rotation.x = -Math.PI / 2;
-        g.scale.setScalar(MM);
+        // Ölçeği geometriye göm: denetim payları (temas 0,12 cm, çakışma 0,05 cm) geometri biriminde ölçülür.
+        // Grup ölçeği 0,1 kalsaydı paylar 10 kat dar olurdu.
+        if (!it.baked) { for (const w of it.objs) bakeScale(w, MM); it.baked = true; }
         for (const w of it.objs) g.add(w);
+        // o.lift (mm): bütün sahneyi kaldırır. Zeminin altında kalan altlık (MAT) için.
+        if (o.lift) g.position.y = o.lift * MM;
         // Düz yazı levhaları ve boyutsuz yardımcılar çarpışmaya girmez.
         g.traverse((m) => { if (m.isMesh && m.geometry?.type === "PlaneGeometry") m.userData.noCollide = true; });
         return g;
       },
     };
     if (o.order) def.order = o.order(code, it);
-    else def.order = code === "MAT" ? -1 : (it.step ?? 0) * 1000 + made.indexOf(code);
+    else def.order = code === "MAT" ? -1 : ((it.st ?? o.st0 ?? 0) * 100 + (it.step ?? 0)) * 1000 + made.indexOf(code);
     if (o.allow?.[code]) def.allowOverlap = o.allow[code];
-    // Elde tutulan test nesneleri (karton, kâğıt, kalem): eli modellemiyoruz, bu yüzden serbest sayılır.
-    if (o.floating?.includes(code)) def.floating = true;
     return def;
   });
   // İzinli çakışmalar iki yönlüdür; liste [a, b, neden] biçiminde de verilebilir.
