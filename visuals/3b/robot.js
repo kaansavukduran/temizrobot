@@ -3,6 +3,7 @@
 // Yerleşim AŞAMA 13'e kadar ÖNERİ niteliğindedir.
 
 import * as THREE from "three";
+import { Rope, linkRopes, boxCol } from "./rope.js";
 import { M, mat, box, boxC, cylZ, rod, cylAlong, sphere, extrude, circlePts, arcBand, polar, wire, label, perfTexture, headerRow, group } from "./kit.js";
 
 // Katlar ve ayrılınca kaymaları (mm).
@@ -17,6 +18,18 @@ const WHEEL_R = 21.5, TRACK = 212; // tekerlek yarıçapı ve iki tekerlek aras�
 export function buildRobot(api) {
   const { add } = api;
   let led = null;
+  const ropes = [];
+  // Kablo: fizik benzetimiyle yerleşir (yerçekimi, sabit boy, bükülme direnci, çarpışma).
+  const cable = (name, o) => { const r = new Rope(o).settle(o.settle ?? 3); r.name = name; ropes.push(r); return r; };
+  // Birlikte yerleşen kablolar: birbirine çarpar, iç içe geçmez.
+  const cableSet = (specs) => {
+    const rs = specs.map(([name, o]) => { const r = new Rope(o); r.name = name; ropes.push(r); return r; });
+    linkRopes(...rs);
+    for (let t = 0; t < 3; t += 1 / 240) for (const r of rs) r.step(1 / 240);
+    for (let k = 0; k < 300; k++) for (const r of rs) r.relax(1);
+    for (const r of rs) r.update();
+    return rs;
+  };
   const C = {
     plate: M.plastic(0x3b3f45),
     deck: M.plastic(0x8d9198),
@@ -65,21 +78,22 @@ export function buildRobot(api) {
   // P05 sarhoş teker.
   {
     const cx = 116;
-    add("P05", group(sphere([cx, 0, 4.6], 4.6, M.steel), cylZ(cx, 0, 5.2, 7, 2.8, M.black, 32), boxC(cx, 0, 8, 9, 32, 2, M.black, 0.8), cylZ(cx, -12.5, 10, 1.4, 0.6, M.steel, 12), cylZ(cx, 12.5, 10, 1.4, 0.6, M.steel, 12)), { layer: "A", ex: [15, 0, -15] });
+    add("P05", group(sphere([cx, 0, 4.6], 4.6, M.steel), cylZ(cx, 0, 5.2, 7, 2.8, M.black, 32), boxC(cx, 0, 8, 9, 32, 2, M.black, 0.8), cylZ(cx, -12.5, 7.4, 1.4, 0.6, M.steel, 12), cylZ(cx, 12.5, 7.4, 1.4, 0.6, M.steel, 12)), { layer: "A", ex: [15, 0, -15] });
   }
 
   // P07 uçurum sensörleri (TCRT5000), sol-ön ve sağ-ön.
   for (const side of [1, -1]) {
     const y = side * 34;
     const g = group(
-      box(91, y - 6.5, 7.8, 27, 13, 1.6, M.pcbBlue, 0.4),
-      box(109.5, y - 6.3, 5.6, 7, 12.6, 2.2, M.black, 0.4),
-      cylZ(113, y - 3.2, 1.2, 2.5, 6.6, mat(0x5a8fd8, { rough: 0.15, opacity: 0.85, depthWrite: true }), 20),
-      cylZ(113, y + 3.2, 1.2, 2.5, 6.6, M.chip, 20),
-      box(97, y - 3, 9.4, 6, 6, 3.4, mat(0x2b5fbf, { rough: 0.4 }), 0.5),
-      cylZ(100, y, 12.8, 1.6, 0.4, M.white, 16),
-      box(103.5, y - 2.5, 9.4, 4, 5, 1.2, M.chip),
-      headerRow(92.8, y - 2.54, 9.4, 3, { axis: "y", pin: 6, down: 0 }),
+      // Kart taban plakasının altına vidalanır; parçalar aşağı, zemine bakar.
+      box(91, y - 6.5, 8.4, 27, 13, 1.6, M.pcbBlue, 0.4),
+      box(109.5, y - 6.3, 6.2, 7, 12.6, 2.2, M.black, 0.4),
+      cylZ(113, y - 3.2, 1.6, 2.5, 4.6, mat(0x5a8fd8, { rough: 0.15 }), 20),
+      cylZ(113, y + 3.2, 1.6, 2.5, 4.6, M.chip, 20),
+      box(97, y - 3, 5, 6, 6, 3.4, mat(0x2b5fbf, { rough: 0.4 }), 0.5),
+      cylZ(100, y, 4.6, 1.6, 0.4, M.white, 16),
+      box(103.5, y - 2.5, 7.2, 4, 5, 1.2, M.chip),
+      headerRow(92.8, y - 2.54, 5.9, 3, { axis: "y", pin: 6, down: -3.5 }),
     );
     add("P07", g, { layer: "A", ex: [10, side * 10, -20] });
   }
@@ -146,7 +160,7 @@ export function buildRobot(api) {
 
     const gy = s > 0 ? 91 : -100;
     const motor = group(
-      box(-6, gy, 16.5, 12, 9, 10, C.gear, 0.8),
+      box(-6, gy, 15.7, 12, 9, 11.6, C.gear, 0.8),
       cylAlong([0, s * 101.5, WHEEL_R], [0, 1, 0], 1.5, 3, M.steel, 12),
       cylAlong([0, s * 83.5, WHEEL_R], [0, 1, 0], 5.8, 15, C.motor, 32),
       cylAlong([0, s * 75.3, WHEEL_R], [0, 1, 0], 6.8, 1.4, M.pcbGreen, 24),
@@ -154,9 +168,9 @@ export function buildRobot(api) {
       ...[-3.8, -1.3, 1.3, 3.8].map((x) => boxC(x, s * 75.3, 27.6, 0.6, 0.6, 2.4, M.gold)),
     );
     add("P03", motor, { layer: "B", ex: [0, s * 38, 0] });
-    add("P23", boxC(0, s * 75.8, 28.1, 4, 1.6, 3.6, mat(0xd88b2a, { rough: 0.5 }), 0.6), { layer: "B", ex: [0, s * 38, 14] });
-    const y0 = s > 0 ? 75 : -99;
-    add("G6", group(box(-8.5, y0, PLATE_TOP, 17, 24, 2.5, M.plastic(0x5c6068), 1), box(-8, s > 0 ? 93 : -98, 26.5, 16, 5, 1.8, M.plastic(0x5c6068), 0.6), ...[-6, 6].map((x) => cylZ(x, s > 0 ? 95.5 : -95.5, 28.3, 1.2, 0.8, M.steel, 12))), { layer: "B", ex: [0, s * 20, 10] });
+    add("P23", boxC(0, s * 75.8, 30.65, 4, 1.6, 3.6, mat(0xd88b2a, { rough: 0.5 }), 0.6), { layer: "B", ex: [0, s * 38, 14] });
+    const y0 = s > 0 ? 77 : -101;
+    add("G6", group(box(-8.5, y0, PLATE_TOP, 17, 24, 1.7, M.plastic(0x5c6068), 0.8), box(-8, s > 0 ? 93 : -98, 27.3, 16, 5, 1.8, M.plastic(0x5c6068), 0.6), ...[-6, 6].map((x) => cylZ(x, s > 0 ? 95.5 : -95.5, 29.1, 1.2, 0.8, M.steel, 12))), { layer: "B", ex: [0, s * 20, 10] });
   }
 
   // P30 aralık parçaları (tabandan ara kata), pirinç altıgen.
@@ -239,7 +253,9 @@ export function buildRobot(api) {
     // P27 denge fişi (JST-XH 4 pin) ve P28 pil kabloları.
     add("P27", group(box(64, 44, PLATE_TOP, 12, 6, 5.5, C.jst, 0.4), ...[0, 1, 2, 3].map((i) => boxC(65.5 + i * 3, 47, PLATE_TOP + 5.4, 1, 1, 0.3, M.chip))), { layer: "B", ex: [0, 20, 30] });
     const cols = [C.wireBlack, C.wireYel, C.wireBlu, C.wireRed];
-    add("P28", group(...cols.map((m, i) => wire([[65.5 + i * 3, 47, PLATE_TOP + 5.5], [65.5 + i * 3, 46, PLATE_TOP + 12], [62 + i * 6, 39.5, PLATE_TOP + 16 + i * 0.6]], 0.6, m, 16))), { layer: "B", ex: [0, 20, 30] });
+    const balCol = [{ type: "floor", z: PLATE_TOP }, boxCol(58, 35.5, PLATE_TOP, 61, 3.5, 20), boxCol(64, 44, PLATE_TOP, 12, 6, 5.5), boxCol(58, -39, PLATE_TOP, 61, 78, 2.5)];
+    const bal = cableSet(cols.map((m, i) => [`denge ${i + 1}`, { a: [66 + i * 14, 37.2, PLATE_TOP + 20.6], aDir: [0, 0, 1], b: [65.5 + i * 3, 47, PLATE_TOP + 5.5], bDir: [0, 0, 1], length: 40 + i * 8, radius: 0.6, colliders: balCol, material: m }]));
+    add("P28", group(...bal.map((r) => r.mesh)), { layer: "B", ex: [0, 20, 30] });
   }
 
   // P18 yan fırça motoru (dikey) ve P23 kondansatör.
@@ -250,7 +266,7 @@ export function buildRobot(api) {
       boxC(mx, my, 16.5, 12, 10, 9, C.gear, 0.8),
       cylZ(mx, my, 25.5, 5.8, 15, C.motor, 32),
       cylZ(mx, my, 40.5, 4.2, 1.6, M.pcbGreen, 24),
-      cylZ(mx, my, 3, 1.5, 14, M.steel, 12),
+      cylZ(mx, my, 8.6, 1.5, 7.9, M.steel, 12),
       boxC(mx - 2.8, my, 42.1, 1.2, 1.2, 2.4, M.copper),
       boxC(mx + 2.8, my, 42.1, 1.2, 1.2, 2.4, M.copper),
     ), { layer: "B", ex: [0, 0, 35] });
@@ -282,8 +298,16 @@ export function buildRobot(api) {
 
   // ================= KAT C · Ara kat ve elektronik =================
   {
+    // Kablo çarpıştırıcıları: ara kat (delikli disk), iki pertinaks, XT60, sensör kartı ve braketi.
+    C.deckCol = [
+      { type: "cylZ", c: [0, 0], r: 126, z0: DECK, z1: DT, holes: [{ c: [-56, 62], r: 3.6 }] },
+      boxCol(-30, -35, BZ0, 92, 70, 1.6), boxCol(-108, -46, BZ0, 70, 92, 1.6),
+      boxCol(-70, 18, BZ1, 8, 26, 8), boxCol(56, -27, BZ1, 5.8, 37, 6),
+      boxCol(117 - 4.5, -7.5, DT, 9, 15, 2), boxCol(117 + 2.7, -6.5, DT + 2, 1.6, 13, 10),
+      ...[[-104.5, -42.5], [-104.5, 42.5], [-41.5, -42.5], [-41.5, 42.5], [-26.5, -31.5], [58.5, -31.5], [-26.5, 31.5], [58.5, 31.5]].map(([x, y]) => ({ type: "cylZ", c: [x, y], r: 2.4, z0: DT, z1: BZ1 + 1 })),
+    ];
     // G2 ara kat diski: aralık parçası delikleri ve kablo geçiş deliği.
-    add("G2", extrude(circlePts(0, 0, 126, 120), DECK, 3, C.deck, { holes: [...[[40, 62], [40, -62], [-75, 70], [-75, -70]].map(([x, y]) => circlePts(x, y, 1.7, 16).reverse()), circlePts(-56, 62, 2.8, 20).reverse()] }), { layer: "C" });
+    add("G2", extrude(circlePts(0, 0, 126, 120), DECK, 3, C.deck, { holes: [...[[40, 62], [40, -62], [-75, 70], [-75, -70]].map(([x, y]) => circlePts(x, y, 1.7, 16).reverse()), circlePts(-56, 62, 4, 24).reverse()] }), { layer: "C" });
     for (const [x, y] of [[40, 62], [40, -62], [-75, 70], [-75, -70]]) add("P30", group(cylZ(x, y, DT, 3, 1.8, M.steel, 24), boxC(x, y, DT + 1.75, 4.2, 0.7, 0.1, M.chip)), { layer: "C", ex: [0, 0, 25] });
 
     // P25 iki pertinaks ve ayak parçaları.
@@ -333,17 +357,20 @@ export function buildRobot(api) {
 
     // P20 MOSFET'ler (TO-220), P21 diyotlar, P22 dirençler.
     for (const y of [-31, -18]) {
+      // Yatık montaj: bacaklar 90° bükülür, gövde soğutma levhası altta kalarak dirençlerin üstüne yatar.
+      // Dik montajda MOSFET kabuğa değerdi (kabuk iç yüzeyi bu bölgede yaklaşık 88 mm).
       add("P20", group(
-        box(40.7, y, BZ1 + 3, 1.3, 10, 15.5, M.steel),
-        cylAlong([41.35, y + 5, BZ1 + 15.2], [1, 0, 0], 1.6, 1.4, M.chip, 16),
-        box(42, y, BZ1 + 3, 4.5, 10, 9, M.chip, 0.3),
-        ...[2, 5, 8].map((o) => box(43.8, y + o - 0.4, BZ1, 0.8, 0.8, 3, M.steel)),
+        box(26.5, y, BZ1 + 3, 15.5, 10, 1.3, M.steel),
+        cylZ(29.1, y + 5, BZ1 + 4.3, 1.6, 0.4, M.chip, 16),
+        box(33, y, BZ1 + 4.3, 9, 10, 4.5, M.chip, 0.3),
+        ...[2, 5, 8].map((o) => box(43.8, y + o - 0.4, BZ1, 0.8, 0.8, 7.5, M.steel)),
+        ...[2, 5, 8].map((o) => box(42, y + o - 0.4, BZ1 + 6.2, 2.6, 0.8, 0.8, M.steel)),
       ), { layer: "C", ex: [0, 0, 32] });
       add("P21", group(
         cylAlong([51.6, y + 5, BZ1 + 1.6], [1, 0, 0], 1.35, 5.2, M.chip, 18),
         cylAlong([53.6, y + 5, BZ1 + 1.6], [1, 0, 0], 1.4, 0.8, M.matte(0xd6d6d6), 18),
         rod([46.6, y + 5, BZ1], [49, y + 5, BZ1 + 1.6], 0.3, M.steel, 6),
-        rod([54.2, y + 5, BZ1 + 1.6], [56.6, y + 5, BZ1], 0.3, M.steel, 6),
+        rod([54.2, y + 5, BZ1 + 1.6], [55.2, y + 5, BZ1], 0.3, M.steel, 6),
       ), { layer: "C", ex: [0, 0, 24] });
     }
     const bandCols = [0x8b4513, 0x111111, 0xd32f2f, 0xc9a24a];
@@ -356,14 +383,14 @@ export function buildRobot(api) {
       ), { layer: "C", ex: [0, 0, 20] });
     }
     // P27 JST konnektörleri (ana kart ön kenarı).
-    for (const y of [-30, -20, -6, 4]) add("P27", group(box(55, y, BZ1, 5.8, 8, 6, C.jst, 0.4), ...[1.5, 4, 6.5].map((o) => boxC(57.9, y + o, BZ1 + 1.5, 0.64, 0.64, 4.4, M.gold))), { layer: "C", ex: [10, 0, 22] });
+    for (const y of [-27, -18, -8, 2]) add("P27", group(box(56, y, BZ1, 5.8, 8, 6, C.jst, 0.4), ...[1.5, 4, 6.5].map((o) => boxC(58.9, y + o, BZ1 + 1.5, 0.64, 0.64, 4.4, M.gold))), { layer: "C", ex: [10, 0, 22] });
 
     // P11 BMS.
     add("P11", group(
-      box(-104, -42, BZ1, 24, 50, 1.6, M.pcbGreen, 0.4),
-      ...Array.from({ length: 6 }, (_, i) => box(-100 + (i % 2) * 9, -38 + Math.floor(i / 2) * 9, BZ1 + 1.6, 6, 5, 1.1, M.chip)),
-      box(-101, -6, BZ1 + 1.6, 18, 5, 6, C.jst, 0.4),
-      ...[["B-", -100, 4.5], ["B+", -85, 4.5]].map(([t, x, y]) => label(t, [x, y, BZ1 + 1.61], 4, 2.4, { color: "#f2f2f2", size: 0.8 })),
+      box(-100, -40, BZ1, 24, 50, 1.6, M.pcbGreen, 0.4),
+      ...Array.from({ length: 6 }, (_, i) => box(-96 + (i % 2) * 9, -36 + Math.floor(i / 2) * 9, BZ1 + 1.6, 6, 5, 1.1, M.chip)),
+      box(-97, -4, BZ1 + 1.6, 18, 5, 6, C.jst, 0.4),
+      ...[["B-", -96, 6.5], ["B+", -81, 6.5]].map(([t, x, y]) => label(t, [x, y, BZ1 + 1.61], 4, 2.4, { color: "#f2f2f2", size: 0.8 })),
     ), { layer: "C", ex: [0, 0, 35] });
     // P13 buck (MP1584 biçimi).
     add("P13", group(
@@ -379,12 +406,17 @@ export function buildRobot(api) {
     // P16 XT60 çifti (takılı).
     add("P16", group(box(-70, 18, BZ1, 8, 15, 8, C.xt60, 0.8), box(-70, 33, BZ1, 8, 11, 8, C.xt60, 0.8), label("+", [-66, 25.5, BZ1 + 8.01], 3, 3, { color: "#7a5a00", size: 0.9 })), { layer: "C", ex: [0, 0, 30] });
     // P29 makaron ve P28 kablolar (XT60 arkasından kablo deliğine).
-    for (const [x, m] of [[-68, C.wireRed], [-64, C.wireBlack]]) {
+    // XT60 arkasından ara kattaki deliğe, oradan aşağı pil katına iner.
+    const xt = [[-68, C.wireRed], [-64, C.wireBlack]];
+    const xtR = cableSet(xt.map(([x, m]) => [`XT60 ${x}`, { a: [x, 50, BZ1 + 4], aDir: [0, 1, 0], b: [-56 + (x + 66) * 0.6, 62, DT - 14], bDir: [0, 0, 1], length: 44, radius: 0.9, n: 44, colliders: C.deckCol, material: m }]));
+    xt.forEach(([x], i) => {
       add("P29", cylAlong([x, 47, BZ1 + 4], [0, 1, 0], 1.9, 6, C.shrink, 16), { layer: "C", ex: [0, 0, 30] });
-      add("P28", wire([[x, 50, BZ1 + 4], [x, 55, BZ1 + 3], [x + 4, 60, DT + 3], [-56 + (x + 66) * 0.6, 62, DT + 0.5], [-56 + (x + 66) * 0.6, 62, DT - 6]], 0.9, m, 24), { layer: "C", ex: [0, 0, 30] });
-    }
-    for (const [y, m] of [[-28, C.wireRed], [-24, C.wireBlack]]) add("P28", wire([[-55, y, BZ1], [-45, y, DT + 0.8], [-35, y + 1, DT + 0.8], [-27, y + 2, BZ1]], 0.9, m, 24), { layer: "C", ex: [0, 0, 15] });
-    add("P28", wire([[60.8, 8, BZ1 + 3], [66, 8, DT + 0.8], [100, 2, DT + 0.8], [114, 0, DT + 2.5]], 0.6, C.wireGrn, 32), { layer: "C", ex: [0, 0, 15] });
+      add("P28", xtR[i].mesh, { layer: "C", ex: [0, 0, 30] });
+    });
+    // Güç kartından ana karta: iki kablo kart kenarından kıvrılarak geçer.
+    for (const r of cableSet([[-28, C.wireRed], [-24, C.wireBlack]].map(([y, m]) => [`kart ${y}`, { a: [-55, y, BZ1], aDir: [0, 0, 1], b: [-27, y + 2, BZ1], bDir: [0, 0, 1], length: 46, radius: 0.9, colliders: C.deckCol, material: m }]))) add("P28", r.mesh, { layer: "C", ex: [0, 0, 15] });
+    // Sensör kablosu: JST'den ön mesafe sensörünün pinine.
+    add("P28", cable("ön sensör", { a: [61.8, 6, BZ1 + 3], aDir: [1, 0, 0], b: [116.5, 0, DT + 10], bDir: [-1, 0, 0], length: 74, radius: 0.6, colliders: C.deckCol, material: C.wireGrn }).mesh, { layer: "C", ex: [0, 0, 15] });
 
     // P15 açma-kapama anahtarı (arka kenar).
     add("P15", group(box(-123, -10, DT, 11, 20, 10, M.black, 1), box(-121.5, -8, DT + 10, 8, 16, 1.2, M.black, 0.4), (() => { const r = box(-121, -7, DT + 10.5, 7, 7, 2.8, M.red, 0.6); r.rotation.y = 0.18; return r; })(), box(-121, 0, DT + 10.5, 7, 7, 1.4, M.black, 0.6)), { layer: "C", ex: [-20, 0, 30] });
@@ -396,31 +428,51 @@ export function buildRobot(api) {
       g.position.set(bx, by, 0);
       g.rotation.z = (a * Math.PI) / 180;
       g.add(boxC(0, 0, DT, 9, 15, 2, M.plastic(0x5c6068), 0.5));
-      g.add(boxC(3.5, 0, DT + 2, 1.6, 13, 12, M.pcbPurple, 0.3));
-      g.add(boxC(4.9, 0, DT + 7, 1.2, 4.6, 2.4, M.chip));
-      g.add(boxC(5.55, -1, DT + 7.7, 0.1, 1, 1, C.window));
-      g.add(boxC(5.55, 1, DT + 7.7, 0.1, 1, 1, C.window));
-      for (const o of [-5, -3, -1, 1, 3, 5]) g.add(boxC(3.5, o, DT + 13.5, 0.64, 0.64, 3, M.gold));
+      g.add(boxC(3.5, 0, DT + 2, 1.6, 13, 10, M.pcbPurple, 0.3));
+      g.add(boxC(4.9, 0, DT + 5, 1.2, 4.6, 2.4, M.chip));
+      g.add(boxC(5.55, -1, DT + 5.7, 0.1, 1, 1, C.window));
+      g.add(boxC(5.55, 1, DT + 5.7, 0.1, 1, 1, C.window));
+      // Pinler kartın arkasından içeri bakar (kabuğa değmez).
+      for (const o of [-5, -3, -1, 1, 3, 5]) g.add(boxC(1.2, o, DT + 9.7, 3, 0.64, 0.64, M.gold));
       add("P06", g, { layer: "C", ex: [polar(35, a)[0], polar(35, a)[1], 10] });
     }
   }
 
   // ================= KAT D · Örümcek kabuğu (G3) =================
   {
-    const Z0 = 66, R = 137, H = 21;
-    const zOn = (r) => Z0 + 3 + H * Math.sqrt(Math.max(0, 1 - (r / R) ** 2));
-    const prof = [];
-    for (let i = 0; i <= 40; i++) {
-      const u = Math.sin(((i / 40) * Math.PI) / 2);
-      prof.push(new THREE.Vector2(R * Math.sqrt(Math.max(0, 1 - u * u)) + 0.001, 3 + H * u));
-    }
-    const lathe = new THREE.LatheGeometry([new THREE.Vector2(140, 0), new THREE.Vector2(140, 3), ...prof], 120);
+    // Kabuk: kalınlığı 1,8 mm olan kapalı bir kubbe. Profil düz tepeli (üstel 4): kenarda dik iner,
+    // böylece içteki kartlar ve sensörler kabuğa değmez. Tepe en çok 90 mm (B1: yükseklik en çok 9 cm).
+    const Z0 = 66, R = 137, H = 21, T = 1.8;
+    const f = (r) => Math.sqrt(Math.max(0, 1 - (r / R) ** 4));
+    const zOn = (r) => Z0 + 3 + H * f(r);
+    const prof = [new THREE.Vector2(140, 0), new THREE.Vector2(140, 3)];
+    const N = 60;
+    const rs = Array.from({ length: N + 1 }, (_, i) => R * (1 - (i / N) ** 1.6)); // kenarda sık nokta
+    for (const r of rs) prof.push(new THREE.Vector2(Math.max(0.001, r), 3 + H * f(r)));
+    for (const r of rs.slice().reverse()) if (r <= R - T) prof.push(new THREE.Vector2(Math.max(0.001, r), 3 + H * f(r) - T));
+    prof.push(new THREE.Vector2(R - T, 0), new THREE.Vector2(140, 0));
+    const lathe = new THREE.LatheGeometry(prof, 144);
     const dome = new THREE.Mesh(lathe, new THREE.MeshStandardMaterial({ color: 0x2c2f33, roughness: 0.45, side: THREE.DoubleSide }));
     dome.rotation.x = Math.PI / 2;
     dome.position.z = Z0;
     const shell = group(dome);
     // Baş-göğüs ve karın tümsekleri (yassı elipsoid).
-    const bump = (x, y, rx, ry, h, m) => { const s = sphere([x, y, zOn(Math.hypot(x, y)) - h * 0.35], 1, m, 48); s.scale.set(rx, ry, h); return s; };
+    // Tümsek kabuğun yüzeyine oturur: üst yarısı h kadar yükselir, alt yarısı kabuk kalınlığı içinde kalır
+    // (kabuğun altından içeri sarkmaz, içteki parçalara değmez).
+    const bump = (x, y, rx, ry, h, m) => {
+      const g = new THREE.SphereGeometry(1, 48, 24);
+      g.rotateX(Math.PI / 2);
+      const pos = g.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const u = pos.getX(i), v = pos.getY(i), w = pos.getZ(i);
+        const px = x + rx * u, py = y + ry * v;
+        pos.setXYZ(i, px, py, zOn(Math.hypot(px, py)) - T * 0.5 + (w > 0 ? h * w : T * 0.4 * w));
+      }
+      g.computeVertexNormals();
+      const s = new THREE.Mesh(g, m);
+      s.castShadow = s.receiveShadow = true;
+      return s;
+    };
     shell.add(bump(30, 0, 52, 42, 7, C.shellHi));
     shell.add(bump(-62, 0, 38, 30, 6, C.shellHi));
     shell.add(bump(-62, 0, 22, 6, 6.6, mat(0x8a2a1d, { rough: 0.4 })));
@@ -440,12 +492,15 @@ export function buildRobot(api) {
       const front = Math.abs(a) === 50;
       const w = front ? 2.6 : 2.0;
       const base = [...polar(66, a), zOn(66) + w];
-      const knee = [...polar(101, a), zOn(101) + 9];
-      const foot = [...polar(134, a), Z0 + 3 + w];
+      const knee = [...polar(104, a), zOn(104) + 11];
+      const ankle = [...polar(128, a), zOn(128) + 4 + w];
+      const foot = [...polar(138.2, a), Z0 + 3 + w * 0.8];
       shell.add(sphere(base, w * 1.5, C.shellHi, 16));
       shell.add(rod(base, knee, w, C.shell, 12, w * 0.9));
       shell.add(sphere(knee, w * 1.1, C.shellHi, 14));
-      shell.add(rod(knee, foot, w * 0.9, C.shell, 12, w * 0.6));
+      shell.add(rod(knee, ankle, w * 0.9, C.shell, 12, w * 0.75));
+      shell.add(sphere(ankle, w * 0.85, C.shellHi, 12));
+      shell.add(rod(ankle, foot, w * 0.75, C.shell, 12, w * 0.6));
       shell.add(sphere(foot, w * 0.8, front ? mat(0xd0562c, { rough: 0.4 }) : C.shellHi, 12));
     }
     add("G3", shell, { layer: "D", glass: true });
@@ -464,6 +519,7 @@ export function buildRobot(api) {
 
   const focusV = new THREE.Vector3();
   return {
+    ropes,
     focus: () => focusV.set(pose.x, 0, -pose.y),
     status: () => `${drive.mode} · sol ${Math.round(drive.vL)} mm/s · sağ ${Math.round(drive.vR)} mm/s`,
     onExplode(e) {

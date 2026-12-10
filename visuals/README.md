@@ -14,8 +14,13 @@ Bu klasör rehberin etkileşimli figürlerini tutar. Figürleri `anatomy` skill 
 | `3b/kit.js` | Model yardımcıları (kutu, silindir, kablo, etiket). |
 | `3b/robot.js`, `3b/multimetre.js` | Modeller. Ölçüler mm. |
 | `3b/parts.js` | `src/parts.mjs` kopyası. Elle düzenleme. |
+| `3b/rope.js` | Fizik kablosu (Verlet ip modeli): sabit boy, yerçekimi, bükülme sınırı (komşu parçalar arası en çok 22°), sürtünme. Kablo cisimlerin ve diğer kabloların içinden geçmez. |
+| `3b/audit.js` | İç içe geçme denetimi: bir parçanın yüzey noktası başka bir parçanın kapalı hacmine girerse raporlar. |
+| `src/audit-3b.cjs` | Denetim aracı. Her 3B sayfayı tarayıcıda açar, her pozda çakışmaları ve kablo bükülmesini ölçer. |
 
-Üretme: `node visuals/src/build-3b.mjs`. Sayfalar ES modül kullanır. Yerelde denemek için bir HTTP sunucusu aç: `python3 -m http.server` (`visuals/` içinde). Dosyaya çift tıklayınca tarayıcı modülleri yüklemez.
+Üretme: `node visuals/src/build-3b.mjs`.
+
+Denetim: `node visuals/src/audit-3b.cjs` (veya tek sayfa: `node visuals/src/audit-3b.cjs 01-robot-3b.html`). Sonuç "GEÇTİ" olmalı: hiçbir parça başka bir parçanın içine girmez, hiçbir kablo 35°'den keskin kırılmaz ve %3'ten çok uzamaz. Bilerek iç içe olan çiftler (pin header içindeki pin, soket içindeki fiş) sayfadaki `window.__audit.allow` listesinde durur. Sayfalar ES modül kullanır. Yerelde denemek için bir HTTP sunucusu aç: `python3 -m http.server` (`visuals/` içinde). Dosyaya çift tıklayınca tarayıcı modülleri yüklemez.
 
 ## Dosyalar
 

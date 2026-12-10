@@ -72,6 +72,8 @@ mountViewer({
   ],
   caption: 'Döndürmek için sürükle. Yakınlaşmak için fare tekerleğini veya iki parmağı kullan. Klavye: <b>E</b> parçala / birleştir, <b>Boşluk</b> çalıştır, <b>Esc</b> seçimi kaldır. Bir parçaya çift tıklarsan kamera ona yaklaşır. Ölçüler PLAN.md B1 ve B2 ile uyumludur. Yerleşim AŞAMA 13\\'e kadar ÖNERİ niteliğindedir. Renkler gerçek parçaların genel görünüşüdür; satın aldığın parçanın rengi farklı olabilir. Durağan sürüm: <a href="01-robot-anatomisi.html">Şekil 1 (izometrik)</a>.',
 });
+// Denetim: ESP32 pinleri dişi header içine takılıdır (bilerek iç içe).
+window.__audit = { allow: [["P01", "P26"]] };
 `,
   },
   {
@@ -113,6 +115,12 @@ const v = mountViewer({
 });
 v.api.onMode = (m) => {
   for (const b of v.bar.querySelectorAll("[data-extra]")) b.setAttribute("aria-pressed", String(b.dataset.extra === m.id));
+};
+// Denetim: her ölçüm modunda iç içe geçme ve kablo bükülmesi. Bilerek iç içe: fiş sokete, soket panele,
+// makaron kabloya, kart pinleri köpüğe, USB fişi kart soketine girer.
+window.__audit = {
+  allow: [["A06-soket", "A06-kirmizi"], ["A06-soket", "A06-siyah"], ["A06", "A06-soket"], ["P28", "P29"], ["KOPUK", "P01"], ["P01", "USB"]],
+  poses: MODES.map((m, i) => ({ name: m.label, do: (h) => h.model.settle(i) })),
 };
 `,
   },

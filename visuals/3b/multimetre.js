@@ -4,6 +4,7 @@
 
 import * as THREE from "three";
 import { M, mat, box, boxC, cylZ, rod, cylAlong, sphere, extrude, circlePts, wire, label, headerRow, group } from "./kit.js";
+import { Rope, linkRopes, boxCol } from "./rope.js";
 
 export const INFO = {
   "A06": { name: "Multimetre", short: "Multimetre gövdesi", group: "Multimetre", role: "Voltaj, direnç ve süreklilik ölçer. Bu rehberde iki modu kullanırsın: V⎓ (DC voltaj) ve •)) (süreklilik)." },
@@ -28,9 +29,9 @@ export const GROUPS = ["Multimetre", "ESP32 ve kablo", "Çalışma yeri"];
 // Kadran açıları (derece) ve modlar.
 const DIAL = { OFF: 55, DCV: 20, ACV: -15, OHM: -50, BIP: -85 };
 export const MODES = [
-  { id: "v5", label: "5V pini", dial: "DCV", value: "4,92", unit: "V ⎓", red: "5V", black: "GND", text: "Kırmızı prob 5V pinine, siyah prob GND'ye değer. Beklenen: 4,3–5,2 V (DOĞRULANMADI)." },
-  { id: "v33", label: "3V3 pini", dial: "DCV", value: "3,30", unit: "V ⎓", red: "3V3", black: "GND", text: "Kırmızı prob 3V3 pinine, siyah prob GND'ye değer. Beklenen: 3,2–3,4 V." },
-  { id: "rev", label: "Ters prob", dial: "DCV", value: "-3,30", unit: "V ⎓", red: "GND", black: "3V3", text: "Problar ters: ekranda eksi işareti görünür. Multimetre bozulmaz." },
+  { id: "v5", label: "5V pini", dial: "DCV", value: "4,92", unit: "V ⎓", red: "5V+", black: "GND-", text: "Kırmızı prob 5V pinine, siyah prob GND'ye değer. Beklenen: 4,3–5,2 V (DOĞRULANMADI)." },
+  { id: "v33", label: "3V3 pini", dial: "DCV", value: "3,30", unit: "V ⎓", red: "3V3-", black: "GND+", text: "Kırmızı prob 3V3 pinine, siyah prob GND'ye değer. Beklenen: 3,2–3,4 V." },
+  { id: "rev", label: "Ters prob", dial: "DCV", value: "-3,30", unit: "V ⎓", red: "GND+", black: "3V3-", text: "Problar ters: ekranda eksi işareti görünür. Multimetre bozulmaz." },
   { id: "bip", label: "Süreklilik", dial: "BIP", value: "0,3", unit: "Ω  •))", red: "SPL_A", black: "SPL_B", text: "Problar kablo ekinin iki ucuna değer. Bağlantı varsa bip sesi gelir. Gücü olmayan devrede ölç." },
   { id: "off", label: "Kapalı", dial: "OFF", value: "", unit: "", red: "REST_R", black: "REST_B", text: "Ölçüm bitti. Kadranı OFF konumuna çevir." },
 ];
@@ -170,10 +171,13 @@ export function buildMultimeter(api) {
   add("P01-LED", led, { ex: [0, 0, 30] });
 
   // USB kablosu: micro USB fişi, kablo bilgisayara (sahne dışına) gider.
+  // Kablo fizik kablosudur (Rope): fişten çıkar, köpüğün kenarından masaya iner. Uç sahne dışına (bilgisayara) gider.
+  const usbRope = new Rope({ a: [BX + 14, BY - 13, PT + 1.3], aDir: [0, -1, 0], b: [BX - 60, BY - 140, 3.8], bDir: [0.42, 0.9, 0], length: 185, radius: 1.8, material: mat(0x2a2c30, { rough: 0.6 }) });
+  usbRope.name = "USB";
   add("USB", group(
     box(BX + 9.5, BY - 9, PT - 0.2, 9, 8, 3.6, M.black, 1),
     box(BX + 10.5, BY - 13, PT, 7, 5, 2.6, M.black, 1),
-    wire([[BX + 14, BY - 13, PT + 1.3], [BX + 14, BY - 30, 6], [BX + 10, BY - 70, 3], [BX - 20, BY - 110, 3], [BX - 60, BY - 140, 3]], 1.8, mat(0x2a2c30, { rough: 0.6 }), 48),
+    usbRope.mesh,
   ), { ex: [0, -20, 30] });
 
   // Kablo eki (Adım 4.6): iki kırmızı kablo, ortada makaron, uçlar açık bakır.
@@ -204,51 +208,83 @@ export function buildMultimeter(api) {
   for (const [key, color, jack] of [["kirmizi", 0xc62828, "VO"], ["siyah", 0x26292e, "COM"]]) {
     const pr = makeProbe(color);
     const cableMat = mat(color, { rough: 0.55 });
-    const plug = group(cylZ(0, 0, 0, 2.6, 6, M.steel, 16), cylZ(0, 0, 6, 4.2, 14, cableMat, 24), cylZ(0, 0, 20, 2.8, 6, cableMat, 20));
+    // Fiş gövdesi soketin üstüne oturur (metal pim soketin içinde kalır, görünmez).
+    const plug = group(cylZ(0, 0, 6.7, 4.2, 13.3, cableMat, 24), cylZ(0, 0, 20, 2.8, 6, cableMat, 20));
     const [jx, jy] = jacks[jack];
     plug.position.set(jx, jy, top - 6);
-    const cable = new THREE.Mesh(new THREE.BufferGeometry(), cableMat);
-    add(`A06-${key}`, group(pr, plug, cable), { ex: [0, 0, 50] });
-    probes[key] = { g: pr, cable, top: new THREE.Vector3(jx, jy, top + 20), tip: new THREE.Vector3(), dir: new THREE.Vector3(), goalTip: new THREE.Vector3(), goalDir: new THREE.Vector3() };
+    // Prob kablosu: soketten proba giden fizik kablosu (uzunluk sabit, yerçekimi ile sarkar, cisimlerden geçmez).
+    const rope = new Rope({ a: [jx, jy, top + 20], aDir: [0, 0, 1], b: [jx + 120, jy, 20], length: 280, radius: 1.6, n: 90, material: cableMat, damping: 0.97, friction: 0.8, stiffness: 3 });
+    rope.name = `prob ${key}`;
+    add(`A06-${key}`, group(pr, plug, rope.mesh), { ex: [0, 0, 50] });
+    probes[key] = { g: pr, rope, capA: new THREE.Vector3(), capB: new THREE.Vector3(), capC: new THREE.Vector3(), capD: new THREE.Vector3(), top: new THREE.Vector3(jx, jy, top + 20), tip: new THREE.Vector3(), dir: new THREE.Vector3(), goalTip: new THREE.Vector3(), goalDir: new THREE.Vector3(), from: new THREE.Vector3(), fromDir: new THREE.Vector3(), t: 1 };
   }
+  // Kablo çarpıştırıcıları: masa, multimetre gövdesi, kadran, fişler, köpük, kart, USB fişi, kablo eki, problar.
+  const cols = [
+    { type: "floor", z: 2 },
+    boxCol(MX, MY, 2, MW, MD, MH + 0.6),
+    { type: "cylZ", c: [DX, DY], r: DR + 1, z0: top, z1: top + 11 },
+    ...Object.values(jacks).map(([x, y]) => ({ type: "cylZ", c: [x, y], r: 4.4, z0: top - 6, z1: top + 20 })),
+    boxCol(FX, FY, 2, FW, FD, 9),
+    boxCol(BX, BY, PZ, BW, BD, PT + 3.4 - PZ),
+    boxCol(BX + 9.5, BY - 13, PT - 0.2, 9, 12, 3.8),
+    { type: "capsule", a: [SX0, SY, 4], b: [SX1, SY, 4], r: 2 },
+    ...Object.values(probes).flatMap((p) => [
+      { type: "capsule", a: p.capA, b: p.capB, r: 2.9, floor: 2 },
+      { type: "capsule", a: p.capB, b: p.capD, r: 5.4, floor: 2 },
+      { type: "capsule", a: p.capD, b: p.capC, r: 3.9, floor: 2 },
+    ]),
+  ];
+  for (const p of Object.values(probes)) p.rope.colliders = cols;
+  usbRope.colliders = cols.slice(0, 7);
+  const ropes = [probes.kirmizi.rope, probes.siyah.rope, usbRope];
+  linkRopes(...ropes);
 
   // Hedef noktalar: prob ucu ve sapın yönü (uçtan sapa).
+  // Aynı ölçümde iki prob sapı birbirinden uzağa ve multimetreye doğru bakar (kesişmez, kablo sarkarak sokete döner). Dinlenme: problar masada yatar;
+  // parmak korumalığı ve arka uç masaya değer (eksen 1,8° eğik).
   const T = {
-    "5V": [[PINS["5V"][0], PINS["5V"][1], PT + 0.6], [0.75, 0.35, 0.8]],
-    "3V3": [[PINS["3V3"][0], PINS["3V3"][1], PT + 0.6], [0.75, 0.2, 0.8]],
-    GND: [[PINS.GND[0], PINS.GND[1], PT + 0.6], [0.8, -0.3, 0.75]],
+    "5V+": [[PINS["5V"][0], PINS["5V"][1], PT + 0.95], [-0.35, 0.5, 0.8]],
+    "GND-": [[PINS.GND[0], PINS.GND[1], PT + 0.95], [-0.3, -0.45, 0.85]],
+    "3V3-": [[PINS["3V3"][0], PINS["3V3"][1], PT + 0.95], [-0.3, -0.45, 0.85]],
+    "GND+": [[PINS.GND[0], PINS.GND[1], PT + 0.95], [-0.35, 0.5, 0.8]],
     SPL_A: [[SX0 + 1, SY, 5], [0.55, -0.6, 0.8]],
     SPL_B: [[SX1 - 1, SY, 5], [-0.2, -0.75, 0.8]],
-    REST_R: [[MX + MW + 25, 60, 4], [0.95, 0.2, 0.08]],
-    REST_B: [[MX + MW + 20, 40, 4], [0.95, -0.2, 0.08]],
+    REST_R: [[95, 66, 7.82], [-1, -0.05, -0.032]],
+    REST_B: [[100, 84, 7.82], [-1, -0.05, -0.032]],
   };
   const setGoal = (p, key, instant) => {
     const [tip, dir] = T[key];
+    p.from.copy(p.tip);
+    p.fromDir.copy(p.dir);
     p.goalTip.set(...tip);
     p.goalDir.set(...dir).normalize();
-    if (instant) { p.tip.copy(p.goalTip); p.dir.copy(p.goalDir); }
+    p.t = 0;
+    if (instant) { p.tip.copy(p.goalTip); p.dir.copy(p.goalDir); p.t = 1; }
   };
   const up = new THREE.Vector3(0, 1, 0);
   function placeProbe(p) {
     p.g.position.copy(p.tip);
     p.g.quaternion.setFromUnitVectors(up, p.dir);
-    // Kablo: sap ucundan sokete, masaya sarkan yumuşak eğri.
+    // Çarpıştırıcı kapsüller: uç, parmak korumalığı, sap (kablo probun içinden geçmez).
+    p.capA.copy(p.tip).addScaledVector(p.dir, 6);
+    p.capB.copy(p.tip).addScaledVector(p.dir, 16.5);
+    p.capD.copy(p.tip).addScaledVector(p.dir, 22.5);
+    p.capC.copy(p.tip).addScaledVector(p.dir, 84);
+    // Kablo sap ucundan prob ekseni yönünde çıkar.
     const end = p.tip.clone().addScaledVector(p.dir, 82);
-    const flat = new THREE.Vector3(p.dir.x, p.dir.y, 0).normalize();
-    const m1 = end.clone().addScaledVector(flat, 14);
-    m1.z = Math.max(5, end.z * 0.55);
-    const m2 = end.clone().addScaledVector(flat, 30).setZ(3.6);
-    // Kablo soketten çıkar, multimetrenin ön kenarından masaya iner, masada proba gider.
-    const edge = new THREE.Vector3(MX + MW + 4, p.top.y, top + 3);
-    const foot = new THREE.Vector3(MX + MW + 16, p.top.y * 1.3, 3.6);
-    const m3 = foot.clone().lerp(m2, 0.5).setZ(3.6);
-    const jackUp = p.top.clone().setZ(p.top.z + 10);
-    const pts = [end, m1, m2];
-    if (m3.distanceTo(m2) > 20) pts.push(m3);
-    pts.push(foot, edge, jackUp, p.top);
-    const curve = new THREE.CatmullRomCurve3(pts, false, "centripetal");
-    p.cable.geometry.dispose();
-    p.cable.geometry = new THREE.TubeGeometry(curve, 60, 1.6, 10, false);
+    p.rope.setEnds(p.top, end, [0, 0, 1], p.dir);
+  }
+  // Kabloları benzet. Problar hareket ederken her karede, durunca bir süre daha; sonra kablolar uyur.
+  let ropeAwake = 2, sinceMove = 0;
+  function stepRopes(dt) {
+    const h = 1 / 120;
+    const n = Math.min(8, Math.ceil(dt / h));
+    for (let i = 0; i < n; i++) for (const r of ropes) r.step(h, 10);
+  }
+  function settleRopes(seconds = 3) {
+    for (let t = 0; t < seconds; t += 1 / 120) for (const r of ropes) r.step(1 / 120, 16);
+    for (let k = 0; k < 300; k++) for (const r of ropes) r.relax(1);
+    for (const r of ropes) r.update();
   }
 
   // ---------- Mod ----------
@@ -268,12 +304,16 @@ export function buildMultimeter(api) {
   }
   setMode(4, true);
   for (const p of Object.values(probes)) placeProbe(p);
+  settleRopes(4);
   drawLcd("", "", false);
 
   let ledT = 0;
   return {
     MODES,
     setMode,
+    ropes,
+    // Denetim için: modu anında kur ve kabloları dengeye getir.
+    settle(i) { setMode(i, true); for (const p of Object.values(probes)) placeProbe(p); settleRopes(4); state.pending = null; },
     get mode() { return MODES[mode]; },
     status: () => MODES[mode].text,
     tick(dt, st) {
@@ -292,17 +332,29 @@ export function buildMultimeter(api) {
       knob.rotation.z = (dialAngle * Math.PI) / 180;
       let moving = Math.abs(dialGoal - dialAngle) > 0.5;
       for (const p of Object.values(probes)) {
-        const d = p.tip.distanceTo(p.goalTip);
-        if (d > 0.05 || p.dir.angleTo(p.goalDir) > 0.002) {
-          // Uç önce yukarı kalkar, sonra hedefe iner.
-          const lift = Math.min(25, d * 0.5);
-          const next = p.tip.clone().lerp(p.goalTip, k);
-          next.z += lift * k;
-          p.tip.copy(next);
-          p.dir.lerp(p.goalDir, k).normalize();
+        if (p.t < 1) {
+          // Prob kalkar, güvenli yükseklikten (z 70) hedefin üstüne gelir, sonra iner. Süre: 1,6 s.
+          p.t = Math.min(1, p.t + dt / 1.6);
+          const e = p.t * p.t * (3 - 2 * p.t);
+          p.tip.lerpVectors(p.from, p.goalTip, e);
+          const hump = Math.sin(Math.PI * Math.min(1, e * 1.08));
+          p.tip.z += Math.max(0, 70 - Math.max(p.from.z, p.goalTip.z)) * hump;
+          p.dir.copy(p.fromDir).lerp(p.goalDir, e).normalize();
           placeProbe(p);
           moving = true;
+          ropeAwake = 2.5;
+          sinceMove = 0;
         }
+      }
+      if (ropeAwake > 0) {
+        // Kablolar durana kadar benzetilir (en az 2,5 s, en çok 6 s). Durunca son bir gevşetme yapılır ve kablo uyur.
+        ropeAwake -= dt;
+        sinceMove += dt;
+        stepRopes(dt);
+        const still = ropes.every((r) => r.energy() < r.n * 4e-5);
+        if (ropeAwake < 1 && !still && sinceMove < 6) ropeAwake = 1;
+        if (ropeAwake <= 0) for (let k = 0; k < 30; k++) for (const r of ropes) r.relax(1);
+        for (const r of ropes) r.update();
       }
       // Problar yerine oturunca ekran değeri görünür.
       if (state.pending && !moving) {
