@@ -248,6 +248,68 @@ window.__audit = {
 `,
   })),
   {
+    file: "12-fan-ve-firca-3b.html",
+    title: "Şekil 12.1 · Fan ve yan fırça (3B)",
+    module: `
+import { mountViewer } from "./3b/viewer.js";
+import { buildClean, INFO, GROUPS, STEPS } from "./3b/temizlik.js";
+const v = mountViewer({
+  fig: "Şekil 12.1 · 3B",
+  title: "Fan ve yan fırça",
+  ariaLabel: "Güç kartına eklenen iki MOSFET kanalı, radyal fan, fırça motoru ve yan fırçanın parçalanabilir 3B modeli",
+  info: INFO,
+  groups: GROUPS,
+  build: buildClean,
+  glassLabel: "Kartı saydam yap",
+  glassTitle: "Pertinaksı saydam yap: alt yüzdeki kablolar görünür",
+  shadowSize: 320,
+  floorRadius: 900,
+  minDistance: 30,
+  maxDistance: 1300,
+  runLabel: "Adımları oynat",
+  runText: "Adımlar",
+  explodeLabel: "Parçala",
+  infoTitle: "Fan ve fırçayı incele",
+  infoText: "Alttaki düğmelerle 12.1–12.5 adımlarını gör. Rozetteki sayı adım numarasıdır. Bir parçaya tıkla: ne olduğu, neye benzediği ve yoksa ne olacağı görünür. <b>Kartı saydam yap</b> kartın altındaki kabloları gösterir. 12.4 ve 12.5'te <b>Adımları oynat</b> fanı ve fırçayı test sırasıyla döndürür.",
+  readout: "P17–P22 · P25 · P28",
+  extraLabel: "Adım",
+  extra: STEPS.map((m, i) => ({ id: "s" + m.n, label: m.name, title: m.text, pressed: i === STEPS.length - 1, do: (h) => { h.state.touched = true; h.setRun(false); h.model.setMode(i); } })),
+  views: {
+    genel: { label: "Genel", pos: [150, 300, 200], target: [40, 10, -45] },
+    kart: { label: "MOSFET'ler", pos: [55, 75, 40], target: [48, 12, -27] },
+    ust: { label: "Üstten", pos: [48, 170, -26], target: [48, 0, -27] },
+    alt: { label: "Alt yüz", pos: [50, -60, 20], target: [50, 3, -15] },
+    fan: { label: "Fan", pos: [60, 140, 10], target: [55, 15, -100] },
+    firca: { label: "Fırça", pos: [230, 120, 0], target: [155, 40, -110] },
+  },
+  explodeView: { pos: [180, 340, 260], target: [40, 30, -45] },
+  tour: [
+    { after: 1.5, do: (h) => h.setRun(true) },
+    { after: 45, do: (h) => h.setRun(false) },
+    { after: 1, do: (h) => h.setExplode(1) },
+    { after: 5, do: (h) => h.setExplode(0) },
+  ],
+  caption: 'Döndürmek için sürükle. Yakınlaşmak için fare tekerleğini veya iki parmağı kullan. Klavye: <b>E</b> parçala / birleştir, <b>C</b> renk kodu, <b>L</b> etiketler, <b>I</b> sadece seçili, <b>R</b> sıfırla, <b>Boşluk</b> adımları oynat, <b>Esc</b> seçimi kaldır. Kırmızı = VBAT (artı), siyah = GND, sarı = GPIO33 (fan kapısı), açık yeşil = GPIO5 (fırça kapısı). Rozetteki sayı adım numarasıdır. AŞAMA 6 güç kartı hazır görünür. MOSFET pin sırası (G, D, S) veri sayfasına göredir: kendi parçanın yazısına bak. Adımlar: <a href="../docs/12-fan-ve-firca.md">docs/12</a>.',
+});
+v.api.onMode = (m) => {
+  for (const btn of v.bar.querySelectorAll("[data-extra]")) btn.setAttribute("aria-pressed", String(btn.dataset.extra === m.id));
+};
+// Denetim. Bilerek iç içe: pinler ve bacaklar karta girer, lehim bacağı sarar, kablo ucu lehimin içindedir,
+// makaron lehim kabını örter, anahtar ve soket plakadaki delikten geçer, bant motoru ve standı sarar.
+const J6 = ["LEHIM-6"];
+const T6 = ["P09", "P11", "P13", "P14", "P15", "P16-D", "P16-E", "P25", "P33", "BARA-V", "BARA-G", "P28-6"];
+const J = ["LEHIM-6", "LEHIM-12.1", "LEHIM-12.2", "LEHIM-12.3"];
+const T = [...T6, "P20", "P21", "P22-12", "P28-12.2", "P28-12.3", "P17", "P18", "P19"];
+const pairs = [["P29", "P16-D"], ["P29", "P16-E"], ["P29", "P28-6"], ["P15", "PLAKA"], ["P33", "PLAKA"], ["P10", "P09"], ["P28-6", "BARA-V"], ["P28-6", "BARA-G"], ["P27", "P28-6"], ["LEHIM-6", "P29"],
+  ["P20", "P25"], ["P21", "P25"], ["P22-12", "P25"], ["P28-12.2", "P25"], ["P28-12.3", "P25"], ["P28-12.2", "P20"], ["P28-12.2", "P21"], ["P28-12.2", "P22-12"], ["P28-12.2", "BARA-V"], ["P28-12.2", "BARA-G"], ["P28-12.3", "P17"], ["P28-12.3", "P18"], ["P28-12.3", "KONTROL"],
+  ["BANT", "P18"], ["BANT", "FSTAND"], ["P18", "FSTAND"], ["P19", "P18"]];
+window.__audit = {
+  allow: J.flatMap((j) => T.map((t) => [j, t])).concat(pairs),
+  poses: STEPS.map((m, i) => ({ name: m.name, do: (h) => h.model.settle(i) })).concat([{ name: "Ayrılmış", do: (h) => { h.model.settle(STEPS.length - 1); h.setExplodeNow(1); } }, { name: "Birleşik", do: (h) => h.setExplodeNow(0) }]),
+};
+`,
+  },
+  {
     file: "04-lehim-noktasi-3b.html",
     title: "Şekil 4.1 · Lehim noktası (3B)",
     module: `

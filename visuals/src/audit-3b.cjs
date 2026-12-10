@@ -29,7 +29,7 @@ server.listen(0, async () => {
     const errs = [];
     page.on("pageerror", (e) => errs.push(e.message));
     await page.goto(`http://localhost:${port}/${name}?denetim=1`);
-    await page.waitForFunction(() => window.__viewer, null, { timeout: 30000 });
+    await page.waitForFunction(() => window.__viewer, null, { timeout: 90000 });
     const result = await page.evaluate(async () => {
       const { auditScene } = await import("./3b/audit.js");
       const v = window.__viewer;

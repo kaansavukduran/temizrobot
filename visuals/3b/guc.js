@@ -44,7 +44,7 @@ export const INFO = {
 
 const OX = -91, OY = -30, OZ = 2; // modeli masanın ortasına al; masa üst yüzü z = 2
 
-export function buildPower(api) {
+export function buildPower(api, opts = {}) {
   const dark = api.theme === "dark";
   const on = (obj) => { const g = group(obj); g.position.set(OX, OY, OZ); return g; };
   const byStep = { 1: [], 2: [], 3: [], 4: [], 5: [] };
@@ -244,7 +244,8 @@ export function buildPower(api) {
     for (const [p, , step] of JOINTS) if (step === s) {
       g.add(cylZ(p[0], p[1], p[2] - 0.8, 1.15, 1.3, M.solder, 16, 0.55));
     }
-    for (const [x, y, z, n] of BADGES) if (n === s) {
+    // Rozetler sadece AŞAMA 6 sayfasında görünür (opts.badges === false: sonraki aşama bu kartı hazır gösterir).
+    if (opts.badges !== false) for (const [x, y, z, n] of BADGES) if (n === s) {
       g.add(cylZ(x, y, z, 2.3, 0.4, C.badge, 24));
       g.add(label(String(n), [x, y, z + 0.42], 3.6, 3.6, { color: "#ffffff", size: 0.85 }));
     }

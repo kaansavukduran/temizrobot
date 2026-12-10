@@ -112,3 +112,14 @@
 #define BATTERY_FILTER    0.15f    // yumuşatma: 0–1. Küçük = daha sakin, daha yavaş.
 #define BATTERY_CONFIRM_MS 3000    // eşik altında bu süre kalırsa durum değişir, ms. Motor kalkışındaki kısa düşüş sayılmaz.
 #define BATTERY_HYST_V    0.20f    // geri dönüş payı, V. Pil 10,5 V altına inip 10,7 V üstüne çıkmadan "normal" olmaz.
+
+// Fan ve yan fırça (AŞAMA 12). MOSFET kapıları: PIN_FAN (GPIO33), PIN_BRUSH (GPIO5).
+#define FAN_PWM_FREQ      250      // fan PWM frekansı, Hz. Fırçasız fanın iç devresi yüksek frekansı sevmez (ÖNERİ). DOĞRULANMADI.
+#define BRUSH_PWM_FREQ    1000     // fırça motoru PWM frekansı, Hz
+#define CLEAN_PWM_BITS    10       // PWM çözünürlüğü: 10 bit = 0–1023 adım. DEĞİŞTİRME.
+#define FAN_MIN_PCT       35       // fan bu yüzdenin altında dönmeyebilir. Daha düşük komut 0 sayılır. Adım 12.4 ile ölç.
+#define BRUSH_MIN_PCT     25       // fırça motoru için aynı sınır
+#define CLEAN_KICK_MS     300      // duran motor çalışırken bu süre tam güç alır (ilk itme), ms
+#define CLEAN_RAMP_PCT_S  100      // güç en çok saniyede bu kadar yüzde değişir. Ani akımı ve resetlenmeyi önler.
+#define FAN_DEFAULT_PCT   80       // temizlikte fan gücü, %. Web sayfası değiştirir (AŞAMA 16).
+#define BRUSH_DEFAULT_PCT 60       // temizlikte fırça gücü, %
