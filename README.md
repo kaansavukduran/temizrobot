@@ -50,7 +50,7 @@ Bu depo, evde kendi temizlik robotunu yapman için adım adım bir rehberdir. Re
 | 2 | Malzeme ve alet listesi (alışveriş listesi) | `hardware/bom.csv`, `docs/02-malzeme-listesi.md` | Bitti |
 | 3 | Güvenlik ve çalışma alanı | `docs/03-guvenlik.md` | Bitti |
 | 4 | Lehim dersi (pratik) | `docs/04-lehim-dersi.md` | Bitti |
-| 5 | Multimetre ve ilk program | `docs/05-...`, `firmware/tests/blink` | Bekliyor |
+| 5 | Multimetre ve ilk program | `docs/05-multimetre-ve-ilk-program.md`, `firmware/tests/blink` | Bitti |
 | 6 | Güç sistemi | `docs/06-guc-sistemi.md`, `hardware/wiring.md` | Bekliyor |
 | 7 | Tekerlek motorları | `docs/07-motorlar.md`, `firmware/tests/motors` | Bekliyor |
 | 8 | Enkoder ve düz gitme | `docs/08-enkoder.md`, `firmware/tests/encoders` | Bekliyor |

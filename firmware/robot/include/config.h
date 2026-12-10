@@ -1,0 +1,72 @@
+// config.h · Örümcek Temizlik Robotu · tüm pin ve eşik değerleri
+//
+// Bu dosya tek kaynaktır (PLAN.md B5 ve B6). Başka dosyada pin numarası yazma.
+// Ana program (firmware/robot) ve tüm test programları (firmware/tests/<modül>) bu dosyayı kullanır.
+// Okuyucu sadece "AYARLANABİLİR" bölümündeki sayıları değiştirir. Pin numaralarını değiştirme.
+//
+// Kart: ESP32 DevKit V1 (board = esp32doit-devkit-v1).
+
+#pragma once
+
+// ---------------------------------------------------------------------------
+// PİN HARİTASI (B5). DEĞİŞTİRME.
+// ---------------------------------------------------------------------------
+
+// Motor sürücü TB6612FNG (P02). STBY pini 3V3'e sabit bağlıdır.
+#define PIN_MOTOR_L_IN1   25   // AIN1, sol motor
+#define PIN_MOTOR_L_IN2   26   // AIN2, sol motor
+#define PIN_MOTOR_L_PWM   27   // PWMA, sol motor hızı
+#define PIN_MOTOR_R_IN1   14   // BIN1, sağ motor
+#define PIN_MOTOR_R_IN2   13   // BIN2, sağ motor
+#define PIN_MOTOR_R_PWM   23   // PWMB, sağ motor hızı
+
+// Enkoderler (P03). Sadece giriş pinleri, iç pull-up yok (açık soru S2).
+#define PIN_ENC_L_A       34   // sol enkoder A
+#define PIN_ENC_R_A       36   // sağ enkoder A (VP)
+
+// Uçurum sensörleri TCRT5000 (P07), DO çıkışı. Sadece giriş pinleri.
+#define PIN_CLIFF_L       35   // sol uçurum
+#define PIN_CLIFF_R       39   // sağ uçurum (VN)
+
+// Pil voltajı: 100 kΩ / 33 kΩ bölücü, ADC1.
+#define PIN_BATTERY       32
+
+// I2C: VL53L0X ×3 (P06) ve isteğe bağlı PCA9685.
+#define PIN_I2C_SDA       21
+#define PIN_I2C_SCL       22
+
+// VL53L0X XSHUT pinleri ve I2C adresleri (AŞAMA 9).
+#define PIN_TOF_FRONT_XSHUT 16
+#define PIN_TOF_LEFT_XSHUT  17
+#define PIN_TOF_RIGHT_XSHUT 4
+#define TOF_FRONT_ADDR    0x30
+#define TOF_LEFT_ADDR     0x31
+#define TOF_RIGHT_ADDR    0x32
+
+// Tampon switch'leri (P08). INPUT_PULLUP, basınca GND'ye kapanır.
+#define PIN_BUMPER_L      18
+#define PIN_BUMPER_R      19
+
+// MOSFET kapıları (P20). 100 Ω seri, 10 kΩ GND'ye.
+#define PIN_FAN           33
+#define PIN_BRUSH         5
+
+// Kart üstündeki parçalar.
+#define PIN_BUTTON        0    // BOOT düğmesi = Başlat/Durdur
+#define PIN_LED           2    // kart LED'i = durum
+
+// ---------------------------------------------------------------------------
+// SABİT DEĞERLER (B4, B6). DEĞİŞTİRME.
+// ---------------------------------------------------------------------------
+
+#define SERIAL_BAUD       115200   // seri ekran hızı (platformio.ini monitor_speed ile aynı)
+#define BATTERY_R_TOP     100000.0f  // bölücü üst direnç, Ω (VBAT tarafı)
+#define BATTERY_R_BOTTOM  33000.0f   // bölücü alt direnç, Ω (GND tarafı)
+#define BATTERY_STOP_V    10.5f    // bu değerin altında robot durur ve uyarır
+#define BATTERY_CUTOFF_V  9.9f     // bu değerin altında motorlar kapanır
+
+// ---------------------------------------------------------------------------
+// AYARLANABİLİR. Rehber bir değeri değiştirmeni isterse sadece burayı düzenle.
+// ---------------------------------------------------------------------------
+
+#define BLINK_PERIOD_MS   500      // blink testi: LED'in açık ve kapalı kalma süresi, ms

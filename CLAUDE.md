@@ -165,6 +165,8 @@ site/              GitHub Pages
 - Parça adı, adet ve görev için tek kaynak: `visuals/src/parts.mjs`. Ad değişirse `node visuals/src/check-codes.mjs` çalıştır.
 - Figür bitmeden önce anatomy skill çizgi ucu denetimi (`scripts/lines.mjs`) 0 hata vermeli.
 - Test programı: her klasör kendi `platformio.ini` dosyasını taşır.
+- `config.h` yeri: `firmware/robot/include/config.h`. Test programları onu `build_flags = -I ${PROJECT_DIR}/../../robot/include` satırıyla okur. Kopyalama.
+- `node visuals/src/check-codes.mjs` ayrıca `config.h` pinlerini B5 tablosu ile karşılaştırır.
 
 ## 7. Aşama sonu kontrol listesi
 

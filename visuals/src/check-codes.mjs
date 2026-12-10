@@ -5,6 +5,8 @@
 //   2. Şekil 1 (visuals/01-robot-anatomisi.html) her P kodunu çizimde ve listede içeriyor mu?
 //   3. docs/01-robot-anatomisi.md her P kodunu ve B2 adını içeriyor mu?
 //   4. hardware/bom.csv B2 tablosu ile birebir aynı mı? (kod, ad, adet, not; isteğe bağlı satır dahil)
+//   5. docs/03 kuralları, 6. rehber adımlarının beş bölümü ve figür linkleri.
+//   7. firmware/robot/include/config.h pinleri PLAN.md ve CLAUDE.md B5 tabloları ile aynı mı?
 // Bir hata varsa çıkış kodu 1 olur.
 
 import { readFileSync, readdirSync, existsSync } from "node:fs";
@@ -107,6 +109,44 @@ for (const f of readdirSync(join(ROOT, "docs")).filter((n) => /^\d\d-.*\.md$/.te
   for (const m of text.matchAll(/\]\(\.\.\/(visuals\/[^)#]+)\)/g)) if (!existsSync(join(ROOT, m[1]))) errors.push(`docs/${f}: link bozuk: ${m[1]}`);
 }
 
+// 7. config.h pinleri = B5 tablosu (PLAN.md ve CLAUDE.md). Görev metninin başı → config.h adı.
+const B5_NAMES = [
+  ["TB6612 AIN1", "PIN_MOTOR_L_IN1"], ["TB6612 AIN2", "PIN_MOTOR_L_IN2"], ["TB6612 PWMA", "PIN_MOTOR_L_PWM"],
+  ["TB6612 BIN1", "PIN_MOTOR_R_IN1"], ["TB6612 BIN2", "PIN_MOTOR_R_IN2"], ["TB6612 PWMB", "PIN_MOTOR_R_PWM"],
+  ["Sol enkoder A", "PIN_ENC_L_A"], ["Sağ enkoder A", "PIN_ENC_R_A"],
+  ["Sol uçurum", "PIN_CLIFF_L"], ["Sağ uçurum", "PIN_CLIFF_R"], ["Pil voltajı", "PIN_BATTERY"],
+  ["I2C SDA", "PIN_I2C_SDA"], ["I2C SCL", "PIN_I2C_SCL"],
+  ["VL53L0X ön XSHUT", "PIN_TOF_FRONT_XSHUT"], ["VL53L0X sol XSHUT", "PIN_TOF_LEFT_XSHUT"], ["VL53L0X sağ XSHUT", "PIN_TOF_RIGHT_XSHUT"],
+  ["Sol tampon", "PIN_BUMPER_L"], ["Sağ tampon", "PIN_BUMPER_R"],
+  ["Fan MOSFET", "PIN_FAN"], ["Fırça MOSFET", "PIN_BRUSH"], ["BOOT düğmesi", "PIN_BUTTON"], ["Kart LED", "PIN_LED"],
+];
+const cfg = read("firmware/robot/include/config.h");
+const defs = new Map([...cfg.matchAll(/^#define\s+(PIN_\w+)\s+(\d+)/gm)].map((m) => [m[1], +m[2]]));
+let pinCount = 0;
+for (const file of ["PLAN.md", "CLAUDE.md"]) {
+  const text = read(file);
+  const at = text.search(/^#{2,3} .*\(?B5\)?/m);
+  const table = text.slice(at).split(/\n#{2,3} /)[0];
+  const rows5 = [...table.matchAll(/^\| (\d+) \| ([^|]+) \|/gm)].map((m) => ({ gpio: +m[1], task: m[2].trim() }));
+  if (rows5.length !== B5_NAMES.length) errors.push(`${file} B5: ${rows5.length} pin satırı, ${B5_NAMES.length} bekleniyor`);
+  for (const r of rows5) {
+    const hit = B5_NAMES.find(([t]) => r.task.startsWith(t));
+    if (!hit) { errors.push(`${file} B5: "${r.task}" için config.h adı yok`); continue; }
+    if (defs.get(hit[1]) !== r.gpio) errors.push(`config.h: ${hit[1]} = ${defs.get(hit[1])}, ${file} B5 = ${r.gpio}`);
+    pinCount++;
+  }
+}
+for (const name of defs.keys()) if (!B5_NAMES.some(([, n]) => n === name)) errors.push(`config.h: ${name} B5 tablosunda yok`);
+for (const [n, a] of [["TOF_FRONT_ADDR", "0x30"], ["TOF_LEFT_ADDR", "0x31"], ["TOF_RIGHT_ADDR", "0x32"]])
+  if (!new RegExp(`^#define\\s+${n}\\s+${a}\\b`, "m").test(cfg)) errors.push(`config.h: ${n} ${a} değil`);
+// Sabit pin numarası sadece config.h içinde durur: firmware kaynaklarında pinMode/digitalWrite'a sayı verilmez.
+for (const dir of ["firmware/tests", "firmware/robot/src"]) {
+  if (!existsSync(join(ROOT, dir))) continue;
+  const walk = (d) => readdirSync(join(ROOT, d), { withFileTypes: true }).flatMap((e) => (e.name === ".pio" ? [] : e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
+  for (const f of walk(dir).filter((f) => /\.(c|cpp|h|ino)$/.test(f)))
+    for (const m of read(f).matchAll(/\b(pinMode|digitalWrite|digitalRead|analogRead|ledcAttachPin)\s*\(\s*\d+/g)) errors.push(`${f}: ${m[1]} sabit pin numarası alıyor`);
+}
+
 if (errors.length) {
   console.log(`HATA: ${errors.length} sorun`);
   for (const e of errors) console.log("  - " + e);
@@ -115,5 +155,6 @@ if (errors.length) {
   console.log(`GEÇTİ: ${rows.length} B2 kodu PLAN.md, parts.mjs, Şekil 1 ve docs/01 içinde aynı. Gövde kodları (G1–G${BODY.length}) figürde ve metinde var.`);
   console.log(`GEÇTİ: hardware/bom.csv ${bom.length} satır, B2 tablosu ile birebir aynı (kod, ad, adet, not).`);
   console.log(`GEÇTİ: docs/03 ${rules.length} kural, her biri tek cümle ve en çok 20 sözcük. Pil bölümü en üstte.`);
+  console.log(`GEÇTİ: config.h ${defs.size} pin tanımı PLAN.md ve CLAUDE.md B5 tabloları ile aynı (${pinCount} satır). Kaynak kodda sabit pin numarası yok.`);
   console.log(`GEÇTİ: docs/ içinde ${stepCount} adım beş bölümü taşır. Figür linkleri dosyaya gider.`);
 }
