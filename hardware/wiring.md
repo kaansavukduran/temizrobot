@@ -4,7 +4,7 @@ Bu dosya robotun bütün bağlantılarını tablo olarak verir. Pin numaraları 
 
 Renk kuralı: kırmızı = artı, siyah = eksi (GND). Denge kabloları ince ve renklidir.
 
-Durum: "Güç" (AŞAMA 6), "Motorlar" (AŞAMA 7), "Enkoderler" (AŞAMA 8) "Mesafe sensörleri" (AŞAMA 9) ve "Uçurum ve tampon" (AŞAMA 10) bölümleri hazır. Diğer bölümler AŞAMA 11–14'te eklenir.
+Durum: "Güç" (AŞAMA 6), "Motorlar" (AŞAMA 7), "Enkoderler" (AŞAMA 8) "Mesafe sensörleri" (AŞAMA 9) "Uçurum ve tampon" (AŞAMA 10) ve "Pil ölçümü" (AŞAMA 11) bölümleri hazır. Diğer bölümler AŞAMA 12–14'te eklenir.
 
 ## Güç (AŞAMA 6)
 
@@ -137,3 +137,18 @@ Kartın sol ön kenarında 4 sütun × 3 satır delik. Sütun: uçurum SOL, uçu
 | U13 | S, tampon SAĞ | ESP32 GPIO19 | 24–26 AWG | Kahverengi | 10.3 |
 
 Switch'in NC ucu ve modülün AO pini boş kalır.
+
+## Pil ölçümü (AŞAMA 11)
+
+Figür: [Şekil 11.1 · 3B](../visuals/11-pil-olcumu-3b.html). Rehber: [docs/11-pil-olcumu.md](../docs/11-pil-olcumu.md).
+
+Bölücü ESP32 soketinin arkasında, tek sırada durur: 33 kΩ (sol) ve 100 kΩ (sağ). 100 nF arka sırada durur (ÖNERİ).
+
+| No | Nereden | Nereye | Kablo | Renk | Adım |
+|---|---|---|---|---|---|
+| B01 | 33 kΩ sağ bacağı | 100 kΩ sol bacağı (orta düğüm) | Kalaylı tel | — | 11.3 |
+| B02 | 100 nF sol bacağı | 33 kΩ sol bacağı (GND ucu) | Kalaylı tel | — | 11.3 |
+| B03 | 100 nF sağ bacağı | 33 kΩ sağ bacağı (orta düğüm) | Kalaylı tel | — | 11.3 |
+| B04 | Orta düğüm | ESP32 GPIO32 | 24–26 AWG | Açık yeşil | 11.3 |
+| B05 | 100 kΩ sağ bacağı | 470 µF artı bacağı (VBAT) | 24–26 AWG | Kırmızı | 11.3 |
+| B06 | 33 kΩ sol bacağı | ESP32 GND (B sırası) | 24–26 AWG | Siyah | 11.3 |

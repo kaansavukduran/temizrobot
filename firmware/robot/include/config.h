@@ -105,3 +105,10 @@
 #define CLIFF_BACKOFF_MM  60       // uçurumda robot bu kadar geri gider (AŞAMA 15), mm
 #define BUMPER_BACKOFF_MM 40       // çarpmada robot bu kadar geri gider (AŞAMA 15), mm
 
+// Pil ölçümü (AŞAMA 11). Bölücü değerleri yukarıda (BATTERY_R_TOP, BATTERY_R_BOTTOM).
+#define BATTERY_CAL_GAIN  1.000f   // düzeltme katsayısı. Adım 11.4 ile bul. Örnek: 1.012
+#define BATTERY_CAL_OFFSET_V 0.00f // düzeltme kayması, V. İki noktalı ayar kullanırsan yaz. Yoksa 0.
+#define BATTERY_SAMPLES   32       // bir ölçümde alınan ADC örneği sayısı (ortalama gürültüyü azaltır)
+#define BATTERY_FILTER    0.15f    // yumuşatma: 0–1. Küçük = daha sakin, daha yavaş.
+#define BATTERY_CONFIRM_MS 3000    // eşik altında bu süre kalırsa durum değişir, ms. Motor kalkışındaki kısa düşüş sayılmaz.
+#define BATTERY_HYST_V    0.20f    // geri dönüş payı, V. Pil 10,5 V altına inip 10,7 V üstüne çıkmadan "normal" olmaz.

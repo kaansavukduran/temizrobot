@@ -21,7 +21,8 @@ const SOCK_H = 8.5, EZ = BT + SOCK_H, ET = EZ + 1.6;
 // ESP32 38 pin: USB ucundan başlayarak sıra (DOĞRULANMADI).
 const ROW_A = ["5V", "CMD", "D3", "D2", "13", "GND", "12", "14", "27", "26", "25", "33", "32", "35", "34", "VN", "VP", "EN", "3V3"];
 const ROW_B = ["CLK", "D0", "D1", "15", "2", "0", "4", "16", "17", "5", "18", "19", "GND", "21", "RX", "TX", "22", "23", "GND2"];
-export const ESP = (name) => {
+export const ESP = (name, row) => {
+  if (row === 1) return [X0 + ROW_B.indexOf(name) * P, B_Y];
   let i = ROW_A.indexOf(name);
   if (i >= 0) return [X0 + i * P, A_Y];
   i = ROW_B.indexOf(name);
@@ -83,7 +84,14 @@ export const STEPS10 = [
   { n: 4, name: "10.4 Eşik ayarı", text: "Modül zemin üstündeyken potansiyometreyi çevir: yeşil LED yanmalı. Siyah kâğıt altına girince LED sönmeli." },
   { n: 5, name: "10.5 Test", text: "Siyah kâğıdı göz ucunun altına sür: UCURUM. Kalemle switch koluna bas: CARPMA." },
 ];
-export const STEPS = { 7: STEPS7, 8: STEPS8, 9: STEPS9, 10: STEPS10 };
+export const STEPS11 = [
+  { n: 1, name: "11.1 Bölücü dirençleri", text: "100 kΩ ve 33 kΩ dirençleri ölç. ESP32 soketinin arkasına yan yana lehimle. Lehim noktası 1." },
+  { n: 2, name: "11.2 100 nF kondansatör", text: "100 nF kondansatörü 33 kΩ direncin yanına lehimle. ADC gürültüsünü azaltır (ÖNERİ). Lehim noktası 2." },
+  { n: 3, name: "11.3 Alt yüz", text: "Orta düğüm→GPIO32, 100 kΩ ucu→470 µF artı bacağı (VBAT), 33 kΩ ucu→GND. Lehim noktası 3." },
+  { n: 4, name: "11.4 Kalibrasyon", text: "Multimetre ile VBAT ölç. Seri ekrana a ve ölçülen değeri yaz. Program düzeltme katsayısını verir." },
+  { n: 5, name: "11.5 Eşik testi", text: "Seri ekrandan - gönder: sahte düşüş. 10,5 V altında DUSUK, 9,9 V altında KESME yazar. LED yanıp söner." },
+];
+export const STEPS = { 7: STEPS7, 8: STEPS8, 9: STEPS9, 10: STEPS10, 11: STEPS11 };
 
 const G1 = "Kontrol kartı", G2 = "Motorlar", G3 = "Kablolar ve lehim", G4 = "Tezgâh", G5 = "Sensörler";
 export const GROUPS7 = [G1, G2, G5, G3, G4];
@@ -142,6 +150,14 @@ export const INFO7 = {
   "LEHIM-10.3": { name: "Lehim noktaları 10.3", short: "Lehim 10.3", group: G3, role: "Kart sol ön kenarındaki 10 delik ve alt yüz köprüleri." },
   "P28-10": { name: "AŞAMA 10 kabloları", short: "Kablolar (10)", group: G3, role: "Uçurum ve tampon kabloları. AŞAMA 10'da lehimlendi." },
   "LEHIM-10": { name: "AŞAMA 10 lehimleri", short: "Lehim (10)", group: G3, role: "Modül, switch ve kart delikleri. AŞAMA 10'da yapıldı." },
+  "P22-11": { name: "Bölücü dirençleri: 100 kΩ ve 33 kΩ", short: "Bölücü", group: G1, role: "Pil voltajını ESP32'nin ölçebileceği seviyeye indirir: 12,6 V → 3,13 V.", like: "Bir merdivenin basamakları: ESP32 sadece alt basamağın yüksekliğini görür. Toplam yüksekliği hesapla bulur.", without: "ESP32 pil voltajını bilemez. 12 V doğrudan pine gelirse ESP32 bozulur.", detail: "100 kΩ: kahverengi, siyah, sarı. 33 kΩ: turuncu, turuncu, turuncu. Oran 133/33 = 4,03. Dirençler pilden sürekli yaklaşık 0,1 mA çeker. Bu ihmal edilecek kadar azdır." },
+  "P23-11": { name: "100 nF kondansatör (ADC girişi)", short: "100 nF (ADC)", group: G1, role: "GPIO32 ile GND arasında durur. Motor gürültüsünü süzer, ölçüm sakinleşir.", like: "Bir su bardağındaki çalkantıyı yatıştıran kapak.", without: "Ölçüm motor çalışırken dalgalanır. Yazılım ortalaması da yardım eder, ama daha yavaş.", detail: "ÖNERİ: B4 bu parçayı yazmaz. P23 setinde 6 adet var; 2 tanesi motorlarda kullanıldı." },
+  "P28-11.3": { name: "Pil ölçüm alt yüz kabloları (Adım 11.3)", short: "Alt yüz (11)", group: G3, role: "Bölücünün orta düğümünü GPIO32'ye, üst ucunu VBAT'a, alt ucunu GND'ye bağlar.", like: "Bir gösterge borusu: ana borudan küçük bir dal ayrılır." },
+  "LEHIM-11.1": { name: "Lehim noktaları 11.1", short: "Lehim 11.1", group: G3, role: "İki direncin dört bacağı." },
+  "LEHIM-11.2": { name: "Lehim noktaları 11.2", short: "Lehim 11.2", group: G3, role: "Kondansatörün iki bacağı." },
+  "LEHIM-11.3": { name: "Lehim noktaları 11.3", short: "Lehim 11.3", group: G3, role: "Alt yüz köprüleri ve kablo uçları." },
+  "P28-11": { name: "AŞAMA 11 kabloları", short: "Kablolar (11)", group: G3, role: "Pil ölçüm kabloları. AŞAMA 11'de lehimlendi." },
+  "LEHIM-11": { name: "AŞAMA 11 lehimleri", short: "Lehim (11)", group: G3, role: "Bölücü ve kondansatör lehimleri. AŞAMA 11'de yapıldı." },
   MAT: { name: "Yanmaz silikon altlık", short: "Silikon altlık", group: G4, color: "#b9b4aa", role: "Çalışma yüzeyi (Adım 3.1)." },
 };
 
@@ -229,6 +245,18 @@ const UNDER10 = [
   [[KCOL[3], KROW.S], ESP("19"), "brown"],
 ];
 
+// AŞAMA 11: pil ölçüm bölücüsü. ESP32 soketinin arkasında, y = 54 sırası.
+// 33 kΩ: GND ucu (22,5) ile orta düğüm (32,66). 100 kΩ: orta düğüm (35,2) ile VBAT ucu (45,36). 100 nF: orta düğüm ile GND arası.
+const DV = { y: 54, g: 22.5, m1: 22.5 + 4 * P, m2: 22.5 + 5 * P, v: 22.5 + 9 * P, cy: 54 + P, cg: 22.5 + P, cm: 22.5 + 3 * P };
+const UNDER11 = [
+  [[DV.m1, DV.y], [DV.m2, DV.y], "tin"],
+  [[DV.cg, DV.cy], [DV.g, DV.y], "tin"],
+  [[DV.cm, DV.cy], [DV.m1, DV.y], "tin"],
+  [[DV.m1, DV.y], ESP("32"), "lime"],
+  [[DV.v, DV.y], CAP.legP, "red"],
+  [[DV.g, DV.y], ESP("GND", 1), "black"],
+];
+
 // İki düzlem doğrusu kesişiyor mu (uçlar hariç)?
 function crosses(a, b, c, d) {
   const o = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
@@ -287,6 +315,7 @@ export function buildBench(api, opts = {}) {
     purple: mat(0x8e44ad, { rough: 0.55 }),
     pink: mat(0xd85a9a, { rough: 0.55 }),
     brown: mat(0x8b5a2b, { rough: 0.55 }),
+    lime: mat(0x7cb342, { rough: 0.55 }),
     cyan: mat(0x1aa0b0, { rough: 0.55 }),
     gray: mat(0x9aa0a8, { rough: 0.55 }),
     sensPcb: mat(0x4b2a7a, { rough: 0.5 }),
@@ -371,9 +400,9 @@ export function buildBench(api, opts = {}) {
 
   // ---------- Alt yüz kabloları (P28-3) ----------
   {
-    const ALL = [...UNDER7.map((u) => [...u, 7]), ...(STG >= 8 ? UNDER8.map((u) => [...u, 8]) : []), ...(STG >= 9 ? UNDER9.map((u) => [...u, 9]) : []), ...(STG >= 10 ? UNDER10.map((u) => [...u, 10]) : [])];
+    const ALL = [...UNDER7.map((u) => [...u, 7]), ...(STG >= 8 ? UNDER8.map((u) => [...u, 8]) : []), ...(STG >= 9 ? UNDER9.map((u) => [...u, 9]) : []), ...(STG >= 10 ? UNDER10.map((u) => [...u, 10]) : []), ...(STG >= 11 ? UNDER11.map((u) => [...u, 11]) : [])];
     const lv = levels(ALL);
-    const G = { 7: [group(), group()], 8: [group(), group()], 9: [group(), group()], 10: [group(), group()] };
+    const G = { 7: [group(), group()], 8: [group(), group()], 9: [group(), group()], 10: [group(), group()], 11: [group(), group()] };
     ALL.forEach(([a, b, col, st], i) => {
       const [g3, g4] = G[st];
       const tin = col === "tin";
@@ -395,6 +424,8 @@ export function buildBench(api, opts = {}) {
     add("LEHIM-3", G[9][1], { ex: [0, 0, -30], stage: 0, step: 3, st: 9 });
     add("P28-3", G[10][0], { ex: [0, 0, -30], stage: 0, step: 3, st: 10 });
     add("LEHIM-3", G[10][1], { ex: [0, 0, -30], stage: 0, step: 3, st: 10 });
+    add("P28-3", G[11][0], { ex: [0, 0, -30], stage: 0, step: 3, st: 11 });
+    add("LEHIM-3", G[11][1], { ex: [0, 0, -30], stage: 0, step: 3, st: 11 });
   }
   // ---------- AŞAMA 8: 10 kΩ çekme dirençleri (P22) ----------
   {
@@ -410,6 +441,27 @@ export function buildBench(api, opts = {}) {
       }
     }
     add("P22", g, { ex: [0, 0, 26], stage: 1, step: 2, st: 8 });
+  }
+
+  // ---------- AŞAMA 11: bölücü dirençleri ve 100 nF ----------
+  if (STG >= 11) {
+    // Yatık direnç: iki delik arasında x yönünde. Renk halkaları değeri gösterir.
+    const resX = (x0, x1, y, bands) => {
+      const g = group(), xc = (x0 + x1) / 2, zc = BT + 1.6;
+      g.add(cylAlong([xc, y, zc], [1, 0, 0], 1.15, 6.3, mat(0xd9c39a, { rough: 0.6 }), 16));
+      bands.forEach((c, i) => g.add(cylAlong([xc - 2 + i * 1.1 + (i === 3 ? 0.9 : 0), y, zc], [1, 0, 0], 1.2, 0.5, mat(c, { rough: 0.5 }), 16)));
+      for (const end of [x0, x1]) {
+        const sg = Math.sign(end - xc);
+        g.add(rod([xc + sg * 3.1, y, zc], [end, y, zc], 0.3, M.steel, 6), rod([end, y, zc], [end, y, TAIL], 0.3, M.steel, 6));
+      }
+      return g;
+    };
+    const BR = 0xa0522d, BK = 0x111111, YE = 0xe8c020, OR = 0xe07a20, GO = 0xc9a24a;
+    add("P22-11", group(resX(DV.g, DV.m1, DV.y, [OR, OR, OR, GO]), resX(DV.m2, DV.v, DV.y, [BR, BK, YE, GO]),
+      label("33k", [(DV.g + DV.m1) / 2, DV.y - 2.6, BT + 0.01], 6, 2, { color: "#3a3a3a", size: 0.8 }),
+      label("100k", [(DV.m2 + DV.v) / 2, DV.y - 2.6, BT + 0.01], 7, 2, { color: "#3a3a3a", size: 0.8 })), { ex: [0, 0, 26], stage: 1, step: 1, st: 11 });
+    const cx = (DV.cg + DV.cm) / 2;
+    add("P23-11", group(boxC(cx, DV.cy, BT + 3, 4, 2, 3, C.ceramic, 0.8), ...[DV.cg, DV.cm].map((x) => group(rod([cx + Math.sign(x - cx) * 1.2, DV.cy, BT + 3.2], [x, DV.cy, BT + 1.2], 0.25, M.steel, 6), rod([x, DV.cy, BT + 1.2], [x, DV.cy, TAIL], 0.25, M.steel, 6)))), { ex: [0, 0, 22], stage: 1, step: 2, st: 11 });
   }
 
   // ---------- AŞAMA 9: sensör tutucu, üç VL53L0X, engel kartonu ----------
@@ -719,6 +771,13 @@ export function buildBench(api, opts = {}) {
     add("LEHIM-3", group(solder(KCOL.flatMap((x, c) => ["V", "G", "S"].filter((r) => c < 2 || r !== "V").map((r) => [x, KROW[r], BT - 0.2])), 0.95, 1.2), solder(KCOL.flatMap((x, c) => ["V", "G", "S"].filter((r) => c < 2 || r !== "V").map((r) => [x, KROW[r], BZ - 1.1]))), badge(14, 14, BT + 0.05, 3, 10)), { ex: [0, 0, 20], stage: 0, step: 3, st: 10 });
   }
 
+  if (STG >= 11) {
+    const dj = (pts) => solder(pts.map(([x, y]) => [x, y, BZ - 1.1]));
+    add("LEHIM-1", group(dj([[DV.g, DV.y], [DV.m1, DV.y], [DV.m2, DV.y], [DV.v, DV.y]]), badge(DV.v + 1, DV.y + 6, BT + 0.05, 1, 11)), { ex: [0, 0, -20], stage: 0, step: 1, st: 11 });
+    add("LEHIM-2", group(dj([[DV.cg, DV.cy], [DV.cm, DV.cy]]), badge(DV.g - 5, DV.cy + 3, BT + 0.05, 2, 11)), { ex: [0, 0, -20], stage: 0, step: 2, st: 11 });
+    add("LEHIM-3", group(badge(DV.g - 5, DV.y - 4, BT + 0.05, 3, 11)), { ex: [0, 0, 20], stage: 0, step: 3, st: 11 });
+  }
+
   // ---------- Adımlar ve test hareketi ----------
   const SEQ = [
     { t: "İleri", l: 1, r: 1 }, { t: "Dur", l: 0, r: 0 },
@@ -731,6 +790,7 @@ export function buildBench(api, opts = {}) {
   const tofMm = [1200, 1200, 1200];
   let tofMsg = "";
   let safeMsg = "";
+  let batMsg = "", batV = 12.3, batState = 0, batT = 0;
   function setMode(i) {
     mode = (i + steps.length) % steps.length;
     const n = steps[mode].n;
@@ -746,6 +806,7 @@ export function buildBench(api, opts = {}) {
     settle(i) { setMode(i); },
     status: (st) => {
       if (STG === 7 && steps[mode].n === 5 && st.run) return `7.5 Test · ${seqNow().t}`;
+      if (STG === 11 && st.run && steps[mode].n >= 4) return `${steps[mode].name} · ${batMsg}`;
       if (STG === 10 && st.run && steps[mode].n >= 4) return `${steps[mode].name} · ${safeMsg}`;
       if (STG === 9 && st.run && steps[mode].n === 4) return `9.4 Adres verme · ${tofMsg}`;
       if (STG === 9 && st.run && steps[mode].n === 5) return `9.5 Test · ${SENS.map((s, k) => `${s.id} ${tofMm[k] >= 1200 ? "1200+" : Math.round(tofMm[k])} mm`).join(" | ")}${tofMm[1] < 150 ? " · ENGEL" : ""}`;
@@ -753,6 +814,29 @@ export function buildBench(api, opts = {}) {
       return steps[mode].name + " · " + steps[mode].text;
     },
     tick(dt, st) {
+      if (STG === 11) {
+        if (!st.run) { led.material.emissive?.setHex(0); return; }
+        modeT += dt;
+        if (steps[mode].n < 4) { if (modeT > 4) { modeT = 0; setMode(mode + 1); } return; }
+        if (steps[mode].n === 4) {
+          // Ham ölçüm %1,2 düşük (örnek). a12.43 gönderilince kazanç hesaplanır.
+          const raw = 12.28 + Math.sin(modeT * 3) * 0.01;
+          batMsg = modeT < 3 ? `pil ${raw.toFixed(2)} V (ham ${raw.toFixed(2)} V) · multimetre 12,43 V` : `a12.43 → BATTERY_CAL_GAIN 1.0122f · pil 12,43 V`;
+          if (modeT > 7) { modeT = 0; batV = 12.3; batState = 0; batT = 0; setMode(mode + 1); }
+          return;
+        }
+        // 11.5: her 2,5 saniyede "-" (0,5 V düşüş). Eşik altında 3 saniye kalınca durum değişir.
+        const target = 12.3 - 0.5 * Math.floor(modeT / 2.5);
+        batV += (target - batV) * Math.min(1, dt * 3);
+        const want = batV < 9.9 ? 2 : batV < 10.5 ? 1 : 0;
+        if (want > batState) { batT += dt; if (batT >= 3) { batState = want; batT = 0; } } else batT = 0;
+        const names = ["NORMAL", "DUSUK", "KESME"];
+        batMsg = `pil ${batV.toFixed(2).replace(".", ",")} V · %${Math.max(0, Math.min(100, Math.round(((batV - 9.9) / 2.7) * 100)))} · ${names[batState]}`;
+        const blink = batState === 0 ? false : batState === 1 ? Math.floor(modeT * 2) % 2 === 0 : Math.floor(modeT * 10) % 2 === 0;
+        led.material.emissive?.setHex(blink ? 0x2060ff : 0);
+        if (modeT > 18) { modeT = 0; batV = 12.3; batState = 0; setMode(0); }
+        return;
+      }
       if (STG === 10) {
         const t5 = st.run && steps[mode].n === 5;
         kagit.visible = kalem.visible = t5;

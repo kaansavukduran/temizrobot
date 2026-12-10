@@ -183,6 +183,7 @@ window.__audit = {
     { n: 8, file: "08-enkoder-3b.html", doc: "08-enkoder.md", title: "Enkoderler ve düz gitme", aria: "Kontrol kartı, iki N20 motorun enkoder kabloları ve 10 kΩ çekme dirençlerinin parçalanabilir 3B modeli", readout: "P01–P04 · P22–P28 · P30", runHint: "8.4–8.5'te <b>Adımları oynat</b> tekerlekleri döndürür ve enkoder darbelerini sayar.", colors: "Turuncu = 3V3, siyah = GND, beyaz = enkoder A sinyali.", extraAllow: [["P22", "P25"], ["P28-3", "P22"]] },
     { n: 9, file: "09-mesafe-sensorleri-3b.html", doc: "09-mesafe-sensorleri.md", title: "Mesafe sensörleri", aria: "Kontrol kartı, üç VL53L0X mesafe sensörü, karton tutucu ve sensör kablolarının parçalanabilir 3B modeli", readout: "P01–P06 · P22–P28 · P30", runHint: "9.4'te sensörler sırayla açılır ve adres alır. 9.5'te karton sensörlerin önünde gezer, kırmızı koni ölçüm alanını gösterir.", colors: "Turuncu = 3V3, siyah = GND, mor = SDA, camgöbeği = SCL, gri = XSHUT.", extraAllow: [["P22", "P25"], ["P28-3", "P22"], ["P06", "TUTUCU"]] },
     { n: 10, file: "10-ucurum-ve-tampon-3b.html", doc: "10-ucurum-ve-tampon.md", title: "Uçurum sensörü ve tampon", aria: "Kontrol kartı, iki TCRT5000 uçurum sensörü, iki mikro switch ve kablolarının parçalanabilir 3B modeli", readout: "P01–P08 · P22–P28 · P30", runHint: "10.4'te potansiyometre döner ve yeşil LED yanar. 10.5'te siyah kâğıt uçurumu, kalem çarpmayı taklit eder.", colors: "Turuncu = 3V3, siyah = GND, pembe = uçurum DO, kahverengi = tampon NO.", extraAllow: [["P22", "P25"], ["P28-3", "P22"], ["P06", "TUTUCU"], ["P07", "STUT"], ["P08", "BTUT"]] },
+    { n: 11, file: "11-pil-olcumu-3b.html", doc: "11-pil-olcumu.md", title: "Pil ölçümü", aria: "Kontrol kartı ve pil voltajı bölücüsünün (100 kΩ, 33 kΩ, 100 nF) parçalanabilir 3B modeli", readout: "P01–P08 · P22–P28 · P30", runHint: "11.4'te kalibrasyon, 11.5'te sahte voltaj düşüşü ve DUSUK, KESME durumları durum satırında görünür.", colors: "Kırmızı = VBAT, siyah = GND, açık yeşil = GPIO32 (pil ölçümü).", extraAllow: [["P22", "P25"], ["P28-3", "P22"], ["P06", "TUTUCU"], ["P07", "STUT"], ["P08", "BTUT"], ["P22-11", "P25"], ["P23-11", "P25"], ["P28-3", "P22-11"], ["P28-3", "P23-11"]] },
   ].map((b) => ({
     file: b.file,
     title: `Şekil ${b.n}.1 · ${b.title} (3B)`,
@@ -237,7 +238,7 @@ v.api.onMode = (m) => {
 const codes = [...v.byCode.keys()];
 const J = codes.filter((c) => c.startsWith("LEHIM"));
 const W = codes.filter((c) => c.startsWith("P28"));
-const T = ["P01", "P02", "P03", "P06", "P07", "P08", "P22", "P23", "P24", "P25", "P26", "P27", ...W];
+const T = ["P01", "P02", "P03", "P06", "P07", "P08", "P22", "P22-11", "P23", "P23-11", "P24", "P25", "P26", "P27", ...W];
 const pairs = [["P01", "P26"], ["P02", "P25"], ["P26", "P25"], ["P27", "P25"], ["P24", "P25"], ["P30", "P25"], ["P04", "P03"], ["P23", "P03"], ["BANT", "P03"], ["BANT", "STAND"], ["P03", "STAND"], ["OK", "STAND"], ["GUC", "P28-7.4"], ["GUC", "P28-7"], ...${JSON.stringify(b.extraAllow)}];
 for (const w of W) pairs.push([w, "P26"], [w, "P02"], [w, "P27"], [w, "P24"], [w, "P03"], [w, "P23"], [w, "P25"], [w, "P22"], [w, "P06"], [w, "P07"], [w, "P08"]);
 window.__audit = {
