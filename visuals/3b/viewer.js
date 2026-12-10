@@ -55,6 +55,12 @@ button.v3b[aria-pressed=true]{background:var(--btnOn);color:var(--btnOnInk);bord
 .v3-cap{max-width:1280px;margin:10px auto 30px;padding:0 16px;color:var(--mute);font-size:14px}
 .v3-cap a{color:var(--accent)}
 @media (max-width:860px){.v3-body{grid-template-columns:1fr;grid-template-areas:'stage' 'bar' 'side'}.v3-hint{display:none}.v3-side{border-left:0;border-top:1px solid var(--line);max-height:none}.v3-list{max-height:320px}.v3-stage{height:62vh;min-height:340px}}
+.v3-lab{position:absolute;left:0;top:0;pointer-events:none;font:11px/1.2 ui-monospace,Menlo,Consolas,monospace;padding:2px 6px;border-radius:4px;background:var(--card);color:var(--ink);border-left:3px solid var(--c);white-space:nowrap;opacity:0;transition:opacity .2s;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.v3-lab[data-on]{opacity:.95}
+.v3-sw{width:10px;height:10px;border-radius:2px;flex:none;background:var(--c)}
+.v3-info dl{margin:8px 0 0;font-size:13px;line-height:1.5}
+.v3-info dt{font-weight:600;margin-top:6px}
+.v3-info dd{margin:0}
 `;
 
 function el(tag, attrs = {}, html = "") {
@@ -179,7 +185,7 @@ export function mountViewer(opts) {
     g.add(obj);
     g.userData.code = code;
     L.group.add(g);
-    const p = { code, obj: g, home: new THREE.Vector3(), ex: new THREE.Vector3(...(o.ex || [0, 0, 0])), layer: o.layer || "main", label: o.label };
+    const p = { code, obj: g, home: new THREE.Vector3(), ex: new THREE.Vector3(...(o.ex || [0, 0, 0])), layer: o.layer || "main", label: o.label, stage: o.stage || 0 };
     obj.traverse((m) => {
       if (m.isMesh) {
         m.castShadow = o.shadow !== false;
@@ -188,6 +194,7 @@ export function mountViewer(opts) {
         // Vurgu için her parça kendi malzeme kopyasını taşır.
         m.material = m.material.clone();
         m.userData.baseEmissive = m.material.emissive ? m.material.emissive.clone() : null;
+        m.userData.base = { color: m.material.color?.clone(), map: m.material.map || null, metal: m.material.metalness, rough: m.material.roughness, opacity: m.material.opacity, transparent: m.material.transparent };
         if (o.glass) glass.push(m);
       }
     });
@@ -226,9 +233,42 @@ export function mountViewer(opts) {
   let view = "genel";
 
   // ---------- Durum ----------
-  const state = { explode: 0, explodeGoal: 0, run: false, glass: false, sel: null, hover: null, iso: null, touched: false, time: 0 };
+  const state = { explode: 0, explodeGoal: 0, run: false, glass: false, sel: null, hover: null, iso: null, touched: false, time: 0, colors: false, labels: false };
 
   let handle = null;
+  // ---------- Renk kodu ----------
+  // Her parça kodu tek düz renk alır. Kaynak: info[code].color; yoksa grubun ton ailesinden sırayla.
+  const FAM = [[0, 72], [210, 70], [32, 85], [140, 55], [275, 55], [50, 80], [185, 60], [330, 60]];
+  const colorOf = new Map();
+  {
+    const grps = opts.groups || [...new Set(Object.values(opts.info).map((i) => i.group))];
+    const codes = [...byCode.keys()];
+    grps.forEach((gname, gi) => {
+      const cs = codes.filter((c) => opts.info[c]?.group === gname).sort();
+      const [h, sat] = FAM[gi % FAM.length];
+      cs.forEach((c, k) => {
+        const l = theme === "dark" ? 58 : 50;
+        const hue = h + (k % 2 ? 12 : -12) * Math.ceil(k / 2);
+        colorOf.set(c, opts.info[c]?.color || `hsl(${(hue + 360) % 360}, ${sat}%, ${l + (k % 3) * 7 - 7}%)`);
+      });
+    });
+    for (const c of codes) if (!colorOf.has(c)) colorOf.set(c, opts.info[c]?.color || "hsl(0, 0%, 60%)");
+  }
+  function setColors(v) {
+    state.colors = v;
+    bColors?.setAttribute("aria-pressed", String(v));
+    for (const p of parts) {
+      const col = new THREE.Color(colorOf.get(p.code));
+      p.obj.traverse((m) => {
+        if (!m.isMesh || !m.userData.base?.color) return;
+        const b = m.userData.base;
+        if (v) { m.material.color.copy(col); m.material.map = null; m.material.metalness = 0; m.material.roughness = 0.6; }
+        else { m.material.color.copy(b.color); m.material.map = b.map; m.material.metalness = b.metal; m.material.roughness = b.rough; }
+        m.material.needsUpdate = true;
+      });
+    }
+  }
+  let bColors = null, bLabels = null;
   // ---------- Kontrol çubuğu ----------
   const mk = (label, title, fn, pressed) => {
     const b = el("button", { class: "v3b", type: "button", title }, label);
@@ -251,6 +291,9 @@ export function mountViewer(opts) {
     bGlass = mk("Kabuğu saydam yap", "Üst kabuğu saydam yap", () => setGlass(!state.glass), false);
     g2.append(bGlass);
   }
+  bColors = mk("Renk kodu", "Her parçayı tek renkle göster (C)", () => setColors(!state.colors), false);
+  bLabels = mk("Etiketler", "Parça adlarını göster (L)", () => setLabels(!state.labels), false);
+  g1.append(bColors, bLabels);
   const g3 = el("div", { class: "grp" });
   for (const [name, v] of Object.entries(VIEWS)) if (v.label) g3.append(mk(v.label, `${v.label} bakış`, () => goView(name)));
   const g4 = el("div", { class: "grp" });
@@ -318,7 +361,7 @@ export function mountViewer(opts) {
       cb.addEventListener("click", (e) => e.stopPropagation());
       cb.addEventListener("change", () => { state.touched = true; setVisible(c, cb.checked); });
       const n = byCode.get(c).length;
-      row.append(cb, el("code", {}, c), el("span", { title: i.name }, `${i.short || i.name}${n > 1 ? ` ×${n}` : ""}`));
+      row.append(cb, el("i", { class: "v3-sw", style: `--c:${colorOf.get(c)}` }), el("code", {}, c), el("span", { title: i.name }, `${i.short || i.name}${n > 1 ? ` ×${n}` : ""}`));
       row.addEventListener("click", () => { state.touched = true; select(c, true); });
       row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(c, true); } });
       list.append(row);
@@ -367,7 +410,7 @@ export function mountViewer(opts) {
     }
     const i = opts.info[c] || { name: c, role: "" };
     const n = byCode.get(c)?.length || 0;
-    info.innerHTML = `<div class="code">${c}${i.qty ? ` · adet ${i.qty}` : ""}${n > 1 ? ` · figürde ${n}` : ""}</div><h2>${i.name}</h2><p>${i.role}</p><div class="row"></div>`;
+    info.innerHTML = `<div class="code">${c}${i.qty ? ` · adet ${i.qty}` : ""}${n > 1 ? ` · figürde ${n}` : ""}</div><h2>${i.name}</h2><p>${i.role}</p>${i.like || i.without || i.detail ? `<dl>${i.like ? `<dt>Neye benzer</dt><dd>${i.like}</dd>` : ""}${i.without ? `<dt>Bu parça yoksa</dt><dd>${i.without}</dd>` : ""}${i.detail ? `<dt>Ayrıntı</dt><dd>${i.detail}</dd>` : ""}</dl>` : ""}<div class="row"></div>`;
     const row = info.querySelector(".row");
     if (state.iso === c) row.append(mk("Hepsini göster", "Bütün parçaları göster", () => { showAll(); goView(view); }));
     else row.append(mk("Sadece bunu göster", "Diğer parçaları gizle", () => isolate(c)));
@@ -386,6 +429,20 @@ export function mountViewer(opts) {
         if (!m.isMesh || !m.material.emissive || !m.userData.baseEmissive) return;
         if (on) m.material.emissive.copy(HL).multiplyScalar(k);
         else m.material.emissive.copy(m.userData.baseEmissive);
+      });
+    }
+    // Seçim varken diğer parçalar solar (%28 görünür).
+    for (const p of parts) {
+      const dim = state.sel && !state.iso && p.code !== state.sel;
+      p.obj.traverse((m) => {
+        if (!m.isMesh || !m.userData.base || glass.includes(m)) return;
+        const b = m.userData.base;
+        const want = dim ? 0.28 : b.opacity;
+        if (m.material.opacity === want && m.material.transparent === (dim || b.transparent)) return;
+        m.material.opacity = want;
+        m.material.transparent = dim || b.transparent;
+        m.material.depthWrite = !dim;
+        m.material.needsUpdate = true;
       });
     }
     for (const [c, row] of rows) c === state.sel ? row.setAttribute("data-sel", "") : row.removeAttribute("data-sel");
@@ -438,10 +495,17 @@ export function mountViewer(opts) {
     select(p ? p.code : null);
   });
   canvas.addEventListener("dblclick", (e) => { const p = pick(e); if (p) frameCode(p.code); });
-  canvas.addEventListener("keydown", (e) => {
+  // Kısayollar sayfanın her yerinde çalışır; yazı alanı ve düğme odaktayken Boşluk ve harfler ona bırakılır.
+  window.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input[type=text],textarea,select")) return;
+    if (e.key === " " && e.target !== canvas) return;
     if (e.key === "e" || e.key === "E") setExplode(state.explodeGoal > 0.5 ? 0 : 1);
     else if (e.key === " ") { e.preventDefault(); setRun(!state.run); }
     else if (e.key === "Escape") { select(null); showAll(); }
+    else if (e.key === "c" || e.key === "C") setColors(!state.colors);
+    else if (e.key === "l" || e.key === "L") setLabels(!state.labels);
+    else if (e.key === "i" || e.key === "I") { if (state.sel) state.iso === state.sel ? showAll() : isolate(state.sel); }
+    else if (e.key === "r" || e.key === "R") { select(null); showAll(); setExplode(0); goView("genel"); }
   });
   controls.addEventListener("start", () => { state.touched = true; camGoal = null; });
 
@@ -449,9 +513,49 @@ export function mountViewer(opts) {
   function sync() {
     const e = ease(state.explode);
     for (const L of Object.values(layers)) L.group.position.copy(L.lift).multiplyScalar(e);
-    for (const p of parts) p.obj.position.copy(p.home).addScaledVector(p.ex, e);
+    // Kademeli ayırma: aşama 0 önce gider; bir aşama yarıya gelince sonraki başlar.
+    const N = Math.max(...parts.map((p) => p.stage), 0);
+    const T = N / 2 + 1;
+    for (const p of parts) {
+      const ep = N ? ease(Math.min(1, Math.max(0, state.explode * T - p.stage / 2))) : e;
+      p.obj.position.copy(p.home).addScaledVector(p.ex, ep);
+    }
     range.value = String(Math.round(state.explode * 100));
     model.onExplode?.(e, state);
+  }
+
+  // ---------- Etiketler ----------
+  const labs = new Map();
+  for (const c of byCode.keys()) {
+    const i = opts.info[c] || { name: c };
+    const d = el("div", { class: "v3-lab", style: `--c:${colorOf.get(c)}` }, `${c} · ${i.short || i.name}`);
+    stage.append(d);
+    labs.set(c, d);
+  }
+  function setLabels(v) { state.labels = v; bLabels?.setAttribute("aria-pressed", String(v)); }
+  const _b = new THREE.Box3(), _c = new THREE.Vector3();
+  function placeLabels() {
+    const show = state.labels || state.explode > 0.35;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    // Etiketler üst üste binmez: seçili ve üstüne gelinen önce yerleşir, sonra listedeki sırayla; çakışan etiket gizlenir.
+    const order = [...labs.keys()].sort((x, y) => (y === state.sel || y === state.hover) - (x === state.sel || x === state.hover));
+    const placed = [];
+    for (const c of order) {
+      const d = labs.get(c);
+      const on = (show || state.hover === c) && byCode.get(c).some((p) => isShown(p.obj));
+      if (!on) { d.removeAttribute("data-on"); continue; }
+      _b.makeEmpty();
+      for (const p of byCode.get(c)) if (isShown(p.obj)) _b.expandByObject(p.obj);
+      _b.getCenter(_c).project(camera);
+      if (_c.z > 1) { d.removeAttribute("data-on"); continue; }
+      const x = ((_c.x + 1) / 2) * w, y = ((1 - _c.y) / 2) * h;
+      const lw = (d._w || (d._w = d.offsetWidth) || 8 * d.textContent.length) + 6, lh = 22;
+      const r = [x - lw / 2, y - lh * 1.2, x + lw / 2, y - lh * 0.2];
+      if (placed.some((q) => r[0] < q[2] && q[0] < r[2] && r[1] < q[3] && q[1] < r[3])) { d.removeAttribute("data-on"); continue; }
+      placed.push(r);
+      d.style.transform = `translate(${x}px,${y}px) translate(-50%,-120%)`;
+      d.setAttribute("data-on", "");
+    }
   }
 
   // ---------- Boyut ----------
@@ -532,10 +636,11 @@ export function mountViewer(opts) {
     if (model.status && state.run) modeText.textContent = model.status(state);
     controls.update();
     renderer.render(scene, camera);
+    placeLabels();
   }
   requestAnimationFrame(frame);
 
-  handle = { state, model, bar, api, setExplode, setRun, setGlass, select, isolate, showAll, goView, parts, byCode, camera, controls, renderer, scene };
+  handle = { state, model, bar, api, setExplodeNow: (v) => { state.explode = state.explodeGoal = v; sync(); }, setExplode, setRun, setGlass, setColors, setLabels, colorOf, select, isolate, showAll, goView, parts, byCode, camera, controls, renderer, scene };
   window.__viewer = handle;
   return handle;
 }

@@ -51,7 +51,7 @@ Bu depo, evde kendi temizlik robotunu yapman için adım adım bir rehberdir. Re
 | 3 | Güvenlik ve çalışma alanı | `docs/03-guvenlik.md` | Bitti |
 | 4 | Lehim dersi (pratik) | `docs/04-lehim-dersi.md` | Bitti |
 | 5 | Multimetre ve ilk program | `docs/05-multimetre-ve-ilk-program.md`, `firmware/tests/blink` | Bitti |
-| 6 | Güç sistemi | `docs/06-guc-sistemi.md`, `hardware/wiring.md` | Bekliyor |
+| 6 | Güç sistemi | `docs/06-guc-sistemi.md`, `hardware/wiring.md` | Bitti |
 | 7 | Tekerlek motorları | `docs/07-motorlar.md`, `firmware/tests/motors` | Bekliyor |
 | 8 | Enkoder ve düz gitme | `docs/08-enkoder.md`, `firmware/tests/encoders` | Bekliyor |
 | 9 | Mesafe sensörleri | `docs/09-...`, `firmware/tests/tof` | Bekliyor |
@@ -73,7 +73,7 @@ README.md            bu dosya
 CLAUDE.md            Claude Code çalışma kuralları, pin haritası
 PLAN.md              tam iş planı ve sabit kararlar
 docs/                rehber (Türkçe, adım adım)
-visuals/             etkileşimli izometrik figürler ve 3B figürler (Three.js)
+visuals/             etkileşimli 3B modeller (Three.js) ve AŞAMA 1–5 izometrik figürleri
 hardware/            malzeme listesi, kablo tablosu, 3B modeller, kesim şablonları
 firmware/robot/      robotun ana yazılımı
 firmware/tests/      her modül için ayrı test programı

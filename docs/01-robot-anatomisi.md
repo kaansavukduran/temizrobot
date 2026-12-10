@@ -42,7 +42,7 @@ Bu sayfada kullanılan terimler:
 1. **Taban altı.** Zemine bakan parçalar: paspas (P31), sarhoş teker (P05), iki uçurum sensörü (P07), yan fırça (P19).
 2. **Taban.** Taban plakası (G1) ve üstündekiler: iki tekerlek motoru (P03) ve tekerlekler (P04), motor yatakları (G6), yan fırça motoru (P18), toz haznesi (G5) ve filtre (P32), fan (P17), pil yuvası (P09) ve üç hücre (P10), tampon mikro switchleri (P08), aralık parçaları (P30).
 3. **Ön tampon.** Tampon (G4) bir şeye çarpınca geriye kayar ve iki mikro switche (P08) basar.
-4. **Ara kat.** Ara kat plakası (G2) iki pertinaks (P25) taşır. Ana kartta ESP32 (P01), motor sürücü (P02), MOSFET'ler (P20), diyotlar (P21), dirençler (P22) ve kondansatör (P24) durur. Güç kartında BMS (P11), buck (P13), sigorta (P14), XT60 (P16) ve ikinci kondansatör (P24) durur. Ön kenarda üç mesafe sensörü (P06) dışa bakar. Arka kenarda açma-kapama anahtarı (P15) durur.
+4. **Ara kat.** Ara kat plakası (G2) iki pertinaks (P25) taşır. Ana kartta ESP32 (P01), motor sürücü (P02), MOSFET'ler (P20), diyotlar (P21), dirençler (P22) ve kondansatör (P24) durur. Güç kartında BMS (P11), buck (P13), sigorta (P14), XT60 (P16) ve ikinci kondansatör (P24) durur. Ön kenarda üç mesafe sensörü (P06) dışa bakar. Arka kenarda açma-kapama anahtarı (P15) ve DC şarj soketi (P33) durur.
 5. **Kabuk.** Örümcek kabuğu ve 8 bacak (G3). Ön iki bacak yan fırça kolunu temsil eder. Bacaklar 28 cm çapın içinde kalır.
 
 Şarj adaptörü (P12) robotun içinde değildir. Adaptör prizde durur. Pili şarj ederken robota takılır.
@@ -85,6 +85,7 @@ Kod sütunu her dosyada aynıdır: bu sayfa, Şekil 1, `PLAN.md` B2 tablosu ve i
 | P30 | M3 vida, somun, aralık parçası seti | 1 | 2 ve 4 | Katları ve kartları gövdeye sabitler. Aralık parçası katlar arasında boşluk bırakır. |
 | P31 | Cırt bant + mikrofiber bez | 1 | 1 Taban altı | Arkadaki paspas. Robot ilerlerken zemini kuru veya hafif nemli siler. |
 | P32 | Toz haznesi filtresi (HEPA parçası veya ince sünger) | 1 | 2 Taban | Tozu haznede tutar. Fana toz gitmesini önler. |
+| P33 | DC panel soketi 5,5×2,1 mm (dişi), en az 3 A | 1 | 4 Ara kat | Şarj adaptörü buraya takılır. Şarj akımı sigortadan geçip pile gider. Şarjda anahtar kapalı kalır. |
 
 ### Gövde parçaları
 
@@ -115,6 +116,7 @@ Bu parçalar B2 tablosunda yoktur. Onları AŞAMA 13'te 3B yazıcı veya dekota 
 8. Buck kartı 5,0 V üretir. ESP32 (P01) ve uçurum sensörleri (P07) 5,0 V ile çalışır.
 9. ESP32 kendi üstünde 3,3 V üretir. Motor sürücünün mantık girişi, mesafe sensörleri (P06) ve enkoderler 3,3 V ile çalışır.
 10. Bölücü dirençler (P22) VBAT'ı ölçülebilir bir voltaja düşürür. ESP32 pil seviyesini buradan okur.
+11. Şarj adaptörü (P12) DC şarj soketine (P33) takılır. Soket, sigorta ile anahtar arasındaki hatta bağlıdır. Şarj akımı sigortadan geçer ve pile gider. Şarjda anahtarı kapalı tut.
 
 GND (eksi) kabloları Şekil 2'de yoktur. Tüm GND noktaları birbirine bağlıdır.
 

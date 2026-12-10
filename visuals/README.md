@@ -1,10 +1,12 @@
 # visuals · Figürler
 
-Bu klasör rehberin etkileşimli figürlerini tutar. Figürleri `anatomy` skill yöntemiyle üretiriz: izometrik, katı (solid) SVG çizim, HTML kart içinde.
+Bu klasör rehberin etkileşimli figürlerini tutar. AŞAMA 6'dan başlayarak bütün figürler `exploded-3d` skill tarzında parçalanabilir 3B modeldir (kullanıcı isteği 2026-12-10). AŞAMA 1–5'in izometrik SVG figürleri (`anatomy` skill) yerinde kalır.
 
 ## 3B figürler
 
-3B figürler Three.js (MIT lisanslı 3B çizim kütüphanesi, `3b/vendor/three/`) ile çalışır. Okuyucu modeli fareyle döndürür, yakınlaştırır ve parçalara ayırır. Bir parçaya tıklayınca kodu, adı ve görevi görünür. "Sadece bunu göster" düğmesi parçayı tek başına gösterir. "Çalıştır" düğmesi hareketli parçaları oynatır. Koyu tema için adrese `?tema=koyu` ekle.
+3B figürler Three.js (MIT lisanslı 3B çizim kütüphanesi, `3b/vendor/three/`) ile çalışır. Okuyucu modeli fareyle döndürür, yakınlaştırır ve parçalara ayırır. Bir parçaya tıklayınca kodu, adı ve görevi görünür. "Sadece bunu göster" düğmesi parçayı tek başına gösterir. "Çalıştır" düğmesi hareketli parçaları oynatır. Bir parça seçilince diğerleri solar (%28). Bilgi kartı parçanın görevini, neye benzediğini ve yoksa ne olacağını yazar. Parçalar sökme sırasıyla (kademeli) ayrılır. Koyu tema için adrese `?tema=koyu` ekle.
+
+Kısayollar: E parçala / birleştir, C renk kodu (her parça tek renk; aynı grup aynı renk ailesi), L etiketler, I sadece seçili, R sıfırla, Esc seçimi kaldır, Boşluk adımları oynat. Etiketler üst üste binmez; çakışan etiket gizlenir.
 
 | Dosya | İçerik |
 |---|---|
@@ -13,9 +15,11 @@ Bu klasör rehberin etkileşimli figürlerini tutar. Figürleri `anatomy` skill 
 | `04-lehim-kalite-3b.html` | Şekil 4.2 · 3B iyi ve kötü lehim. Beş lehim türü; düğme veya fare ile nedeni ve düzeltmesi görünür. |
 | `04-kablo-ekleme-3b.html` | Şekil 4.3 · 3B kablo ekleme. 8 adım: soy, makaronu geçir, lehimle, makaronu kaydır ve daralt. Kablolar fizik kablosudur. |
 | `05-multimetre-3b.html` | Şekil 5.1 · 3B multimetre sahnesi. Mod düğmeleri kadranı çevirir, probları pine taşır, ekran değerini gösterir. |
+| `06-guc-sistemi-3b.html` | Şekil 6.1 · 3B güç kartı. 5 adım (6.1–6.5): pil yuvası, BMS, XT60, sigorta, anahtar, şarj soketi, buck. 16 fizik kablosu, numaralı lehim noktaları. |
 | `3b/viewer.js` | Ortak görüntüleyici: döndürme, parçalama, seçim, liste, bakış açıları, tema. |
 | `3b/kit.js` | Model yardımcıları (kutu, silindir, kablo, etiket). |
-| `3b/robot.js`, `3b/multimetre.js`, `3b/lehim.js` | Modeller. Ölçüler mm. |
+| `3b/robot.js`, `3b/multimetre.js`, `3b/lehim.js`, `3b/guc.js` | Modeller. Ölçüler mm. |
+| `3b/guc-data.mjs` | Güç kartı ölçüleri, kablo yolları, lehim noktaları ve adım metinleri. |
 | `3b/parts.js` | `src/parts.mjs` kopyası. Elle düzenleme. |
 | `3b/rope.js` | Fizik kablosu (Verlet ip modeli): sabit boy, yerçekimi, bükülme sınırı (komşu parçalar arası en çok 22°), sürtünme. Kablo cisimlerin ve diğer kabloların içinden geçmez. |
 | `3b/audit.js` | İç içe geçme denetimi: bir parçanın yüzey noktası başka bir parçanın kapalı hacmine girerse raporlar. |
@@ -39,6 +43,7 @@ Denetim: `node visuals/src/audit-3b.cjs` (veya tek sayfa: `node visuals/src/audi
 | `04-*-koyu.html` | Şekil 4.1–4.3, koyu tema. |
 | `05-multimetre.html` | Şekil 5.1 · Multimetre, problar ve USB ile beslenen ESP32. Dört mod: 5V, 3V3, ters prob, süreklilik. |
 | `05-multimetre-koyu.html` | Şekil 5.1, koyu tema. |
+| `png/06-guc-sistemi.png` | Şekil 6.1 · 3B güç kartının durağan görüntüsü. |
 | `png/` | GitHub önizlemesi için durağan görüntüler. |
 | `src/parts.mjs` | Parça kodu, ad, adet ve görev için tek kaynak. |
 | `src/build-*.mjs` | Figürü üreten betikler. |

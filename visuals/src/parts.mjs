@@ -35,6 +35,7 @@ export const PARTS = [
   { code: "P30", name: "M3 vida, somun, aralık parçası seti", short: "M3 vida ve aralık parçası", qty: "1", group: "Gövde", role: "Katları ve kartları gövdeye sabitler. Aralık parçası katlar arasında boşluk bırakır." },
   { code: "P31", name: "Cırt bant + mikrofiber bez", short: "Paspas", qty: "1", group: "Temizlik", role: "Arkadaki paspas. Robot ilerlerken zemini kuru veya hafif nemli siler." },
   { code: "P32", name: "Toz haznesi filtresi (HEPA parçası veya ince sünger)", short: "Toz filtresi", qty: "1", group: "Temizlik", role: "Tozu haznede tutar. Fana toz gitmesini önler." },
+  { code: "P33", name: "DC panel soketi 5,5×2,1 mm (dişi), en az 3 A", short: "DC şarj soketi", qty: "1", group: "Güç", role: "Şarj adaptörü buraya takılır. Şarj akımı sigortadan geçip pile gider. Şarjda anahtar kapalı kalır." },
 ];
 
 // Gövde parçaları. B2 tablosunda yoktur. AŞAMA 13'te 3B baskı veya dekota ile üretilir.

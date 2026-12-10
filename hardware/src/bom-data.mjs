@@ -335,6 +335,17 @@ export const BOM = {
       { name: "Akvaryum filtre süngeri (ince)", status: "UYUMLU, ÖNERİLMEZ", why: "Hava geçirir. İnce tozu iyi tutmaz." },
     ],
   },
+  P33: {
+    note: "Şarj girişi",
+    store: "K R P",
+    search: "DC panel soket 5.5x2.1 dişi vidalı; DC-022 power jack",
+    check: "Delik ölçüsü 5,5×2,1 mm olmalı ve şarj adaptörünün (P12) fişine oturmalı. Somunlu (panel tipi) olmalı. Akım değeri en az 3 A olmalı. Arkada iki veya üç lehim ucu olmalı.",
+    alt: [
+      { name: "DC soket 5,5×2,5 mm", status: "UYUMSUZ", why: "Adaptörün 2,1 mm fişi gevşek oturur. Temas kopar ve ısınır. Adaptörün fiş ölçüsünü kontrol et." },
+      { name: "Kablolu DC dişi pigtail (5,5×2,1 mm)", status: "UYUMLU", why: "Aynı bağlantıyı verir. Gövdeye montajı için kelepçe veya yapıştırıcı gerekir (AŞAMA 13)." },
+      { name: "İkinci bir XT60 dişi (şarj için)", status: "UYUMLU, ÖNERİLMEZ", why: "Adaptörün fişini kesip XT60 erkek lehimlemen gerekir. Fiş yanlış takılırsa pil ile adaptör doğrudan birleşir." },
+    ],
+  },
   OPT: {
     code: "İsteğe bağlı",
     name: "PCA9685 servo kartı + SG90 servo ×2–6 + ayrı 5 V 3 A buck",

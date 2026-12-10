@@ -421,6 +421,17 @@ export function buildRobot(api) {
     // P15 açma-kapama anahtarı (arka kenar).
     add("P15", group(box(-123, -10, DT, 11, 20, 10, M.black, 1), box(-121.5, -8, DT + 10, 8, 16, 1.2, M.black, 0.4), (() => { const r = box(-121, -7, DT + 10.5, 7, 7, 2.8, M.red, 0.6); r.rotation.y = 0.18; return r; })(), box(-121, 0, DT + 10.5, 7, 7, 1.4, M.black, 0.6)), { layer: "C", ex: [-20, 0, 30] });
 
+    // P33 DC şarj soketi: dik braket, namlu dışa (-x) bakar, gövde içeride.
+    add("P33", group(
+      box(-122, 11, DT, 9, 12, 1.4, M.black, 0.3),
+      box(-122, 11, DT + 1.4, 1.6, 12, 8.6, M.black, 0.3),
+      cylAlong([-116.4, 17, DT + 5], [1, 0, 0], 3.6, 8, M.black, 24),
+      cylAlong([-122.8, 17, DT + 5], [1, 0, 0], 4.6, 1.6, M.metal, 6),
+      cylAlong([-123.9, 17, DT + 5], [1, 0, 0], 3.2, 0.6, M.metal, 24),
+      cylAlong([-124.25, 17, DT + 5], [1, 0, 0], 1.6, 0.1, M.black, 16),
+      ...[15.4, 18.6].map((y) => box(-112.4, y - 0.4, DT + 4.6, 1.6, 0.8, 0.8, M.solder, 0.1)),
+    ), { layer: "C", ex: [-20, 0, 30] });
+
     // P06 VL53L0X sensörler: ön kenarda, dışa bakan dik kartlar.
     for (const a of [-40, 0, 40]) {
       const g = new THREE.Group();

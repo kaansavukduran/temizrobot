@@ -13,6 +13,8 @@ Bu dosya Claude Code için çalışma kurallarıdır. Tam plan `PLAN.md` içinde
 
 Bölüm B kararlarını değiştirme. Bir kararı değiştirmen gerekirse önce kullanıcıya sor. Sorunun içinde nedeni ve etkilenen dosyaları yaz. Onay gelmeden değişikliği yapma.
 
+Kullanıcı isteği (2026-12-10): kullanıcı teknik kararı kendisi vermek istemez. Açık sorularda (Bölüm 8) ve gerekli Bölüm B eklemelerinde en uygun ÖNERİ'yi uygula. Kararı, nedenini ve etkilenen dosyaları aşama raporunda yaz. Var olan bir B kararını (pin, voltaj, mimari) bozan değişiklik için yine sor.
+
 ## 3. Yazım kuralları (Bölüm A)
 
 1. Rehber dili Türkçe. ASD-STE100 tarzı yaz.
@@ -27,7 +29,7 @@ Bölüm B kararlarını değiştirme. Bir kararı değiştirmen gerekirse önce 
    - `BAŞARI KONTROLÜ` (ölçülebilir sonuç)
    - `OLMAZSA` (kontrol sırası)
    - `NEDEN` (adımın amacı)
-4. Her lehim ve bağlantı adımına bir görsel ekle. Görseli `anatomy` skill ile izometrik, etkileşimli SVG olarak üret. Görsel yoksa adım bitmemiştir.
+4. Her lehim ve bağlantı adımına bir görsel ekle. Görseli `exploded-3d` skill tarzında etkileşimli 3B model olarak üret (Bölüm 9). Görsel yoksa adım bitmemiştir.
 5. Güvenlik uyarısını (lityum pil, havya, kısa devre) ilgili adımın başına koy. Sona koyma.
 6. Fiyat, mağaza linki ve stok bilgisi uydurma. Bilmiyorsan "satın alırken kontrol et" yaz.
 7. Kodu PlatformIO + Arduino framework ile yaz. Hedef kart: ESP32 DevKit V1 (`board = esp32doit-devkit-v1`).
@@ -38,7 +40,7 @@ Bölüm B kararlarını değiştirme. Bir kararı değiştirmen gerekirse önce 
 ## 4. Kullanıcının ek istekleri (PLAN.md Bölüm E)
 
 - Rehber GitHub Pages ile yayınlanır. Figürler etkileşimlidir. Fare bir parçanın üstüne gelince ad ve görev görünür.
-- Robot parça parça, izometrik figürlerle anlatılır.
+- Robot parça parça, parçalanabilir 3B modellerle anlatılır (lego yapar gibi sırayla).
 - Alışveriş listesi rehberin başındadır. Her parça için en az bir alternatif yazılır.
 - Alternatif B4 veya B5'i bozuyorsa "UYUMSUZ: neden" notu alır.
 - Tüm kodu Claude Code yazar. Okuyucu sadece kodu yükler ve `config.h` sayılarını değiştirir.
@@ -56,7 +58,7 @@ Bölüm B kararlarını değiştirme. Bir kararı değiştirmen gerekirse önce 
 
 ### 5.2 Parçalar (B2)
 
-Parça kodları P01–P32 sabittir. Tam tablo `PLAN.md` B2 içindedir. Her dosyada aynı kodu kullan.
+Parça kodları P01–P33 sabittir. Tam tablo `PLAN.md` B2 içindedir. Her dosyada aynı kodu kullan.
 
 | Kod | Parça | Kod | Parça |
 |---|---|---|---|
@@ -76,6 +78,7 @@ Parça kodları P01–P32 sabittir. Tam tablo `PLAN.md` B2 içindedir. Her dosya
 | P14 | Bıçak sigorta yuvası + 5 A | P30 | M3 vida, somun, aralık parçası |
 | P15 | Anahtar, en az 5 A | P31 | Cırt bant + mikrofiber bez |
 | P16 | XT60 çifti | P32 | Toz haznesi filtresi |
+| | | P33 | DC şarj soketi 5,5×2,1 mm |
 
 İsteğe bağlı: PCA9685 servo kartı + SG90 servo ×2–6 + ayrı 5 V 3 A buck.
 
@@ -87,6 +90,7 @@ Sıcaklık ayarlı havya (en az 60 W), 0,8 mm reçine özlü lehim, flux, pirin�
 
 ```
 3S pil (9,0–12,6 V) → BMS → XT60 → Sigorta 5 A → Anahtar → VBAT
+Şarj: P12 → DC soket (P33) → Sigorta ile Anahtar arası. Şarjda anahtar kapalı.
 VBAT → TB6612 VM (tekerlek motorları)
 VBAT → Fan MOSFET → Fan
 VBAT → Fırça MOSFET → Yan fırça motoru
@@ -187,12 +191,15 @@ Bu maddeler Bölüm B'yi değiştirmez. İlgili aşamadan önce kullanıcıya so
 - S4 · Açılış pinleri (AŞAMA 12 ve 15). GPIO0, GPIO2 ve GPIO5 açılış ayar (strapping) pinleridir. GPIO5 üstündeki 10 kΩ GND direnci açılışı etkileyebilir. DOĞRULANMADI. Test: güç ver, kart her seferinde normal açılmalı.
 - S5 · MOSFET kapı voltajı (AŞAMA 12). IRLZ44N direnç değerleri 4 V ve 5 V kapı voltajı için verilir. ESP32 3,3 V verir. DOĞRULANMADI: fan akımında ısınmanın kabul edilebilir olması.
 - S6 · USB ve pil birlikte (AŞAMA 5–14). ÖNERİ: kod yüklerken robot anahtarını kapat. DOĞRULANMADI: DevKit kartında USB 5 V hattında koruma diyotu olup olmadığı.
-- S7 · Şarj bağlantısı (AŞAMA 6'dan önce sor). B4 şarj adaptörünün (P12) robota nasıl bağlanacağını yazmaz. Adaptörlerin çoğu 5,5×2,1 mm yuvarlak fiş ile gelir. DOĞRULANMADI.
+- S7 · Şarj bağlantısı. ÇÖZÜLDÜ (2026-12-10, kullanıcı onayı): DC panel soketi P33 eklendi. Bağlantı: P33 → Sigorta 5 A ile Anahtar arasındaki hat. Şarj akımı sigortadan geçer. Anahtar kapalıyken robot kapalı kalır. DOĞRULANMADI: adaptör fişinin 5,5×2,1 mm ve ortası artı olması; ilk şarjdan önce multimetre ile ölç.
 - S8 · Yan fırça göbeği (AŞAMA 13). Robot süpürge fırçasının göbeği N20 miline doğrudan oturmaz. ÖNERİ: AŞAMA 13'te bir ara parça bas.
 
 ## 9. Görsel kuralları
 
-- `anatomy` skill ile izometrik, etkileşimli SVG üret.
+- Kullanıcı isteği (2026-12-10): AŞAMA 6'dan başlayarak bütün figürler `exploded-3d` skill tarzında 3B modeldir. İzometrik SVG figür üretme. Model döner, parçalara ayrılır, her parça tek tek seçilip anlatılır (ad, görev, neye benzer, yoksa ne olur), renk kodu ve etiket gösterir.
+- AŞAMA 1–5 için üretilmiş izometrik figürler yerinde kalır. Yeni izometrik figür ekleme.
+- 3B model denetimi: `node visuals/src/audit-3b.cjs` "GEÇTİ" vermeli (çakışma yok, kablo bükülmesi 35° altında, uzama %3 altında).
+- Kısayollar: E parçala, C renk kodu, L etiketler, I sadece seçili, R sıfırla, Esc seçimi kaldır.
 - Kullanıcı isteği (2026-12-10): her figürün ayrıca 3B sürümü olur. 3B figür döndürülür, yakınlaştırılır, parçalara ayrılır, parça parça gösterilir ve hareketli parçaları oynatılır. Araç: Three.js, `visuals/3b/`. Sayfa üretici: `node visuals/src/build-3b.mjs`. Dosya adı: `visuals/NN-kisa-ad-3b.html`.
 - Fare bir parçanın üstüne gelince parça kodu (P01 vb.), adı ve görevi görünür.
 - Güç hattı ve sinyal hattı farklı renkte çizilir. Kırmızı = artı, siyah = eksi (GND).

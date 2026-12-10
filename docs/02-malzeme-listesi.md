@@ -136,7 +136,7 @@ GEREKENLER
 
 BAŞARI KONTROLÜ
 
-- Hızlı kontrol listesinde 32 satırın hepsi işaretli.
+- Hızlı kontrol listesinde 33 satırın hepsi işaretli.
 - Her poşetin üstünde bir parça kodu yazılı.
 
 OLMAZSA
@@ -184,6 +184,7 @@ Kodlu poşetler, lehim adımlarında doğru parçayı hızlı bulmanı sağlar. 
 | [ ] | P30 | M3 vida, somun, aralık parçası seti | 1 | — |
 | [ ] | P31 | Cırt bant + mikrofiber bez | 1 | Paspas |
 | [ ] | P32 | Toz haznesi filtresi (HEPA parçası veya ince sünger) | 1 | — |
+| [ ] | P33 | DC panel soketi 5,5×2,1 mm (dişi), en az 3 A | 1 | Şarj girişi |
 | [ ] | İsteğe bağlı | PCA9685 servo kartı + SG90 servo ×2–6 + ayrı 5 V 3 A buck | 1 | Hareketli süs bacak |
 
 ## Parça parça liste
@@ -534,6 +535,18 @@ Kodlu poşetler, lehim adımlarında doğru parçayı hızlı bulmanı sağlar. 
 - **Alternatifler:**
   - Akvaryum filtre süngeri (ince) · **UYUMLU, ÖNERİLMEZ**. Hava geçirir. İnce tozu iyi tutmaz.
 
+### P33 · DC panel soketi 5,5×2,1 mm (dişi), en az 3 A
+
+- **Adet:** 1
+- **Görev:** Şarj adaptörü buraya takılır. Şarj akımı sigortadan geçip pile gider. Şarjda anahtar kapalı kalır.
+- **Arama anahtar kelimesi:** DC panel soket 5.5x2.1 dişi vidalı; DC-022 power jack
+- **Doğru parçayı nasıl tanırım:** Delik ölçüsü 5,5×2,1 mm olmalı ve şarj adaptörünün (P12) fişine oturmalı. Somunlu (panel tipi) olmalı. Akım değeri en az 3 A olmalı. Arkada iki veya üç lehim ucu olmalı.
+- **Mağaza türü:** K (Elektronik komponent mağazası), R (Robotik ve maker mağazası), P (Genel pazaryeri)
+- **Alternatifler:**
+  - DC soket 5,5×2,5 mm · **UYUMSUZ**. Adaptörün 2,1 mm fişi gevşek oturur. Temas kopar ve ısınır. Adaptörün fiş ölçüsünü kontrol et.
+  - Kablolu DC dişi pigtail (5,5×2,1 mm) · **UYUMLU**. Aynı bağlantıyı verir. Gövdeye montajı için kelepçe veya yapıştırıcı gerekir (AŞAMA 13).
+  - İkinci bir XT60 dişi (şarj için) · **UYUMLU, ÖNERİLMEZ**. Adaptörün fişini kesip XT60 erkek lehimlemen gerekir. Fiş yanlış takılırsa pil ile adaptör doğrudan birleşir.
+
 ### İsteğe bağlı · PCA9685 servo kartı + SG90 servo ×2–6 + ayrı 5 V 3 A buck
 
 - **Adet:** 1
@@ -566,6 +579,6 @@ Aletler B3 listesinden gelir. Her aletin kodu A ile başlar.
 
 Bu maddeler Bölüm B'yi değiştirmez. İlgili aşamadan önce kullanıcıya sorulur.
 
-- S7 · Şarj bağlantısı (AŞAMA 6). B2 bir şarj adaptörü (P12) içerir. Adaptörün robota nasıl bağlanacağı B4'te yazılı değildir. Adaptörlerin çoğu 5,5×2,1 mm yuvarlak fiş ile gelir. DOĞRULANMADI. Seçenekler AŞAMA 6'dan önce sorulur.
+- S7 · Şarj bağlantısı. ÇÖZÜLDÜ (AŞAMA 6): şarj adaptörü (P12) DC panel soketine (P33) takılır. Soket, sigorta ile anahtar arasındaki hatta bağlanır. DOĞRULANMADI: adaptör fişinin 5,5×2,1 mm ve ortası artı olması. İlk şarjdan önce multimetre ile ölç.
 - S8 · Yan fırça göbeği (AŞAMA 13). Robot süpürge fırçalarının göbeği N20 miline doğrudan oturmaz. AŞAMA 13'te bir ara parça basılır. Fırçayı aldıktan sonra göbeğin ölçüsünü not et.
 - S1 · Uçurum sensörü beslemesi (AŞAMA 10). Bu soru sensör seçimini değiştirmez. P07 modülü 3,3 V ve 5 V ile çalışabilir. DOĞRULANMADI: kendi modülünün satıcı sayfasında çalışma voltajını kontrol et.

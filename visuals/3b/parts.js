@@ -224,6 +224,13 @@ export const INFO = {
   "group": "Temizlik",
   "role": "Tozu haznede tutar. Fana toz gitmesini önler."
  },
+ "P33": {
+  "name": "DC panel soketi 5,5×2,1 mm (dişi), en az 3 A",
+  "short": "DC şarj soketi",
+  "qty": "1",
+  "group": "Güç",
+  "role": "Şarj adaptörü buraya takılır. Şarj akımı sigortadan geçip pile gider. Şarjda anahtar kapalı kalır."
+ },
  "G1": {
   "name": "Taban plakası",
   "short": "Taban plakası",

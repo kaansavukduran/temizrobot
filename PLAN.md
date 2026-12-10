@@ -26,7 +26,7 @@ Kurallar:
 1. Rehber dili Türkçe. ASD-STE100 tarzı yaz: kısa cümle, bir cümlede bir talimat, edilgen yok, deyim yok, emoji yok.
 2. Her teknik terimi ilk kullanımda tanımla.
 3. Her adım şu yapıda olsun: GEREKENLER > numaralı adımlar > BAŞARI KONTROLÜ > OLMAZSA > NEDEN.
-4. Her lehim ve bağlantı adımına bir görsel ekle. Görselleri "anatomy" skill'i ile izometrik, etkileşimli SVG olarak üret. Görsel yoksa adımı bitmiş sayma.
+4. Her lehim ve bağlantı adımına bir görsel ekle. Görselleri "exploded-3d" skill tarzında, parçalanabilir etkileşimli 3B model olarak üret (kullanıcı isteği 2026-12-10; AŞAMA 1–5'in izometrik figürleri yerinde kalır). Görsel yoksa adımı bitmiş sayma.
 5. Güvenlik uyarılarını (lityum pil, havya, kısa devre) ilgili adımın başına koy, sonuna değil.
 6. Fiyat, mağaza linki ve stok bilgisi uydurma. Bilmiyorsan "satın alırken kontrol et" yaz.
 7. Kodu PlatformIO + Arduino framework ile yaz. Hedef kart: ESP32 DevKit V1.
@@ -89,6 +89,7 @@ Claude Code bu kararları değiştirmemeli. Bu kararlar parçaların, pinlerin v
 | P30 | M3 vida, somun, aralık parçası seti | 1 | |
 | P31 | Cırt bant + mikrofiber bez | 1 | Paspas |
 | P32 | Toz haznesi filtresi (HEPA parçası veya ince sünger) | 1 | |
+| P33 | DC panel soketi 5,5×2,1 mm (dişi), en az 3 A | 1 | Şarj girişi |
 | İsteğe bağlı | PCA9685 servo kartı + SG90 servo ×2–6 + ayrı 5 V 3 A buck | 1 | Hareketli süs bacak |
 
 ### B3. Alet listesi
@@ -108,6 +109,7 @@ Claude Code bu kararları değiştirmemeli. Bu kararlar parçaların, pinlerin v
 
 ```
 3S pil (9,0–12,6 V) → BMS → XT60 → Sigorta 5 A → Anahtar → Ana güç hattı (VBAT)
+Şarj: P12 adaptör → DC soket (P33) → Sigorta 5 A ile Anahtar arasındaki hat. Şarjda anahtar kapalı.
 VBAT → TB6612 VM (tekerlek motorları)
 VBAT → Fan MOSFET → Fan
 VBAT → Fırça MOSFET → Yan fırça motoru
@@ -198,7 +200,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 - Yap: `docs/01-robot-anatomisi.md`. Robotun her parçasını ve görevini anlat.
 - Görsel: anatomy skill ile patlatılmış (parçaları ayrık) izometrik figür. Kullanıcı bir parçanın üstüne gelince adı ve görevi görünsün.
 - İkinci görsel: blok şema. Güç akışı ve sinyal akışı ayrı renkte.
-- Kabul ölçütü: P01–P32 kodları figürde ve metinde aynı.
+- Kabul ölçütü: P01–P33 kodları figürde ve metinde aynı.
 
 ### AŞAMA 2 · Malzeme ve alet listesi
 
@@ -238,7 +240,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
   3. Sigorta ve anahtarı seri bağla.
   4. Buck kartını bağla. ESP32 bağlamadan çıkışı 5,0 V'a ayarla.
   5. Pilleri tak. Multimetreyle VBAT ve 5 V'u ölç.
-- Görsel: kablo yolu izometrik figür; her lehim noktası numaralı.
+- Görsel: kablo yolu 3B model (exploded-3d tarzı); her lehim noktası numaralı.
 - Kabul ölçütü: VBAT 9,0–12,6 V arası. Buck çıkışı 4,9–5,1 V. Anahtar kapalıyken çıkış 0 V.
 
 ### AŞAMA 7 · Tekerlek motorları
@@ -280,7 +282,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 
 - Yap: `docs/12-fan-ve-firca.md`, `firmware/tests/cleaning`.
 - MOSFET devresi: kapıya 100 Ω seri, 10 kΩ GND'ye, yüke ters paralel 1N5819.
-- Görsel: pertinaks üstünde MOSFET yerleşimi, üstten ve izometrik.
+- Görsel: pertinaks üstünde MOSFET yerleşimi, 3B model (üstten görünüm düğmesi ile).
 - Kabul ölçütü: fan ve fırça PWM ile yavaş-hızlı değişiyor. ESP32 resetlenmiyor.
 
 ### AŞAMA 13 · Gövde tasarımı ve üretimi
@@ -347,7 +349,7 @@ AŞAMA N'i yap. PLAN.md içindeki AŞAMA N tanımına uy. Bitince kabul ölçüt
 Bu bölüm, ilk konuşmadaki ek istekleri kayda alır. Bölüm B kararlarını değiştirmez. Sadece C aşamalarının çıktısına şart ekler.
 
 - E1. Rehber GitHub Pages ile yayınlanır. Site etkileşimlidir: okuyucu figürlerde parçaların üstüne gelir, adı ve görevi görür.
-- E2. Robot, bir bilgisayar kasasının parça parça anlatımı gibi gösterilir: her parça ayrı, izometrik, 3B görünümlü bir figürdedir. Figürler `anatomy` skill ile üretilir.
+- E2. Robot, bir bilgisayar kasasının parça parça anlatımı gibi gösterilir: her parça ayrı, 3B görünümlü bir figürdedir. AŞAMA 6'dan başlayarak figürler `exploded-3d` skill tarzında parçalanabilir 3B modeldir (kullanıcı isteği 2026-12-10).
 - E3. Alışveriş listesi rehberin başındadır. Okuyucu ilk lehimden önce tüm parçaları alır. Sıra: AŞAMA 2 (liste) önce, AŞAMA 4 (lehim) sonra.
 - E4. Her parça için en az bir alternatif yazılır. Alternatif, Bölüm B'deki pin haritasını ve güç mimarisini bozmamalıdır. Bozan alternatif "UYUMSUZ: neden" notuyla yazılır.
 - E5. Robotun tüm kodunu Claude Code yazar. Okuyucu kod yazmaz. Okuyucu sadece kodu yükler ve gerekirse `config.h` içindeki sayıları değiştirir.

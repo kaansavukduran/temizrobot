@@ -10,7 +10,7 @@ import { BOM, STORES, TOOLS } from "./bom-data.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-// Satırlar: P01–P32 ve isteğe bağlı satır, B2 sırasıyla.
+// Satırlar: P01–P33 ve isteğe bağlı satır, B2 sırasıyla.
 const rows = [
   ...PARTS.map((p) => ({ code: p.code, name: p.name, qty: p.qty, role: p.role, group: p.group, ...BOM[p.code] })),
   { group: "İsteğe bağlı", ...BOM.OPT },
@@ -195,7 +195,7 @@ GEREKENLER
 
 BAŞARI KONTROLÜ
 
-- Hızlı kontrol listesinde 32 satırın hepsi işaretli.
+- Hızlı kontrol listesinde 33 satırın hepsi işaretli.
 - Her poşetin üstünde bir parça kodu yazılı.
 
 OLMAZSA
@@ -229,7 +229,7 @@ ${tools}
 
 Bu maddeler Bölüm B'yi değiştirmez. İlgili aşamadan önce kullanıcıya sorulur.
 
-- S7 · Şarj bağlantısı (AŞAMA 6). B2 bir şarj adaptörü (P12) içerir. Adaptörün robota nasıl bağlanacağı B4'te yazılı değildir. Adaptörlerin çoğu 5,5×2,1 mm yuvarlak fiş ile gelir. DOĞRULANMADI. Seçenekler AŞAMA 6'dan önce sorulur.
+- S7 · Şarj bağlantısı. ÇÖZÜLDÜ (AŞAMA 6): şarj adaptörü (P12) DC panel soketine (P33) takılır. Soket, sigorta ile anahtar arasındaki hatta bağlanır. DOĞRULANMADI: adaptör fişinin 5,5×2,1 mm ve ortası artı olması. İlk şarjdan önce multimetre ile ölç.
 - S8 · Yan fırça göbeği (AŞAMA 13). Robot süpürge fırçalarının göbeği N20 miline doğrudan oturmaz. AŞAMA 13'te bir ara parça basılır. Fırçayı aldıktan sonra göbeğin ölçüsünü not et.
 - S1 · Uçurum sensörü beslemesi (AŞAMA 10). Bu soru sensör seçimini değiştirmez. P07 modülü 3,3 V ve 5 V ile çalışabilir. DOĞRULANMADI: kendi modülünün satıcı sayfasında çalışma voltajını kontrol et.
 `;

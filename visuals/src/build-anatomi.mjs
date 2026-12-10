@@ -446,6 +446,20 @@ const DT = DECK + 3;
   const sw = { x: -123, y: -10, w: 11, d: 20, r: 1.5 };
   put("C", "P15", [-118, 0, DT + 5], S(k.slabOf(sw, DT, 10, P, 3, 0.5), { tone: "mid" }) + S(k.slabOf({ x: -121, y: -7, w: 7, d: 7, r: 0.8 }, DT + 10, 2.8, P, 2, 0.3), { tone: "hi" }) + S(k.slabOf({ x: -121, y: 0, w: 7, d: 7, r: 0.8 }, DT + 10, 1.4, P, 2, 0.3), { tone: "mid" }) + D([at([-117.5, -3.5, DT + 12.8])], { size: 0.6, tone: "hi" }), 0);
 
+  // P33 DC şarj soketi: arka kenarda dik braket, namlu dışa (-x) bakar.
+  {
+    const br = { x: -122, y: 11, w: 1.6, d: 12, r: 0.3 };
+    const out = G.frameAlong([-122, 17, DT + 5], [-1, 0, 0]);
+    const inn = G.frameAlong([-120.4, 17, DT + 5], [1, 0, 0]);
+    put("C", "P33", [-118, 17, DT + 5],
+      S(k.slabOf({ x: -122, y: 11, w: 9, d: 12, r: 0.6 }, DT, 1.4, P, 2, 0.3), { tone: "mid" }) +
+      S(k.slabOf(br, DT + 1.4, 8.6, P, 2, 0.3), { tone: "mid" }) +
+      S(G.disc(0, 8, 3.6, inn, P), { tone: "lo" }) +
+      S(G.disc(0, 1.6, 4.6, out, P), { tone: "hi" }) +
+      S(G.disc(1.6, 2.2, 3.2, out, P), { tone: "mid" }) +
+      D([at([-120.4 + 8, 15.4, DT + 5]), at([-120.4 + 8, 18.6, DT + 5])], { size: 0.45, tone: "hi" }), 0);
+  }
+
   // P06 VL53L0X sensörler: ön kenarda, dışa bakan dikey kartlar.
   for (const a of [-40, 0, 40]) {
     const [bx, by] = polar(117, a);

@@ -112,7 +112,9 @@ const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vect
 export class Rope {
   // a, b: uç noktalar. aDir, bDir: kablonun uçtan çıkış yönü (konnektör ekseni).
   // length: kablo boyu (mm). radius: kablo yarıçapı. colliders: çarpıştırıcı listesi.
-  constructor({ a, b, aDir, bDir, length, radius = 1, n, colliders = [], stiffness = 0.35, damping = 0.985, friction = 0.6, material, radial = 10 }) {
+  constructor({ a, b, aDir, bDir, length, radius = 1, n, colliders = [], stiffness = 0.35, damping = 0.985, friction = 0.6, material, radial = 10, via = null }) {
+    // via: elle döşenmiş kablonun ara noktaları. Kablo bu yol boyunca serilir, sonra yerçekimiyle yerine oturur.
+    this.via = via ? via.map((v) => new THREE.Vector3(...v)) : null;
     this.r = radius;
     this.len = length;
     this.n = n || Math.max(12, Math.min(90, Math.round(length / (radius * 3.2))));
@@ -127,14 +129,9 @@ export class Rope {
     this.contact = new Uint8Array(this.n);
     this.setEnds(a, b, aDir, bDir);
     // Başlangıç: uçlar arasında düz çizgi, ortası biraz yukarıda (kablo sonra düşer ve yerleşir).
-    const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
-    for (let i = 0; i < this.n; i++) {
-      const t = i / (this.n - 1);
-      const v = A.clone().lerp(B, t);
-      v.z += Math.sin(t * Math.PI) * Math.min(40, length * 0.15);
-      this.p.push(v);
-      this.q.push(v.clone());
-    }
+    // Yol noktası varsa kablo o yol boyunca eşit aralıklı serilir.
+    for (let i = 0; i < this.n; i++) { this.p.push(new THREE.Vector3()); this.q.push(new THREE.Vector3()); }
+    this.lay(0.15);
     this.mesh = new THREE.Mesh(new THREE.BufferGeometry(), material);
     this.mesh.castShadow = true;
     this.mesh.receiveShadow = true;
@@ -219,7 +216,27 @@ export class Rope {
   }
   // Kabloyu uçlar arasında yeniden ser (ani konum değişiminde: önceki şekil cisimlerin arasında takılı kalmasın).
   reset(lift = 0.15) {
+    this.lay(lift);
+    this.pin();
+    return this;
+  }
+  lay(lift) {
     const A = this.A, B = this.B, n = this.n;
+    if (this.via) {
+      const pts = [A, ...this.via, B];
+      const cum = [0];
+      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + pts[i].distanceTo(pts[i - 1]));
+      const L = cum[cum.length - 1];
+      let k = 1;
+      for (let i = 0; i < n; i++) {
+        const d = (i / (n - 1)) * L;
+        while (k < pts.length - 1 && cum[k] < d) k++;
+        const t = (d - cum[k - 1]) / Math.max(1e-9, cum[k] - cum[k - 1]);
+        this.p[i].lerpVectors(pts[k - 1], pts[k], t);
+        this.q[i].copy(this.p[i]);
+      }
+      return;
+    }
     for (let i = 0; i < n; i++) {
       const t = i / (n - 1);
       const v = A.clone().lerp(B, t);
@@ -227,8 +244,6 @@ export class Rope {
       this.p[i].copy(v);
       this.q[i].copy(v);
     }
-    this.pin();
-    return this;
   }
   // Kablo dengeye gelene kadar benzet (yapım anında).
   settle(seconds = 3, dt = 1 / 240) {

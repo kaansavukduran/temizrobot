@@ -1,7 +1,7 @@
 // Parça kodu tutarlılık denetimi (AŞAMA 1 kabul ölçütü).
 // Çalıştır: node visuals/src/check-codes.mjs
 // Kontrol eder:
-//   1. PLAN.md B2 tablosundaki P01–P32 adları parts.mjs ile aynı mı?
+//   1. PLAN.md B2 tablosundaki P01–P33 adları parts.mjs ile aynı mı?
 //   2. Şekil 1 (visuals/01-robot-anatomisi.html) her P kodunu çizimde ve listede içeriyor mu?
 //   3. docs/01-robot-anatomisi.md her P kodunu ve B2 adını içeriyor mu?
 //   4. hardware/bom.csv B2 tablosu ile birebir aynı mı? (kod, ad, adet, not; isteğe bağlı satır dahil)
@@ -22,7 +22,7 @@ const errors = [];
 const plan = read("PLAN.md");
 const b2 = plan.slice(plan.indexOf("### B2."), plan.indexOf("### B3."));
 const rows = [...b2.matchAll(/^\| (P\d\d) \| ([^|]+) \| ([^|]+) \|/gm)].map((m) => ({ code: m[1], name: m[2].trim(), qty: m[3].trim() }));
-if (rows.length !== 32) errors.push(`PLAN.md B2: 32 satır bekleniyordu, ${rows.length} bulundu`);
+if (rows.length !== PARTS.length) errors.push(`PLAN.md B2: ${PARTS.length} satır bekleniyordu, ${rows.length} bulundu`);
 for (const row of rows) {
   const part = PARTS.find((p) => p.code === row.code);
   if (!part) errors.push(`${row.code}: parts.mjs içinde yok`);
