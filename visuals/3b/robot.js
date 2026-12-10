@@ -73,7 +73,7 @@ export function buildRobot(api) {
 
   // ================= KAT A · Tabanın altı =================
   // P31 paspas: cırt bant + mikrofiber bez, arkada hilal.
-  add("P31", group(extrude(arcBand(90, 132, 144, 216, 60), 0, 5, C.mop, { bevel: 0.8 }), extrude(arcBand(100, 122, 150, 210, 50), 5, 2.5, C.velcro)), { layer: "A", ex: [-25, 0, -15] });
+  add("P31", group(extrude(arcBand(90, 132, 144, 216, 60), 0.9, 3.3, C.mop, { bevel: 0.8 }), extrude(arcBand(100, 122, 150, 210, 50), 5, 2.5, C.velcro)), { layer: "A", ex: [-25, 0, -15] });
 
   // P05 sarhoş teker.
   {
@@ -168,9 +168,10 @@ export function buildRobot(api) {
       ...[-3.8, -1.3, 1.3, 3.8].map((x) => boxC(x, s * 75.3, 27.6, 0.6, 0.6, 2.4, M.gold)),
     );
     add("P03", motor, { layer: "B", ex: [0, s * 38, 0] });
-    add("P23", boxC(0, s * 75.8, 30.65, 4, 1.6, 3.6, mat(0xd88b2a, { rough: 0.5 }), 0.6), { layer: "B", ex: [0, s * 38, 14] });
+    add("P23", boxC(0, s * 75.8, 28.1, 4, 1.6, 3.6, mat(0xd88b2a, { rough: 0.5 }), 0.6), { layer: "B", ex: [0, s * 38, 14] });
     const y0 = s > 0 ? 77 : -101;
-    add("G6", group(box(-8.5, y0, PLATE_TOP, 17, 24, 1.7, M.plastic(0x5c6068), 0.8), box(-8, s > 0 ? 93 : -98, 27.3, 16, 5, 1.8, M.plastic(0x5c6068), 0.6), ...[-6, 6].map((x) => cylZ(x, s > 0 ? 95.5 : -95.5, 29.1, 1.2, 0.8, M.steel, 12))), { layer: "B", ex: [0, s * 20, 10] });
+    add("G6", box(-8.5, y0, PLATE_TOP, 17, 24, 1.7, M.plastic(0x5c6068), 0.8), { layer: "B", ex: [0, s * 38, 0] });
+    add("G6", group(box(-8, s > 0 ? 93 : -98, 27.3, 16, 5, 1.8, M.plastic(0x5c6068), 0.6), ...[-6, 6].map((x) => cylZ(x, s > 0 ? 95.5 : -95.5, 29.1, 1.2, 0.8, M.steel, 12))), { layer: "B", ex: [0, s * 38, 10] });
   }
 
   // P30 aralık parçaları (tabandan ara kata), pirinç altıgen.
@@ -314,7 +315,7 @@ export function buildRobot(api) {
     const boards = [{ x: -30, y: -35, w: 92, d: 70, m: C.perf }, { x: -108, y: -46, w: 70, d: 92, m: C.perf2 }];
     for (const b of boards) {
       add("P25", box(b.x, b.y, BZ0, b.w, b.d, 1.6, b.m, 0.5), { layer: "C", ex: [0, 0, 10] });
-      for (const [x, y] of [[b.x + 3.5, b.y + 3.5], [b.x + b.w - 3.5, b.y + 3.5], [b.x + 3.5, b.y + b.d - 3.5], [b.x + b.w - 3.5, b.y + b.d - 3.5]]) add("P30", group(cylZ(x, y, DT, 2.2, 6, M.brass, 6), cylZ(x, y, BZ1, 2.3, 1, M.steel, 16)), { layer: "C", ex: [0, 0, 5] });
+      for (const [x, y] of [[b.x + 3.5, b.y + 3.5], [b.x + b.w - 3.5, b.y + 3.5], [b.x + 3.5, b.y + b.d - 3.5], [b.x + b.w - 3.5, b.y + b.d - 3.5]]) add("P30", cylZ(x, y, DT, 2.2, 6, M.brass, 6), { layer: "C", ex: [0, 0, 5] }), add("P30", cylZ(x, y, BZ1, 2.3, 1, M.steel, 16), { layer: "C", ex: [0, 0, 16] });
     }
 
     // P26 dişi soketler, P01 ESP32.
@@ -343,8 +344,8 @@ export function buildRobot(api) {
 
     // P02 TB6612 kartı.
     add("P02", group(
-      headerRow(32.6, 11.4, BZ1, 8, { pin: 9, down: 0, body: 2.5 }),
-      headerRow(32.6, 28.6, BZ1, 8, { pin: 9, down: 0, body: 2.5 }),
+      headerRow(32.6, 11.4, BZ1, 8, { pin: 10.6, down: -1.6, body: 2.5 }),
+      headerRow(32.6, 28.6, BZ1, 8, { pin: 10.6, down: -1.6, body: 2.5 }),
       box(31, 10, BZ1 + 7, 21, 20, 1.6, M.pcbRed, 0.4),
       box(37.5, 16.5, BZ1 + 8.6, 8, 7, 1.2, M.chip),
       ...[[34, 15], [34, 24], [48, 15], [48, 24]].map(([x, y]) => box(x, y, BZ1 + 8.6, 2, 1.2, 0.9, mat(0xc9a86a, { rough: 0.5 }))),
@@ -363,7 +364,7 @@ export function buildRobot(api) {
         box(26.5, y, BZ1 + 3, 15.5, 10, 1.3, M.steel),
         cylZ(29.1, y + 5, BZ1 + 4.3, 1.6, 0.4, M.chip, 16),
         box(33, y, BZ1 + 4.3, 9, 10, 4.5, M.chip, 0.3),
-        ...[2, 5, 8].map((o) => box(43.8, y + o - 0.4, BZ1, 0.8, 0.8, 7.5, M.steel)),
+        ...[2, 5, 8].map((o) => box(43.8, y + o - 0.4, BZ1 - 1.6, 0.8, 0.8, 9.1, M.steel)),
         ...[2, 5, 8].map((o) => box(42, y + o - 0.4, BZ1 + 6.2, 2.6, 0.8, 0.8, M.steel)),
       ), { layer: "C", ex: [0, 0, 32] });
       add("P21", group(
@@ -383,7 +384,7 @@ export function buildRobot(api) {
       ), { layer: "C", ex: [0, 0, 20] });
     }
     // P27 JST konnektörleri (ana kart ön kenarı).
-    for (const y of [-27, -18, -8, 2]) add("P27", group(box(56, y, BZ1, 5.8, 8, 6, C.jst, 0.4), ...[1.5, 4, 6.5].map((o) => boxC(58.9, y + o, BZ1 + 1.5, 0.64, 0.64, 4.4, M.gold))), { layer: "C", ex: [10, 0, 22] });
+    for (const y of [-27, -18, -8, 2]) add("P27", group(box(56, y, BZ1, 5.8, 8, 6, C.jst, 0.4), ...[1.5, 4, 6.5].map((o) => boxC(58.9, y + o, BZ1 + 1.5, 0.64, 0.64, 4.4, M.gold))), { layer: "C", ex: [0, 0, 15] });
 
     // P11 BMS.
     add("P11", group(
@@ -467,6 +468,11 @@ export function buildRobot(api) {
     dome.rotation.x = Math.PI / 2;
     dome.position.z = Z0;
     const shell = group(dome);
+    // Kabuk dikmeleri: kabuk ara kata dört dikme ile vidalanır (ÖNERİ, AŞAMA 17). Dikme ara katın üstüne 0,2 mm oturur.
+    for (let k = 0; k < 4; k++) {
+      const a = Math.PI / 4 + (k * Math.PI) / 2, r = 110;
+      shell.add(cylZ(r * Math.cos(a), r * Math.sin(a), DT - 0.2, 2.5, zOn(r) - T + 0.3 - (DT - 0.2), C.shell, 16));
+    }
     // Baş-göğüs ve karın tümsekleri (yassı elipsoid).
     // Tümsek kabuğun yüzeyine oturur: üst yarısı h kadar yükselir, alt yarısı kabuk kalınlığı içinde kalır
     // (kabuğun altından içeri sarkmaz, içteki parçalara değmez).

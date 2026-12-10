@@ -7,7 +7,7 @@ Bu sayfa robotun her parçasını ve görevini anlatır. Bu sayfada lehim ve ele
 | Figür | Etkileşimli dosya | Önizleme |
 |---|---|---|
 | Şekil 1 · Patlatılmış robot | [visuals/01-robot-anatomisi.html](../visuals/01-robot-anatomisi.html) ([koyu tema](../visuals/01-robot-anatomisi-koyu.html)) | [PNG](../visuals/png/01-robot-anatomisi.png) |
-| Şekil 1 · 3B robot (döndür, parçala, çalıştır) | [visuals/01-robot-3b.html](../visuals/01-robot-3b.html) (koyu tema: adrese `?tema=koyu` ekle) | [PNG](../visuals/png/01-robot-3b.png) |
+| Şekil 1 · 3B robot (döndür, parçala, çalıştır) | [visuals/01-robot-3b.html](../visuals/01-robot-3b.html) (exploded-3d-q: Parça, Malzeme listesi, Montaj sırası sekmeleri) | [PNG](../visuals/png/01-robot-3b.png) |
 | Şekil 2 · Güç ve sinyal akışı | [visuals/01-blok-sema.html](../visuals/01-blok-sema.html) ([koyu tema](../visuals/01-blok-sema-koyu.html)) | [PNG](../visuals/png/01-blok-sema.png) |
 
 GitHub, HTML dosyasını sayfa olarak göstermez. Etkileşimli figürü görmek için dosyayı bilgisayarına indir ve tarayıcıda aç. AŞAMA 19'dan sonra figürler GitHub Pages sitesinde doğrudan açılır.
