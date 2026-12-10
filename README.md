@@ -1,0 +1,87 @@
+# Örümcek Temizlik Robotu
+
+Bu depo, evde kendi temizlik robotunu yapman için adım adım bir rehberdir. Rehber elektronik, lehim ve kodlama bilgisi olmayan bir yetişkin için yazıldı. Robotun tüm yazılımı bu depoda hazır gelir. Sen kod yazmazsın. Sen parçaları alırsın, lehimlersin, birleştirirsin ve kodu yüklersin.
+
+## Robot ne yapar
+
+- Sert zeminde dolaşır ve toz, saç ve küçük kiri toplar.
+- Yan fırça ile köşedeki tozu ortaya süpürür.
+- Küçük bir fan ile tozu hazneye çeker.
+- Arkadaki mikrofiber bez ile zemini siler. Bu bez kuru veya hafif nemli kullanılır.
+- Engeli üç mesafe sensörü ile görür ve yavaşlar.
+- Çarpınca ön tampon ile durur, geri gider ve döner.
+- Merdiven kenarını iki uçurum sensörü ile görür ve düşmez.
+- Pil azalınca durur ve uyarır.
+- Telefondan Wi-Fi ile başlatılır ve durdurulur. Telefonda pil ve sensör değerleri görünür.
+- Üstünde örümcek görünümlü bir kabuk taşır. Ön iki bacak yan fırçayı taşır.
+
+## Robot ne yapmaz
+
+- Halıda çalışmaz. Hedef zemin: fayans, parke, laminat.
+- Bacakla yürümez. Robot tekerlekle gider. Bacaklar süstür. İstersen servo motor ile bacakları sallayabilirsin (isteğe bağlı aşama).
+- Şarj istasyonuna kendisi dönmez. Pil azalınca durur. Sen pili şarj edersin.
+- Oda haritası çıkarmaz. Rastgele dolaşır ve duvar takip eder. Bazı alanları iki kez, bazı alanları hiç geçmeyebilir.
+- Islak paspas yapmaz. Su deposu yoktur.
+- Fabrika yapımı bir robot süpürgenin emiş gücüne sahip değildir.
+- 9 cm'den alçak mobilyanın altına giremez.
+
+## Temel ölçüler
+
+| Özellik | Değer |
+|---|---|
+| Gövde çapı | 28 cm |
+| Yükseklik | en çok 9 cm |
+| Beyin | ESP32 DevKit V1 (Wi-Fi içeren küçük bilgisayar kartı) |
+| Pil | 3S 18650 Li-ion (seri bağlı 3 lityum hücre, 9,0–12,6 V) |
+| Sürüş | iki tekerlek, her biri ayrı motorlu |
+
+## Başlamadan önce
+
+1. `docs/00-baslamadan-once.md` dosyasını oku.
+2. Aşamaları sırayla izle. Bir aşamanın başarı kontrolü geçmeden sonrakine geçme.
+3. Lityum pil ve havya kurallarını (AŞAMA 3) okumadan hiçbir parçaya güç verme.
+
+## Aşamalar
+
+| No | Aşama | Çıktı | Durum |
+|---|---|---|---|
+| 0 | Depo kurulumu | klasörler, `CLAUDE.md`, `README.md` | Bitti |
+| 1 | Robotun anatomisi | `docs/01-robot-anatomisi.md`, patlatılmış figür, blok şema | Bekliyor |
+| 2 | Malzeme ve alet listesi (alışveriş listesi) | `hardware/bom.csv`, `docs/02-malzeme-listesi.md` | Bekliyor |
+| 3 | Güvenlik ve çalışma alanı | `docs/03-guvenlik.md` | Bekliyor |
+| 4 | Lehim dersi (pratik) | `docs/04-lehim-dersi.md` | Bekliyor |
+| 5 | Multimetre ve ilk program | `docs/05-...`, `firmware/tests/blink` | Bekliyor |
+| 6 | Güç sistemi | `docs/06-guc-sistemi.md`, `hardware/wiring.md` | Bekliyor |
+| 7 | Tekerlek motorları | `docs/07-motorlar.md`, `firmware/tests/motors` | Bekliyor |
+| 8 | Enkoder ve düz gitme | `docs/08-enkoder.md`, `firmware/tests/encoders` | Bekliyor |
+| 9 | Mesafe sensörleri | `docs/09-...`, `firmware/tests/tof` | Bekliyor |
+| 10 | Uçurum sensörü ve tampon | `docs/10-...`, `firmware/tests/safety` | Bekliyor |
+| 11 | Pil ölçümü | `docs/11-pil-olcumu.md`, `firmware/tests/battery` | Bekliyor |
+| 12 | Fan ve yan fırça | `docs/12-fan-ve-firca.md`, `firmware/tests/cleaning` | Bekliyor |
+| 13 | Gövde tasarımı ve üretimi | `hardware/cad/`, `hardware/stl/`, `hardware/templates/` | Bekliyor |
+| 14 | Ana devre kartı ve montaj | `docs/14-...`, `hardware/wiring.md` tam tablo | Bekliyor |
+| 15 | Ana yazılım (davranış) | `firmware/robot` | Bekliyor |
+| 16 | Telefon kontrol sayfası | `firmware/robot` içinde `webui` | Bekliyor |
+| 17 | Örümcek kabuğu ve bacaklar | `docs/17-orumcek-kabugu.md` | Bekliyor |
+| 18 | Kalibrasyon, test parkuru, sorun giderme | `docs/18-test-ve-sorun-giderme.md` | Bekliyor |
+| 19 | Bakım ve yayın | `docs/19-bakim.md`, GitHub Pages sitesi | Bekliyor |
+
+## Depo yapısı
+
+```
+README.md            bu dosya
+CLAUDE.md            Claude Code çalışma kuralları, pin haritası
+PLAN.md              tam iş planı ve sabit kararlar
+docs/                rehber (Türkçe, adım adım)
+visuals/             etkileşimli izometrik figürler
+hardware/            malzeme listesi, kablo tablosu, 3B modeller, kesim şablonları
+firmware/robot/      robotun ana yazılımı
+firmware/tests/      her modül için ayrı test programı
+site/                GitHub Pages sitesi
+```
+
+## Bu rehberdeki işaretler
+
+- `ÖNERİ`: rehberi yazanın önerisi. Zorunlu değil.
+- `DOĞRULANMADI`: bu bilgi kontrol edilmedi. Kendi parçanda ölç veya etiketini oku.
+- "Satın alırken kontrol et": fiyat, stok ve mağaza bilgisi bu rehberde yoktur. Sen satıcıda kontrol et.
