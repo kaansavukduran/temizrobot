@@ -4,7 +4,7 @@ Bu dosya robotun bütün bağlantılarını tablo olarak verir. Pin numaraları 
 
 Renk kuralı: kırmızı = artı, siyah = eksi (GND). Denge kabloları ince ve renklidir.
 
-Durum: sadece "Güç" bölümü hazır (AŞAMA 6). Diğer bölümler AŞAMA 7–14'te eklenir.
+Durum: "Güç" (AŞAMA 6) ve "Motorlar" (AŞAMA 7) bölümleri hazır. Diğer bölümler AŞAMA 8–14'te eklenir.
 
 ## Güç (AŞAMA 6)
 
@@ -40,3 +40,33 @@ Sonraki aşamalarda VBAT barasına eklenecekler (B4): TB6612 VM (AŞAMA 7), fan 
 | VBAT barası – GND barası | Kapalı | 0 V |
 
 DOĞRULANMADI: BMS ped dizilimi modele göre değişir. Pedlerin adını kartın üstünden oku.
+
+## Motorlar (AŞAMA 7)
+
+Figür: [Şekil 7.1 · 3B](../visuals/07-motorlar-3b.html). Rehber: [docs/07-motorlar.md](../docs/07-motorlar.md). Kart: kontrol kartı (ikinci P25). K01–K11 kartın alt yüzündedir.
+
+| No | Nereden | Nereye | Kablo | Renk | Adım |
+|---|---|---|---|---|---|
+| K01 | ESP32 GPIO27 | TB6612 PWMA | 24–26 AWG | Sarı | 7.3 |
+| K02 | ESP32 GPIO26 | TB6612 AIN2 | 24–26 AWG | Mavi | 7.3 |
+| K03 | ESP32 GPIO25 | TB6612 AIN1 | 24–26 AWG | Yeşil | 7.3 |
+| K04 | ESP32 GPIO14 | TB6612 BIN1 | 24–26 AWG | Yeşil | 7.3 |
+| K05 | ESP32 GPIO13 | TB6612 BIN2 | 24–26 AWG | Mavi | 7.3 |
+| K06 | ESP32 GPIO23 | TB6612 PWMB | 24–26 AWG | Sarı | 7.3 |
+| K07 | ESP32 3V3 | TB6612 STBY | 24–26 AWG | Turuncu | 7.3 |
+| K08 | TB6612 STBY | TB6612 VCC | 24–26 AWG | Turuncu | 7.3 |
+| K09 | ESP32 GND | TB6612 GND (kontrol sırası) | 24–26 AWG | Siyah | 7.3 |
+| K10 | 5V header sol pini | ESP32 5V (VIN) | 24–26 AWG | Kırmızı | 7.3 |
+| K11 | 5V header sağ pini | ESP32 GND | 24–26 AWG | Siyah | 7.3 |
+| K12 | Güç kartı VBAT barası | TB6612 VM | 18 AWG | Kırmızı | 7.4 |
+| K13 | Güç kartı GND barası | TB6612 GND (güç sırası) | 18 AWG | Siyah | 7.4 |
+| K14 | P24 470 µF artı bacağı | TB6612 VM | Bacak | — | 7.4 |
+| K15 | P24 470 µF eksi (şeritli) bacağı | TB6612 GND | Bacak | — | 7.4 |
+| K16 | Sol motor M1 | TB6612 AO1 | 24 AWG | Kırmızı | 7.1 / 7.4 |
+| K17 | Sol motor M2 | TB6612 AO2 | 24 AWG | Siyah | 7.1 / 7.4 |
+| K18 | Sağ motor M1 | TB6612 BO1 | 24 AWG | Kırmızı | 7.1 / 7.4 |
+| K19 | Sağ motor M2 | TB6612 BO2 | 24 AWG | Siyah | 7.1 / 7.4 |
+| K20 | Buck OUT+ Dupont (G15) | 5V header sol pini | Fiş | Kırmızı | 7.4 |
+| K21 | Buck OUT− Dupont (G16) | 5V header sağ pini | Fiş | Siyah | 7.4 |
+
+Her motorun M1 ile M2 pedi arasında bir P23 100 nF kondansatör vardır (Adım 7.1).

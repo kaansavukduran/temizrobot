@@ -179,6 +179,62 @@ window.__audit = {
 `,
   },
   {
+    file: "07-motorlar-3b.html",
+    title: "Şekil 7.1 · Tekerlek motorları (3B)",
+    module: `
+import { mountViewer } from "./3b/viewer.js";
+import { buildBench, INFO7, GROUPS7, STEPS7 } from "./3b/kontrol.js";
+const v = mountViewer({
+  fig: "Şekil 7.1 · 3B",
+  title: "Kontrol kartı ve tekerlek motorları",
+  ariaLabel: "ESP32, TB6612 motor sürücü, iki N20 motor ve test standının parçalanabilir 3B modeli",
+  info: INFO7,
+  groups: GROUPS7,
+  build: buildBench,
+  glassLabel: "Kartı saydam yap",
+  glassTitle: "Pertinaksı saydam yap: alt yüzdeki kablolar görünür",
+  shadowSize: 300,
+  floorRadius: 900,
+  minDistance: 30,
+  maxDistance: 1200,
+  runLabel: "Adımları oynat",
+  runText: "Adımlar",
+  explodeLabel: "Parçala",
+  infoTitle: "Kontrol kartını incele",
+  infoText: "Alttaki düğmelerle 7.1–7.5 adımlarını gör. Rozetteki sayı adım numarasıdır. Bir parçaya tıkla: ne olduğu, neye benzediği ve yoksa ne olacağı görünür. <b>Kartı saydam yap</b> kartın altındaki kabloları gösterir. 7.5'te <b>Adımları oynat</b> tekerleklerin test sırasını oynatır.",
+  readout: "P01–P04 · P23–P28 · P30",
+  extraLabel: "Adım",
+  extra: STEPS7.map((m, i) => ({ id: "s" + m.n, label: m.name, title: m.text, pressed: i === 4, do: (h) => { h.state.touched = true; h.setRun(false); h.model.setMode(i); } })),
+  views: {
+    genel: { label: "Genel", pos: [230, 270, -300], target: [10, 10, 5] },
+    kart: { label: "Kontrol kartı", pos: [40, 110, -90], target: [5, 15, -5] },
+    alt: { label: "Alt yüz", pos: [6, 150, 150], target: [6, 6, 25] },
+    motor: { label: "Motorlar", pos: [190, 90, -40], target: [90, 35, -55] },
+    ust: { label: "Üstten", pos: [1, 460, 0], target: [10, 0, -5] },
+  },
+  explodeView: { pos: [240, 280, -290], target: [5, 35, -5] },
+  tour: [
+    { after: 1.5, do: (h) => h.setRun(true) },
+    { after: 30, do: (h) => h.setRun(false) },
+    { after: 1, do: (h) => h.setExplode(1) },
+    { after: 5, do: (h) => h.setExplode(0) },
+  ],
+  caption: 'Döndürmek için sürükle. Yakınlaşmak için fare tekerleğini veya iki parmağı kullan. Klavye: <b>E</b> parçala / birleştir, <b>C</b> renk kodu, <b>L</b> etiketler, <b>I</b> sadece seçili, <b>R</b> sıfırla, <b>Boşluk</b> adımları oynat, <b>Esc</b> seçimi kaldır. Kırmızı = artı, siyah = eksi (GND), sarı = PWM (hız), mavi ve yeşil = yön, turuncu = 3V3. Rozetteki sayı adım numarasıdır. Tekerlekteki beyaz işaret dönüş yönünü gösterir: üst yüz ÖN okuna gidiyorsa motor ileri döner. Pin sırası karttan karta değişir: kartın üstündeki yazıya uy. Adımlar: <a href="../docs/07-motorlar.md">docs/07</a>.',
+});
+v.api.onMode = (m) => {
+  for (const b of v.bar.querySelectorAll("[data-extra]")) b.setAttribute("aria-pressed", String(b.dataset.extra === m.id));
+};
+// Denetim. Bilerek iç içe: pinler sokete ve karta girer, lehim pini sarar, kablo ucu lehimin içindedir,
+// Dupont fişi pini örter, mil tekerleğe girer, bant motoru ve standı sarar.
+const J = ["LEHIM-1", "LEHIM-2", "LEHIM-3", "LEHIM-4"];
+const T = ["P01", "P02", "P03", "P23", "P24", "P25", "P26", "P27", "P28-1", "P28-3", "P28-4"];
+window.__audit = {
+  allow: J.flatMap((j) => T.map((t) => [j, t])).concat([["P01", "P26"], ["P02", "P25"], ["P26", "P25"], ["P27", "P25"], ["P24", "P25"], ["P30", "P25"], ["P28-3", "P26"], ["P28-3", "P02"], ["P28-3", "P27"], ["P28-3", "P24"], ["P28-4", "P27"], ["P04", "P03"], ["P23", "P03"], ["P28-1", "P03"], ["P28-1", "P23"], ["BANT", "P03"], ["BANT", "STAND"], ["P03", "STAND"], ["OK", "STAND"], ["P28-1", "P25"], ["P28-4", "P25"], ["GUC", "P28-4"]]),
+  poses: STEPS7.map((m, i) => ({ name: m.name, do: (h) => h.model.settle(i) })).concat([{ name: "Ayrılmış", do: (h) => { h.model.settle(4); h.setExplodeNow(1); } }, { name: "Birleşik", do: (h) => h.setExplodeNow(0) }]),
+};
+`,
+  },
+  {
     file: "04-lehim-noktasi-3b.html",
     title: "Şekil 4.1 · Lehim noktası (3B)",
     module: `

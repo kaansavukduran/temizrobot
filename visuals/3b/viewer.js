@@ -288,7 +288,7 @@ export function mountViewer(opts) {
   g2.append(bRun);
   let bGlass = null;
   if (glass.length) {
-    bGlass = mk("Kabuğu saydam yap", "Üst kabuğu saydam yap", () => setGlass(!state.glass), false);
+    bGlass = mk(opts.glassLabel || "Kabuğu saydam yap", opts.glassTitle || "Üst kabuğu saydam yap", () => setGlass(!state.glass), false);
     g2.append(bGlass);
   }
   bColors = mk("Renk kodu", "Her parçayı tek renkle göster (C)", () => setColors(!state.colors), false);

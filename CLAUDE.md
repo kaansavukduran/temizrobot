@@ -8,6 +8,7 @@ Bu dosya Claude Code için çalışma kurallarıdır. Tam plan `PLAN.md` içinde
 - Hedef okuyucu: elektronik, lehim ve kodlama bilgisi sıfır olan bir yetişkin.
 - Çıktı: Türkçe adım adım rehber (`docs/`), etkileşimli figürler (`visuals/`), donanım dosyaları (`hardware/`), robot yazılımı (`firmware/`), GitHub Pages sitesi (`site/`).
 - Çalışma biçimi: kullanıcı her mesajda bir aşama ister. Sadece o aşamayı yap. Sonraki aşamaya kendiliğinden geçme.
+- Kullanıcı isteği (2026-12-10): planı AŞAMA 19'a kadar sırayla, durmadan ve soru sormadan uygula. Her aşamayı ayrı commit ile bitir ve push et. Bu istek yukarıdaki maddenin yerine geçer.
 
 ## 2. Değişmez kural
 
@@ -169,6 +170,7 @@ site/              GitHub Pages
 - Parça adı, adet ve görev için tek kaynak: `visuals/src/parts.mjs`. Ad değişirse `node visuals/src/check-codes.mjs` çalıştır.
 - Figür bitmeden önce anatomy skill çizgi ucu denetimi (`scripts/lines.mjs`) 0 hata vermeli.
 - Test programı: her klasör kendi `platformio.ini` dosyasını taşır.
+- Modül kodu: `firmware/robot/lib/<modül>/` (ÖNERİ, AŞAMA 7). Test programları onu `lib_extra_dirs = ${PROJECT_DIR}/../../robot/lib` satırıyla kullanır. Kopyalama.
 - `config.h` yeri: `firmware/robot/include/config.h`. Test programları onu `build_flags = -I ${PROJECT_DIR}/../../robot/include` satırıyla okur. Kopyalama.
 - `node visuals/src/check-codes.mjs` ayrıca `config.h` pinlerini B5 tablosu ile karşılaştırır.
 

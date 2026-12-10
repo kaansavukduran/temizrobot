@@ -16,9 +16,11 @@ Kısayollar: E parçala / birleştir, C renk kodu (her parça tek renk; aynı gr
 | `04-kablo-ekleme-3b.html` | Şekil 4.3 · 3B kablo ekleme. 8 adım: soy, makaronu geçir, lehimle, makaronu kaydır ve daralt. Kablolar fizik kablosudur. |
 | `05-multimetre-3b.html` | Şekil 5.1 · 3B multimetre sahnesi. Mod düğmeleri kadranı çevirir, probları pine taşır, ekran değerini gösterir. |
 | `06-guc-sistemi-3b.html` | Şekil 6.1 · 3B güç kartı. 5 adım (6.1–6.5): pil yuvası, BMS, XT60, sigorta, anahtar, şarj soketi, buck. 16 fizik kablosu, numaralı lehim noktaları. |
+| `07-motorlar-3b.html` | Şekil 7.1 · 3B kontrol kartı: ESP32, TB6612, iki N20 motor, test standı. 5 adım; 7.5 tekerlek test sırasını oynatır. "Kartı saydam yap" alt yüz kablolarını gösterir. |
 | `3b/viewer.js` | Ortak görüntüleyici: döndürme, parçalama, seçim, liste, bakış açıları, tema. |
 | `3b/kit.js` | Model yardımcıları (kutu, silindir, kablo, etiket). |
 | `3b/robot.js`, `3b/multimetre.js`, `3b/lehim.js`, `3b/guc.js` | Modeller. Ölçüler mm. |
+| `3b/kontrol.js` | Kontrol kartı tezgâhı (AŞAMA 7–12). Aşama aşama büyür. |
 | `3b/guc-data.mjs` | Güç kartı ölçüleri, kablo yolları, lehim noktaları ve adım metinleri. |
 | `3b/parts.js` | `src/parts.mjs` kopyası. Elle düzenleme. |
 | `3b/rope.js` | Fizik kablosu (Verlet ip modeli): sabit boy, yerçekimi, bükülme sınırı (komşu parçalar arası en çok 22°), sürtünme. Kablo cisimlerin ve diğer kabloların içinden geçmez. |

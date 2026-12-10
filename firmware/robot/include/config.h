@@ -70,3 +70,13 @@
 // ---------------------------------------------------------------------------
 
 #define BLINK_PERIOD_MS   500      // blink testi: LED'in açık ve kapalı kalma süresi, ms
+
+// Tekerlek motorları (AŞAMA 7).
+#define MOTOR_PWM_FREQ    20000    // PWM frekansı, Hz. 20 kHz insan kulağının duyma sınırının üstündedir.
+#define MOTOR_PWM_BITS    8        // PWM çözünürlüğü: 8 bit = 0–255 adım. DEĞİŞTİRME.
+#define MOTOR_PWM_MAX     200      // PWM tavanı, 0–255. Hız komutu %100 iken motora giden en büyük değer.
+#define MOTOR_RAMP_STEP   8        // hız her 10 ms'de en çok bu kadar değişir. Ani akım darbesini önler.
+#define MOTOR_L_INVERT    0        // sol motor ters dönüyorsa 1 yap
+#define MOTOR_R_INVERT    0        // sağ motor ters dönüyorsa 1 yap
+#define MOTOR_TEST_SPEED  60       // motor testi hızı, % (0–100)
+#define MOTOR_TEST_STEP_MS 2000    // motor testi: her hareketin süresi, ms
