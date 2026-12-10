@@ -7,7 +7,7 @@
 //   4. hardware/bom.csv B2 tablosu ile birebir aynı mı? (kod, ad, adet, not; isteğe bağlı satır dahil)
 // Bir hata varsa çıkış kodu 1 olur.
 
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PARTS, BODY } from "./parts.mjs";
@@ -93,6 +93,20 @@ for (const [pre, n] of Object.entries(rules.reduce((a, r) => ((a[r.pre] = (a[r.p
 }
 for (const m of sec.matchAll(/\b([A-Z]{2}-\d\d)\b/g)) if (!ruleIds.has(m[1])) errors.push(`docs/03: ${m[1]} metinde geçiyor ama kural yok`);
 
+// 6. Rehber adımları: her "## Adım" bölümü beş parçayı taşır. Linklenen figür dosyaları vardır.
+let stepCount = 0;
+for (const f of readdirSync(join(ROOT, "docs")).filter((n) => /^\d\d-.*\.md$/.test(n))) {
+  const text = read(`docs/${f}`);
+  const parts = text.split(/^## /m).slice(1).filter((x) => x.startsWith("Adım "));
+  for (const sec of parts) {
+    stepCount++;
+    const title = sec.split("\n")[0];
+    for (const need of ["GEREKENLER", "BAŞARI KONTROLÜ", "OLMAZSA", "NEDEN"]) if (!new RegExp(`^${need}$`, "m").test(sec)) errors.push(`docs/${f} "${title}": ${need} yok`);
+    if (!/^1\. /m.test(sec)) errors.push(`docs/${f} "${title}": numaralı adım yok`);
+  }
+  for (const m of text.matchAll(/\]\(\.\.\/(visuals\/[^)#]+)\)/g)) if (!existsSync(join(ROOT, m[1]))) errors.push(`docs/${f}: link bozuk: ${m[1]}`);
+}
+
 if (errors.length) {
   console.log(`HATA: ${errors.length} sorun`);
   for (const e of errors) console.log("  - " + e);
@@ -101,4 +115,5 @@ if (errors.length) {
   console.log(`GEÇTİ: ${rows.length} B2 kodu PLAN.md, parts.mjs, Şekil 1 ve docs/01 içinde aynı. Gövde kodları (G1–G${BODY.length}) figürde ve metinde var.`);
   console.log(`GEÇTİ: hardware/bom.csv ${bom.length} satır, B2 tablosu ile birebir aynı (kod, ad, adet, not).`);
   console.log(`GEÇTİ: docs/03 ${rules.length} kural, her biri tek cümle ve en çok 20 sözcük. Pil bölümü en üstte.`);
+  console.log(`GEÇTİ: docs/ içinde ${stepCount} adım beş bölümü taşır. Figür linkleri dosyaya gider.`);
 }
