@@ -178,19 +178,23 @@ window.__audit = {
 };
 `,
   },
-  {
-    file: "07-motorlar-3b.html",
-    title: "Şekil 7.1 · Tekerlek motorları (3B)",
+  ...[
+    { n: 7, file: "07-motorlar-3b.html", doc: "07-motorlar.md", title: "Kontrol kartı ve tekerlek motorları", aria: "ESP32, TB6612 motor sürücü, iki N20 motor ve test standının parçalanabilir 3B modeli", readout: "P01–P04 · P23–P28 · P30", runHint: "7.5'te <b>Adımları oynat</b> tekerleklerin test sırasını oynatır.", colors: "Kırmızı = artı, siyah = eksi (GND), sarı = PWM (hız), mavi ve yeşil = yön, turuncu = 3V3.", extraAllow: [] },
+    { n: 8, file: "08-enkoder-3b.html", doc: "08-enkoder.md", title: "Enkoderler ve düz gitme", aria: "Kontrol kartı, iki N20 motorun enkoder kabloları ve 10 kΩ çekme dirençlerinin parçalanabilir 3B modeli", readout: "P01–P04 · P22–P28 · P30", runHint: "8.4–8.5'te <b>Adımları oynat</b> tekerlekleri döndürür ve enkoder darbelerini sayar.", colors: "Turuncu = 3V3, siyah = GND, beyaz = enkoder A sinyali.", extraAllow: [["P22", "P25"], ["P28-3", "P22"]] },
+  ].map((b) => ({
+    file: b.file,
+    title: `Şekil ${b.n}.1 · ${b.title} (3B)`,
     module: `
 import { mountViewer } from "./3b/viewer.js";
-import { buildBench, INFO7, GROUPS7, STEPS7 } from "./3b/kontrol.js";
+import { benchFor } from "./3b/kontrol.js";
+const B = benchFor(${b.n});
 const v = mountViewer({
-  fig: "Şekil 7.1 · 3B",
-  title: "Kontrol kartı ve tekerlek motorları",
-  ariaLabel: "ESP32, TB6612 motor sürücü, iki N20 motor ve test standının parçalanabilir 3B modeli",
-  info: INFO7,
-  groups: GROUPS7,
-  build: buildBench,
+  fig: "Şekil ${b.n}.1 · 3B",
+  title: "${b.title}",
+  ariaLabel: "${b.aria}",
+  info: B.INFO,
+  groups: B.GROUPS,
+  build: B.build,
   glassLabel: "Kartı saydam yap",
   glassTitle: "Pertinaksı saydam yap: alt yüzdeki kablolar görünür",
   shadowSize: 300,
@@ -201,10 +205,10 @@ const v = mountViewer({
   runText: "Adımlar",
   explodeLabel: "Parçala",
   infoTitle: "Kontrol kartını incele",
-  infoText: "Alttaki düğmelerle 7.1–7.5 adımlarını gör. Rozetteki sayı adım numarasıdır. Bir parçaya tıkla: ne olduğu, neye benzediği ve yoksa ne olacağı görünür. <b>Kartı saydam yap</b> kartın altındaki kabloları gösterir. 7.5'te <b>Adımları oynat</b> tekerleklerin test sırasını oynatır.",
-  readout: "P01–P04 · P23–P28 · P30",
+  infoText: "Alttaki düğmelerle ${b.n}.1–${b.n}.5 adımlarını gör. Rozetteki sayı adım numarasıdır. Bir parçaya tıkla: ne olduğu, neye benzediği ve yoksa ne olacağı görünür. <b>Kartı saydam yap</b> kartın altındaki kabloları gösterir. ${b.runHint}",
+  readout: "${b.readout}",
   extraLabel: "Adım",
-  extra: STEPS7.map((m, i) => ({ id: "s" + m.n, label: m.name, title: m.text, pressed: i === 4, do: (h) => { h.state.touched = true; h.setRun(false); h.model.setMode(i); } })),
+  extra: B.STEPS.map((m, i) => ({ id: "s" + m.n, label: m.name, title: m.text, pressed: i === B.STEPS.length - 1, do: (h) => { h.state.touched = true; h.setRun(false); h.model.setMode(i); } })),
   views: {
     genel: { label: "Genel", pos: [230, 270, -300], target: [10, 10, 5] },
     kart: { label: "Kontrol kartı", pos: [40, 110, -90], target: [5, 15, -5] },
@@ -219,21 +223,25 @@ const v = mountViewer({
     { after: 1, do: (h) => h.setExplode(1) },
     { after: 5, do: (h) => h.setExplode(0) },
   ],
-  caption: 'Döndürmek için sürükle. Yakınlaşmak için fare tekerleğini veya iki parmağı kullan. Klavye: <b>E</b> parçala / birleştir, <b>C</b> renk kodu, <b>L</b> etiketler, <b>I</b> sadece seçili, <b>R</b> sıfırla, <b>Boşluk</b> adımları oynat, <b>Esc</b> seçimi kaldır. Kırmızı = artı, siyah = eksi (GND), sarı = PWM (hız), mavi ve yeşil = yön, turuncu = 3V3. Rozetteki sayı adım numarasıdır. Tekerlekteki beyaz işaret dönüş yönünü gösterir: üst yüz ÖN okuna gidiyorsa motor ileri döner. Pin sırası karttan karta değişir: kartın üstündeki yazıya uy. Adımlar: <a href="../docs/07-motorlar.md">docs/07</a>.',
+  caption: 'Döndürmek için sürükle. Yakınlaşmak için fare tekerleğini veya iki parmağı kullan. Klavye: <b>E</b> parçala / birleştir, <b>C</b> renk kodu, <b>L</b> etiketler, <b>I</b> sadece seçili, <b>R</b> sıfırla, <b>Boşluk</b> adımları oynat, <b>Esc</b> seçimi kaldır. ${b.colors} Rozetteki sayı adım numarasıdır. Önceki aşamaların parçaları hazır görünür. Tekerlekteki beyaz işaret dönüş yönünü gösterir: üst yüz ÖN okuna gidiyorsa motor ileri döner. Pin sırası karttan karta değişir: kartın üstündeki yazıya uy. Adımlar: <a href="../docs/${b.doc}">docs/${b.doc.slice(0, 2)}</a>.',
 });
 v.api.onMode = (m) => {
-  for (const b of v.bar.querySelectorAll("[data-extra]")) b.setAttribute("aria-pressed", String(b.dataset.extra === m.id));
+  for (const btn of v.bar.querySelectorAll("[data-extra]")) btn.setAttribute("aria-pressed", String(btn.dataset.extra === m.id));
 };
 // Denetim. Bilerek iç içe: pinler sokete ve karta girer, lehim pini sarar, kablo ucu lehimin içindedir,
 // Dupont fişi pini örter, mil tekerleğe girer, bant motoru ve standı sarar.
-const J = ["LEHIM-1", "LEHIM-2", "LEHIM-3", "LEHIM-4"];
-const T = ["P01", "P02", "P03", "P23", "P24", "P25", "P26", "P27", "P28-1", "P28-3", "P28-4"];
+const codes = [...v.byCode.keys()];
+const J = codes.filter((c) => c.startsWith("LEHIM"));
+const W = codes.filter((c) => c.startsWith("P28"));
+const T = ["P01", "P02", "P03", "P22", "P23", "P24", "P25", "P26", "P27", ...W];
+const pairs = [["P01", "P26"], ["P02", "P25"], ["P26", "P25"], ["P27", "P25"], ["P24", "P25"], ["P30", "P25"], ["P04", "P03"], ["P23", "P03"], ["BANT", "P03"], ["BANT", "STAND"], ["P03", "STAND"], ["OK", "STAND"], ["GUC", "P28-7.4"], ["GUC", "P28-7"], ...${JSON.stringify(b.extraAllow)}];
+for (const w of W) pairs.push([w, "P26"], [w, "P02"], [w, "P27"], [w, "P24"], [w, "P03"], [w, "P23"], [w, "P25"], [w, "P22"]);
 window.__audit = {
-  allow: J.flatMap((j) => T.map((t) => [j, t])).concat([["P01", "P26"], ["P02", "P25"], ["P26", "P25"], ["P27", "P25"], ["P24", "P25"], ["P30", "P25"], ["P28-3", "P26"], ["P28-3", "P02"], ["P28-3", "P27"], ["P28-3", "P24"], ["P28-4", "P27"], ["P04", "P03"], ["P23", "P03"], ["P28-1", "P03"], ["P28-1", "P23"], ["BANT", "P03"], ["BANT", "STAND"], ["P03", "STAND"], ["OK", "STAND"], ["P28-1", "P25"], ["P28-4", "P25"], ["GUC", "P28-4"]]),
-  poses: STEPS7.map((m, i) => ({ name: m.name, do: (h) => h.model.settle(i) })).concat([{ name: "Ayrılmış", do: (h) => { h.model.settle(4); h.setExplodeNow(1); } }, { name: "Birleşik", do: (h) => h.setExplodeNow(0) }]),
+  allow: J.flatMap((j) => T.map((t) => [j, t])).concat(pairs),
+  poses: B.STEPS.map((m, i) => ({ name: m.name, do: (h) => h.model.settle(i) })).concat([{ name: "Ayrılmış", do: (h) => { h.model.settle(B.STEPS.length - 1); h.setExplodeNow(1); } }, { name: "Birleşik", do: (h) => h.setExplodeNow(0) }]),
 };
 `,
-  },
+  })),
   {
     file: "04-lehim-noktasi-3b.html",
     title: "Şekil 4.1 · Lehim noktası (3B)",

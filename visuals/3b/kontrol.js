@@ -62,6 +62,15 @@ export const STEPS7 = [
   { n: 5, name: "7.5 Test", text: "ESP32'yi tak. Programı yükle. USB'yi çıkar. Anahtarı aç. BOOT'a bas: ileri, geri, sol, sağ, dur." },
 ];
 
+export const STEPS8 = [
+  { n: 1, name: "8.1 Enkoder kabloları", text: "Her motorun enkoder kartına üç kablo lehimle: VCC turuncu, GND siyah, C1 (A) beyaz. Lehim noktası 1." },
+  { n: 2, name: "8.2 Çekme dirençleri", text: "İki 10 kΩ direnci kontrol kartına lehimle: GPIO34 ve GPIO36 pinlerinin önüne. Lehim noktası 2." },
+  { n: 3, name: "8.3 Alt yüz", text: "Enkoder kablolarını kartın sağ kenarındaki deliklere lehimle. Alt yüzde: A→GPIO34/36, VCC→3V3, GND→GND. Lehim noktası 3." },
+  { n: 4, name: "8.4 Kalibrasyon", text: "Seri ekrandan l ve r komutları: tekerlek 10 tur dönünce x. Darbe sayısını 10'a böl, config.h içine yaz." },
+  { n: 5, name: "8.5 Düz gitme", text: "Geçici şaseyi zemine koy. BOOT'a bas: robot 2 m düz gider. Sapma 10 cm'den az olmalı." },
+];
+export const STEPS = { 7: STEPS7, 8: STEPS8 };
+
 const G1 = "Kontrol kartı", G2 = "Motorlar", G3 = "Kablolar ve lehim", G4 = "Tezgâh";
 export const GROUPS7 = [G1, G2, G3, G4];
 export const INFO7 = {
@@ -79,13 +88,21 @@ export const INFO7 = {
   BANT: { name: "Kâğıt bant (maskeleme bandı)", short: "Kâğıt bant", group: G4, role: "Motorları standa geçici tutar.", like: "Not kâğıdı yapıştırıcısı: kolay söker, iz bırakmaz.", without: "Motor dönerken standdan kayar." },
   OK: { name: "ÖN ok işareti", short: "ÖN oku", group: G4, role: "Robotun ön yönünü gösterir. \"İleri\" bu yöndür.", like: "Haritadaki kuzey oku.", without: "Tekerleğin doğru yöne döndüğünü anlayamazsın.", detail: "Tekerleğin üst yüzü ÖN okuna doğru gidiyorsa motor ileri dönüyor." },
   GUC: { name: "Güç kartı (AŞAMA 6)", short: "Güç kartı", group: G4, role: "VBAT (9–12,6 V) ve 5,0 V verir. Bu aşamada sadece kabloları bağlanır.", like: "Evin elektrik panosu.", without: "Motorlar ve ESP32 pil ile çalışmaz.", detail: "Anahtar kapalıyken kablo bağla (KD-03)." },
-  "P28-1": { name: "Motor kabloları (Adım 7.1)", short: "Motor kabloları", group: G3, role: "Her motordan iki kablo: kırmızı M1, siyah M2. Uç 20 cm.", like: "Uzatma kablosu.", without: "Motor sürücüden güç alamaz." },
-  "P28-3": { name: "Alt yüz sinyal kabloları (Adım 7.3)", short: "Alt yüz kabloları", group: G3, role: "ESP32 soket pinlerini TB6612 pinlerine bağlar. Kartın altındadır.", like: "Evin duvar içindeki kablolar.", without: "ESP32'nin komutu sürücüye ulaşmaz.", detail: "Renkler: sarı PWM, mavi ve yeşil yön, turuncu 3V3, siyah GND. Kesişen kablo diğerinin altından geçer." },
-  "P28-4": { name: "Güç kabloları (Adım 7.4)", short: "Güç kabloları", group: G3, role: "VBAT ve GND güç kartından TB6612'ye. Buck 5 V Dupont fişleri 5V header'ına.", like: "Ana su borusu.", without: "Motorlar güç alamaz. ESP32 pil ile çalışmaz." },
-  "LEHIM-1": { name: "Lehim noktaları 1 (Adım 7.1)", short: "Lehim 1", group: G3, role: "Motor uçları ve 100 nF kondansatör: motor başına 2 nokta." },
-  "LEHIM-2": { name: "Lehim noktaları 2 (Adım 7.2)", short: "Lehim 2", group: G3, role: "38 soket pini, 16 TB6612 pini, 2 header pini." },
-  "LEHIM-3": { name: "Lehim noktaları 3 (Adım 7.3)", short: "Lehim 3", group: G3, role: "Alt yüz kablolarının iki ucu." },
-  "LEHIM-4": { name: "Lehim noktaları 4 (Adım 7.4)", short: "Lehim 4", group: G3, role: "VBAT, GND, kondansatör bacakları ve dört motor kablosu." },
+  "P28-7.1": { name: "Motor kabloları (Adım 7.1)", short: "Motor kabloları", group: G3, role: "Her motordan iki kablo: kırmızı M1, siyah M2. Uç 20 cm.", like: "Uzatma kablosu.", without: "Motor sürücüden güç alamaz." },
+  "P28-7.3": { name: "Alt yüz sinyal kabloları (Adım 7.3)", short: "Alt yüz kabloları", group: G3, role: "ESP32 soket pinlerini TB6612 pinlerine bağlar. Kartın altındadır.", like: "Evin duvar içindeki kablolar.", without: "ESP32'nin komutu sürücüye ulaşmaz.", detail: "Renkler: sarı PWM, mavi ve yeşil yön, turuncu 3V3, siyah GND. Kesişen kablo diğerinin altından geçer." },
+  "P28-7.4": { name: "Güç kabloları (Adım 7.4)", short: "Güç kabloları", group: G3, role: "VBAT ve GND güç kartından TB6612'ye. Buck 5 V Dupont fişleri 5V header'ına.", like: "Ana su borusu.", without: "Motorlar güç alamaz. ESP32 pil ile çalışmaz." },
+  "LEHIM-7.1": { name: "Lehim noktaları 7.1", short: "Lehim 7.1", group: G3, role: "Motor uçları ve 100 nF kondansatör: motor başına 2 nokta." },
+  "LEHIM-7.2": { name: "Lehim noktaları 7.2", short: "Lehim 7.2", group: G3, role: "38 soket pini, 16 TB6612 pini, 2 header pini." },
+  "LEHIM-7.3": { name: "Lehim noktaları 7.3", short: "Lehim 7.3", group: G3, role: "Alt yüz kablolarının iki ucu." },
+  "LEHIM-7.4": { name: "Lehim noktaları 7.4", short: "Lehim 7.4", group: G3, role: "VBAT, GND, kondansatör bacakları ve dört motor kablosu." },
+  "P28-7": { name: "AŞAMA 7 kabloları", short: "Kablolar (7)", group: G3, role: "Motor, alt yüz ve güç kabloları. AŞAMA 7'de lehimlendi.", like: "Evin hazır elektrik tesisatı.", without: "Kontrol kartı motorları süremez." },
+  "LEHIM-7": { name: "AŞAMA 7 lehimleri", short: "Lehim (7)", group: G3, role: "Soket, TB6612, motor ve güç lehimleri. AŞAMA 7'de yapıldı." },
+  P22: { name: "10 kΩ direnç ×2 (enkoder çekme direnci)", short: "10 kΩ", group: G1, role: "Enkoder sinyal pinini (GPIO34, GPIO36) boşta 3,3 V'ta tutar.", like: "Kapıyı kapalı tutan yay: kimse itmezse kapı yerinde kalır.", without: "Enkoder kartında çekme direnci yoksa pin boşta kalır ve sahte darbe sayar (S2).", detail: "Renk halkaları: kahverengi, siyah, turuncu, altın. Kutupsuzdur. Enkoder kartında zaten çekme direnci olsa bile zarar vermez (ÖNERİ)." },
+  "P28-8.1": { name: "Enkoder kabloları (Adım 8.1)", short: "Enkoder kabloları", group: G3, role: "Her motorun enkoder kartından üç kablo: turuncu VCC (3,3 V), siyah GND, beyaz A sinyali.", like: "Bir sayaçtan gelen telefon hattı.", without: "ESP32 tekerleğin kaç tur döndüğünü bilemez.", detail: "B sinyali (C2) bu robotta kullanılmaz. Ucu boşta kalır, yalıt." },
+  "P28-8.3": { name: "Enkoder alt yüz kabloları (Adım 8.3)", short: "Alt yüz (8)", group: G3, role: "Enkoder deliklerini GPIO34, GPIO36, 3V3 ve GND'ye bağlar. Dirençleri pinlere bağlar.", like: "Duvar içindeki ek hatlar.", without: "Enkoder sinyali ESP32'ye ulaşmaz." },
+  "LEHIM-8.1": { name: "Lehim noktaları 8.1", short: "Lehim 8.1", group: G3, role: "Enkoder kartı pedleri: motor başına 3 nokta (VCC, GND, C1)." },
+  "LEHIM-8.2": { name: "Lehim noktaları 8.2", short: "Lehim 8.2", group: G3, role: "İki direncin dört bacağı." },
+  "LEHIM-8.3": { name: "Lehim noktaları 8.3", short: "Lehim 8.3", group: G3, role: "Enkoder kablolarının karttaki uçları ve alt yüz bağlantıları." },
   MAT: { name: "Yanmaz silikon altlık", short: "Silikon altlık", group: G4, color: "#b9b4aa", role: "Çalışma yüzeyi (Adım 3.1)." },
 };
 
@@ -111,6 +128,20 @@ const UNDER7 = [
   ...["AO1", "AO2", "BO2", "BO1"].map((p) => [[TB(p)[0], HOLE_Y], TB(p), "tin"]),
 ];
 
+// AŞAMA 8: enkoder giriş delikleri (kartın sağ kenarı) ve 10 kΩ çekme dirençleri.
+const EH = { L: { V: [88.9, 40.64], G: [88.9, 38.1], A: [88.9, 35.56] }, R: { V: [88.9, 30.48], G: [88.9, 27.94], A: [88.9, 25.4] } };
+const RES = [{ x: ESP("34")[0], pin: "34" }, { x: ESP("VP")[0], pin: "VP" }].map((r) => ({ ...r, top: [r.x, A_Y - 2.54], bot: [r.x, A_Y - 2.54 * 5] }));
+const UNDER8 = [
+  [EH.L.A, ESP("34"), "white"],
+  [EH.R.A, ESP("VP"), "white"],
+  [EH.L.V, ESP("3V3"), "orange"],
+  [EH.R.V, ESP("3V3"), "orange"],
+  [EH.L.G, TB("GNDc"), "black"],
+  [EH.R.G, TB("GNDc"), "black"],
+  ...RES.map((r) => [r.bot, ESP("3V3"), "orange"]),
+  ...RES.map((r) => [r.top, ESP(r.pin), "tin"]),
+];
+
 // İki düzlem doğrusu kesişiyor mu (uçlar hariç)?
 function crosses(a, b, c, d) {
   const o = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
@@ -131,16 +162,31 @@ function levels(list) {
   return lv;
 }
 
+// Aşamaya göre sayfa: benchFor(8) → { build, INFO, GROUPS, STEPS }.
+export function benchFor(stage) {
+  return { build: (api) => buildBench(api, { stage }), INFO: INFO7, GROUPS: GROUPS7, STEPS: STEPS[stage] };
+}
+
 export function buildBench(api, opts = {}) {
+  const STG = opts.stage || 7;
   const dark = api.theme === "dark";
   const on = (obj) => { const g = group(obj); g.position.set(OX, OY, OZ); return g; };
-  const steps = STEPS7;
+  const steps = STEPS[STG];
   const byStep = {};
+  // Parça bir aşamada eklenir (o.st, varsayılan 7). Sonraki aşamada parça hep görünür.
+  // Kablo ve lehim kodları aşama ve adım taşır: "P28-7.1". Önceki aşamanınkiler birleşir: "P28-7".
   const add = (code, obj, o = {}) => {
-    const g = api.add(code, on(obj), o);
-    if (o.step) (byStep[o.step] ||= []).push(g);
+    const st = o.st || 7;
+    if (st > STG) return group();
+    const m = /^(P28|LEHIM)-(\d)$/.exec(code);
+    if (m) code = st === STG ? `${m[1]}-${st}.${m[2]}` : `${m[1]}-${st}`;
+    const oo = { ...o };
+    if (st < STG) delete oo.step;
+    const g = api.add(code, on(obj), oo);
+    if (oo.step) (byStep[oo.step] ||= []).push(g);
     return g;
   };
+  const cur = (st) => st === STG; // rozetler sadece bu aşamada
   const C = {
     perf: mat(0xffffff, { rough: 0.7, map: perfTexture(BRD.w, BRD.d) }),
     red: mat(0xc62828, { rough: 0.55 }),
@@ -149,6 +195,7 @@ export function buildBench(api, opts = {}) {
     blue: mat(0x2f6fd6, { rough: 0.55 }),
     green: mat(0x2e9a4e, { rough: 0.55 }),
     orange: mat(0xe07a20, { rough: 0.55 }),
+    white: mat(0xeeeeea, { rough: 0.55 }),
     tin: M.solder,
     gear: M.plastic(0xd8d4c8),
     wheel: M.rubber,
@@ -229,9 +276,11 @@ export function buildBench(api, opts = {}) {
 
   // ---------- Alt yüz kabloları (P28-3) ----------
   {
-    const lv = levels(UNDER7);
-    const g3 = group(), g4 = group();
-    UNDER7.forEach(([a, b, col], i) => {
+    const ALL = [...UNDER7.map((u) => [...u, 7]), ...(STG >= 8 ? UNDER8.map((u) => [...u, 8]) : [])];
+    const lv = levels(ALL);
+    const G = { 7: [group(), group()], 8: [group(), group()] };
+    ALL.forEach(([a, b, col, st], i) => {
+      const [g3, g4] = G[st];
       const tin = col === "tin";
       const z = tin ? TAIL - 0.6 : TAIL - 1.2 - lv[i] * 1.25;
       const r = tin ? 0.35 : 0.45;
@@ -242,9 +291,26 @@ export function buildBench(api, opts = {}) {
       const m = tin ? group(rod(pts[0], pts[1], r, C.tin, 8), rod(pts[1], pts[2], r, C.tin, 8), rod(pts[2], pts[3], r, C.tin, 8)) : wire(pts, r, C[col], Math.max(24, Math.round(L)));
       (tin ? g4 : g3).add(m);
     });
-    add("P28-3", g3, { ex: [0, 0, -30], stage: 0, step: 3 });
+    add("P28-3", G[7][0], { ex: [0, 0, -30], stage: 0, step: 3 });
     // Kalaylı köprüler (dış kablo delikleri ve kondansatör bacakları → TB6612 pinleri) 7.4'te yapılır.
-    add("LEHIM-4", g4, { ex: [0, 0, -30], stage: 0, step: 4 });
+    add("LEHIM-4", G[7][1], { ex: [0, 0, -30], stage: 0, step: 4 });
+    add("P28-3", G[8][0], { ex: [0, 0, -30], stage: 0, step: 3, st: 8 });
+    add("LEHIM-3", G[8][1], { ex: [0, 0, -30], stage: 0, step: 3, st: 8 });
+  }
+  // ---------- AŞAMA 8: 10 kΩ çekme dirençleri (P22) ----------
+  {
+    const g = group();
+    for (const r of RES) {
+      const yc = (r.top[1] + r.bot[1]) / 2, zc = BT + 1.6;
+      g.add(cylAlong([r.x, yc, zc], [0, 1, 0], 1.15, 6.3, mat(0xd9c39a, { rough: 0.6 }), 16));
+      [[0xa0522d, -2], [0x111111, -0.9], [0xe07a20, 0.2], [0xc9a24a, 2]].forEach(([c, d]) => g.add(cylAlong([r.x, yc + d, zc], [0, 1, 0], 1.2, 0.5, mat(c, { rough: 0.5 }), 16)));
+      for (const end of [r.top, r.bot]) {
+        const sgn = Math.sign(end[1] - yc);
+        g.add(rod([r.x, yc + sgn * 3.1, zc], [r.x, end[1], zc], 0.3, M.steel, 6));
+        g.add(rod([r.x, end[1], zc], [r.x, end[1], TAIL], 0.3, M.steel, 6));
+      }
+    }
+    add("P22", g, { ex: [0, 0, 26], stage: 1, step: 2, st: 8 });
   }
 
   // ---------- Test standı, motorlar, tekerlekler ----------
@@ -316,7 +382,8 @@ export function buildBench(api, opts = {}) {
     boxCol(TB_X - 1.6, TB_C - 1.4, BT, 21, 20, 10.6),
     { type: "cylZ", c: [CAP.x, CAP.y], r: CAP.r, z0: BT, z1: BT + CAP.h + 0.8 },
     boxCol(ST.x, ST.y, 0, ST.w, ST.d, ST.h),
-    boxCol(MX - 7, 90, ST.h, 14, 50, 13.5),
+    boxCol(MX - 7, motorY("L", 2.4), ST.h, 14, 140 - motorY("L", 2.4), 13.5),
+    boxCol(MX - 7, 90, ST.h, 14, motorY("R", 2.4) - 90, 13.5),
     boxCol(MX - WR, WHEEL_Y.L - 6, MZ - WR, 2 * WR, 12, 2 * WR),
     boxCol(MX - WR, WHEEL_Y.R - 6, MZ - WR, 2 * WR, 12, 2 * WR),
     boxCol(PWR.x, PWR.y, 0, PWR.w, PWR.d, PWR.h),
@@ -339,6 +406,17 @@ export function buildBench(api, opts = {}) {
     { step: 4, cls: "red", r: 0.55, k: 1.07, a: [PWR.x + PWR.w - 3, PWR.y + 12, PWR.h], b: top(HDR5[0], BT + 17.2), via: [[-10, 19, 18], [-4, 20, 23], [1.5, 18.5, 27], [4.2, 15.5, 29]] },
     { step: 4, cls: "black", r: 0.55, a: [PWR.x + PWR.w - 3, PWR.y + 7, PWR.h], b: top(HDR5[1], BT + 17.2), via: [[-10, 6, 18], [0, 3, 24], [6.4, 7.5, 27]] },
   ];
+  // AŞAMA 8 · Enkoder kabloları: enkoder kartının dış yüzünden motorların arasındaki boşluğa, standın arkasından masaya, kartın sağ kenarına.
+  if (STG >= 8) {
+    const encPad = (k, a) => { const r = 5, t = (a * Math.PI) / 180; return [MX + r * Math.cos(t), motorY(k, 2.2), MZ + r * Math.sin(t)]; };
+    const ord = { V: 0, G: 1, A: 2 };
+    for (const k of ["L", "R"]) for (const [sig, cls, ang] of [["V", "orange", 25], ["G", "black", 0], ["A", "white", -25]]) {
+      const o = (k === "L" ? 0 : 3) + ord[sig];
+      const gy = k === "L" ? 117.5 : 112.5;
+      const h = EH[k][sig];
+      WIRES.push({ st: 8, step: 1, cls, r: 0.5, a: encPad(k, ang), b: top(h, BT + 0.2), via: [[MX + 7, gy + (k === "L" ? 1 : -1) * ord[sig] * 0.9, MZ + 1 - ord[sig]], [ST.x + ST.w + 3 + o * 1.3, gy - 4, 22], [ST.x + ST.w + 5 + o * 1.3, gy - 14, 1], [ST.x + ST.w + 5 + o * 1.3, 60, 1], [118, h[1] + 3, 1], [97, h[1], 1.5], [94, h[1], 12], [91.5, h[1], 15]] });
+    }
+  }
   // Elle döşenen kablo köşe yapmaz: yol Chaikin yöntemiyle yumuşatılır (uçlar sabit).
   const smooth = (route, k = 3) => {
     let pts = route.map((p) => new THREE.Vector3(...p));
@@ -363,15 +441,19 @@ export function buildBench(api, opts = {}) {
     const r = new Rope({ a: w.a, b: w.b, aDir: tilt(w.a, w.via[0]), bDir: tilt(w.b, w.via[w.via.length - 1]), via: w.via, length: L * (w.k ?? 1.025) + 0.5, radius: w.r, n: Math.max(20, Math.min(90, Math.round(L / 1.6))), colliders: cols, material: C[w.cls], friction: 0.8, stiffness: 0.6 });
     r.name = `kablo ${w.step}.${i}`;
     r.wstep = w.step;
+    r.wst = w.st || 7;
     return r;
   });
-  linkRopes(...ropes);
+  // Sadece yan yana giden kablolar birbirine çarpar (hesap süresi kısa kalır): motor, güç ve enkoder demetleri.
+  const bundle = (r) => (r.wst === 8 ? "enc" : r.wstep === 1 ? "mot" : "pwr");
+  for (const b of ["mot", "pwr", "enc"]) linkRopes(...ropes.filter((r) => bundle(r) === b));
   for (let t = 0; t < 1.2; t += 1 / 240) for (const r of ropes) r.step(1 / 240, 16);
   for (let k = 0; k < 200; k++) for (const r of ropes) r.relax(1);
   for (const r of ropes) r.update();
-  add("P28-1", group(...ropes.filter((r) => r.wstep === 1).map((r) => r.mesh)), { ex: [0, 0, 60], stage: 0, step: 1 });
+  add("P28-1", group(...ropes.filter((r) => r.wst === 7 && r.wstep === 1).map((r) => r.mesh)), { ex: [0, 0, 60], stage: 0, step: 1 });
+  add("P28-1", group(...ropes.filter((r) => r.wst === 8 && r.wstep === 1).map((r) => r.mesh)), { ex: [0, 0, 60], stage: 0, step: 1, st: 8 });
   // Dupont fişleri buck kablolarının ucunda (5V header'ının üstünde).
-  add("P28-4", group(...ropes.filter((r) => r.wstep === 4).map((r) => r.mesh), ...HDR5.map(([x, y]) => boxC(x, y, BT + 2.6, 2.5, 2.5, 14, C.dupont, 0.3))), { ex: [0, 0, 60], stage: 0, step: 4 });
+  add("P28-4", group(...ropes.filter((r) => r.wst === 7 && r.wstep === 4).map((r) => r.mesh), ...HDR5.map(([x, y]) => boxC(x, y, BT + 2.6, 2.5, 2.5, 14, C.dupont, 0.3))), { ex: [0, 0, 60], stage: 0, step: 4 });
 
   // ---------- Lehim noktaları ve rozetler ----------
   const J = { 1: [], 2: [], 3: [] };
@@ -380,11 +462,19 @@ export function buildBench(api, opts = {}) {
   for (let i = 0; i < 8; i++) for (const y of [TB_C, TB_P]) J[2].push([TB_X + i * P, y, BZ - 1.1]);
   for (const [x, y] of HDR5) J[2].push([x, y, BZ - 1.1]);
   const solder = (pts, rr = 0.95, h = 1.1) => group(...pts.map(([x, y, z]) => cylZ(x, y, z, rr, h, M.solder, 12, 0.45)));
-  const badge = (x, y, z, n) => group(cylZ(x, y, z, 2.6, 0.4, C.badge, 24), label(String(n), [x, y, z + 0.42], 4, 4, { color: "#ffffff", size: 0.85 }));
+  const badge = (x, y, z, n, st = 7) => !cur(st) ? null : group(cylZ(x, y, z, 2.6, 0.4, C.badge, 24), label(String(n), [x, y, z + 0.42], 4, 4, { color: "#ffffff", size: 0.85 }));
   add("LEHIM-1", group(solder(J[1], 0.8, 1), badge(MX + 12, motorY("L", 6), ST.h + 0.1, 1), badge(MX + 12, motorY("R", 6), ST.h + 0.1, 1)), { ex: [0, 0, 40], stage: 0, step: 1 });
   add("LEHIM-2", group(solder(J[2]), badge(BRD.x + 30, BRD.y + 8, BT + 0.05, 2)), { ex: [0, 0, -20], stage: 0, step: 2 });
   add("LEHIM-3", group(badge(BRD.x + 60, BRD.y + 32, BT + 0.05, 3)), { ex: [0, 0, 20], stage: 0, step: 3 });
   add("LEHIM-4", group(solder([...["VM", "GND", "AO1", "AO2", "BO2", "BO1"].map((p) => [TB(p)[0], HOLE_Y, BT - 0.2])], 0.95, 1.2), badge(BRD.x + 86, BRD.y + 56, BT + 0.05, 4)), { ex: [0, 0, 20], stage: 0, step: 4 });
+
+  if (STG >= 8) {
+    const encJ = [];
+    for (const k of ["L", "R"]) for (const a of [25, 0, -25]) { const t = (a * Math.PI) / 180; encJ.push(cylAlong([MX + 5 * Math.cos(t), motorY(k, 2.25), MZ + 5 * Math.sin(t)], [0, 1, 0], 0.8, 0.5, M.solder, 12)); }
+    add("LEHIM-1", group(...encJ, badge(ST.x + ST.w - 4, ST.y + 4, ST.h + 0.1, 1, 8)), { ex: [0, 0, 40], stage: 0, step: 1, st: 8 });
+    add("LEHIM-2", group(solder(RES.flatMap((r) => [[r.top[0], r.top[1], BZ - 1.1], [r.bot[0], r.bot[1], BZ - 1.1]])), badge(30, 10, BT + 0.05, 2, 8)), { ex: [0, 0, -20], stage: 0, step: 2, st: 8 });
+    add("LEHIM-3", group(solder(Object.values(EH).flatMap((e) => Object.values(e)).map(([x, y]) => [x, y, BT - 0.2]), 0.95, 1.2), badge(82, 15, BT + 0.05, 3, 8)), { ex: [0, 0, 20], stage: 0, step: 3, st: 8 });
+  }
 
   // ---------- Adımlar ve test hareketi ----------
   const SEQ = [
@@ -394,6 +484,7 @@ export function buildBench(api, opts = {}) {
     { t: "Sağa dön", l: 1, r: -1 }, { t: "Dur", l: 0, r: 0 },
   ];
   let mode = steps.length - 1, modeT = 0, seqT = 0, spd = { l: 0, r: 0 };
+  const cnt = { l: 0, r: 0 };
   function setMode(i) {
     mode = (i + steps.length) % steps.length;
     const n = steps[mode].n;
@@ -407,9 +498,26 @@ export function buildBench(api, opts = {}) {
     setMode,
     ropes,
     settle(i) { setMode(i); },
-    status: (st) => (steps[mode].n === 5 && st.run ? `7.5 Test · ${seqNow().t}` : steps[mode].name + " · " + steps[mode].text),
+    status: (st) => {
+      if (STG === 7 && steps[mode].n === 5 && st.run) return `7.5 Test · ${seqNow().t}`;
+      if (STG === 8 && steps[mode].n >= 4 && st.run) return `${steps[mode].name} · sol ${Math.round(cnt.l)} darbe · sağ ${Math.round(cnt.r)} darbe`;
+      return steps[mode].name + " · " + steps[mode].text;
+    },
     tick(dt, st) {
       if (!st.run) return;
+      if (STG === 8) {
+        // 8.4–8.5: iki tekerlek ileri döner, enkoder darbeleri sayılır (örnek: tur başı 700 darbe, DOĞRULANMADI).
+        if (steps[mode].n < 4) { modeT += dt; if (modeT > 4) { modeT = 0; setMode(mode + 1); } return; }
+        modeT += dt;
+        const w = dt * 5;
+        wheels.L.rotation.y += w;
+        wheels.R.rotation.y += w * (steps[mode].n === 5 ? 1 : 0.97);
+        cnt.l += (w / (2 * Math.PI)) * 700;
+        cnt.r += ((w * (steps[mode].n === 5 ? 1 : 0.97)) / (2 * Math.PI)) * 700;
+        led.material.emissive?.setHex(0x2060ff);
+        if (modeT > 8) { modeT = 0; cnt.l = cnt.r = 0; setMode(mode + 1); }
+        return;
+      }
       if (steps[mode].n !== 5) {
         modeT += dt;
         if (modeT > 4) { modeT = 0; setMode(mode + 1); }

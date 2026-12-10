@@ -4,7 +4,7 @@ Bu dosya robotun bütün bağlantılarını tablo olarak verir. Pin numaraları 
 
 Renk kuralı: kırmızı = artı, siyah = eksi (GND). Denge kabloları ince ve renklidir.
 
-Durum: "Güç" (AŞAMA 6) ve "Motorlar" (AŞAMA 7) bölümleri hazır. Diğer bölümler AŞAMA 8–14'te eklenir.
+Durum: "Güç" (AŞAMA 6), "Motorlar" (AŞAMA 7) ve "Enkoderler" (AŞAMA 8) bölümleri hazır. Diğer bölümler AŞAMA 9–14'te eklenir.
 
 ## Güç (AŞAMA 6)
 
@@ -70,3 +70,22 @@ Figür: [Şekil 7.1 · 3B](../visuals/07-motorlar-3b.html). Rehber: [docs/07-mot
 | K21 | Buck OUT− Dupont (G16) | 5V header sağ pini | Fiş | Siyah | 7.4 |
 
 Her motorun M1 ile M2 pedi arasında bir P23 100 nF kondansatör vardır (Adım 7.1).
+
+## Enkoderler (AŞAMA 8)
+
+Figür: [Şekil 8.1 · 3B](../visuals/08-enkoder-3b.html). Rehber: [docs/08-enkoder.md](../docs/08-enkoder.md).
+
+| No | Nereden | Nereye | Kablo | Renk | Adım |
+|---|---|---|---|---|---|
+| E01 | Sol enkoder C1 (A) | ESP32 GPIO34 | 24–26 AWG | Beyaz | 8.1 / 8.3 |
+| E02 | Sağ enkoder C1 (A) | ESP32 GPIO36 (VP) | 24–26 AWG | Beyaz | 8.1 / 8.3 |
+| E03 | Sol enkoder VCC | ESP32 3V3 | 24–26 AWG | Turuncu | 8.1 / 8.3 |
+| E04 | Sağ enkoder VCC | ESP32 3V3 | 24–26 AWG | Turuncu | 8.1 / 8.3 |
+| E05 | Sol enkoder GND | TB6612 GND (kontrol sırası) | 24–26 AWG | Siyah | 8.1 / 8.3 |
+| E06 | Sağ enkoder GND | TB6612 GND (kontrol sırası) | 24–26 AWG | Siyah | 8.1 / 8.3 |
+| E07 | P22 10 kΩ (GPIO34) ön bacağı | ESP32 3V3 | 24–26 AWG | Turuncu | 8.3 |
+| E08 | P22 10 kΩ (GPIO36) ön bacağı | ESP32 3V3 | 24–26 AWG | Turuncu | 8.3 |
+| E09 | P22 10 kΩ (GPIO34) arka bacağı | GPIO34 soket pini | Kalaylı tel | — | 8.3 |
+| E10 | P22 10 kΩ (GPIO36) arka bacağı | GPIO36 soket pini | Kalaylı tel | — | 8.3 |
+
+Enkoder C2 (B) pedi boş kalır.

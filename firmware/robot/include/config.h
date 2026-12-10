@@ -80,3 +80,11 @@
 #define MOTOR_R_INVERT    0        // sağ motor ters dönüyorsa 1 yap
 #define MOTOR_TEST_SPEED  60       // motor testi hızı, % (0–100)
 #define MOTOR_TEST_STEP_MS 2000    // motor testi: her hareketin süresi, ms
+
+// Enkoderler ve düz gitme (AŞAMA 8).
+#define ENC_PULSES_PER_REV 700     // tekerlek turu başına A sinyali darbesi. Kalibrasyonla ölç (Adım 8.4). DOĞRULANMADI.
+#define WHEEL_DIAMETER_MM 43.0f    // tekerlek çapı, mm. Kumpasla veya cetvelle ölç.
+#define WHEEL_BASE_MM     222.0f   // iki tekerleğin orta çizgileri arası, mm (AŞAMA 13 gövdesi). Dönüş hesabında kullanılır.
+#define STRAIGHT_KP       0.15f    // düz gitme düzeltme katsayısı: sol-sağ darbe farkı başına hız yüzdesi
+#define STRAIGHT_SPEED    50       // düz gitme testi hızı, %
+#define STRAIGHT_TEST_MM  2000     // düz gitme testi mesafesi, mm
