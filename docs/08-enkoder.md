@@ -10,7 +10,7 @@ Robotun neresindesin: AŞAMA 7'de motorları kontrol kartına bağladın. Bu aş
 
 | Figür | Adres | Ne gösterir |
 |---|---|---|
-| Şekil 8.1 · 3B | [08-enkoder-3b.html](../visuals/08-enkoder-3b.html) (koyu tema: adrese `?tema=koyu` ekle) | AŞAMA 7 kartı hazır durur. 8.1–8.5 düğmeleri yeni kabloları ve dirençleri sırayla gösterir. 8.4–8.5'te tekerlekler döner ve darbe sayısı görünür. |
+| Şekil 8.1 · 3B | [08-enkoder-3b.html](../visuals/08-enkoder-3b.html) | AŞAMA 7 kartı hazır durur. Montaj sırası 8.1–8.5 adımlarıyla aynıdır. exploded-3d-q modeli. Döndür, yakınlaş, <b>Ayır</b> ile parçala. Bir parçaya tıkla: alttaki <b>Parça</b> sekmesi ne işe yaradığını, kendin yapılıp yapılamayacağını, nasıl yapılacağını veya nereden alınacağını ve nasıl bağlandığını gösterir. <b>Malzeme listesi</b> ve <b>Montaj sırası</b> sekmeleri de vardır. |
 
 ![Şekil 8.1 · Enkoder 3B](../visuals/png/08-enkoder.png)
 

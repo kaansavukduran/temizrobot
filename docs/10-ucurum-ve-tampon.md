@@ -10,7 +10,7 @@ Robotun neresindesin: AŞAMA 9'da mesafe sensörlerini bağladın. Bu aşama ayn
 
 | Figür | Adres | Ne gösterir |
 |---|---|---|
-| Şekil 10.1 · 3B | [10-ucurum-ve-tampon-3b.html](../visuals/10-ucurum-ve-tampon-3b.html) (koyu tema: adrese `?tema=koyu` ekle) | AŞAMA 7–9 kartı hazır durur. 10.1–10.5 düğmeleri yeni parçaları sırayla gösterir. "Uçurum ve tampon" bakışı iki bloğu yakından gösterir. 10.4'te potansiyometre döner. 10.5'te siyah kâğıt ve kalem testi oynar. |
+| Şekil 10.1 · 3B | [10-ucurum-ve-tampon-3b.html](../visuals/10-ucurum-ve-tampon-3b.html) | AŞAMA 7–9 kartı hazır durur. Montaj sırası 10.1–10.5 adımlarıyla aynıdır. exploded-3d-q modeli. Döndür, yakınlaş, <b>Ayır</b> ile parçala. Bir parçaya tıkla: alttaki <b>Parça</b> sekmesi ne işe yaradığını, kendin yapılıp yapılamayacağını, nasıl yapılacağını veya nereden alınacağını ve nasıl bağlandığını gösterir. <b>Malzeme listesi</b> ve <b>Montaj sırası</b> sekmeleri de vardır. |
 
 ![Şekil 10.1 · Uçurum ve tampon 3B](../visuals/png/10-ucurum-ve-tampon.png)
 

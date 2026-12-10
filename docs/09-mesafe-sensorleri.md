@@ -10,7 +10,7 @@ Robotun neresindesin: AŞAMA 8'de enkoderleri bağladın. Bu aşama aynı karta 
 
 | Figür | Adres | Ne gösterir |
 |---|---|---|
-| Şekil 9.1 · 3B | [09-mesafe-sensorleri-3b.html](../visuals/09-mesafe-sensorleri-3b.html) (koyu tema: adrese `?tema=koyu` ekle) | AŞAMA 7–8 kartı hazır durur. 9.1–9.5 düğmeleri yeni parçaları sırayla gösterir. "Sensörler" bakışı modülleri önden gösterir. 9.4'te sensörler sırayla açılır. 9.5'te karton sensörlerin önünde gezer ve kırmızı koni ölçüm alanını gösterir. |
+| Şekil 9.1 · 3B | [09-mesafe-sensorleri-3b.html](../visuals/09-mesafe-sensorleri-3b.html) | AŞAMA 7–8 kartı hazır durur. Montaj sırası 9.1–9.5 adımlarıyla aynıdır. exploded-3d-q modeli. Döndür, yakınlaş, <b>Ayır</b> ile parçala. Bir parçaya tıkla: alttaki <b>Parça</b> sekmesi ne işe yaradığını, kendin yapılıp yapılamayacağını, nasıl yapılacağını veya nereden alınacağını ve nasıl bağlandığını gösterir. <b>Malzeme listesi</b> ve <b>Montaj sırası</b> sekmeleri de vardır. |
 
 ![Şekil 9.1 · Mesafe sensörleri 3B](../visuals/png/09-mesafe-sensorleri.png)
 

@@ -498,7 +498,7 @@ export function buildBench(api, opts = {}) {
       cones.push(g);
     }
     engel = group(box(-20, -1, 0, 40, 2, 46, M.white, 0.5));
-    engel.position.set(150, -55, 2);
+    engel.position.set(150, -55, 0);
     add("ENGEL", engel, { ex: [0, -20, 0], stage: 4, st: 9 });
   }
 
@@ -546,11 +546,11 @@ export function buildBench(api, opts = {}) {
     });
     add("P08", sg, { ex: [0, 0, 22], stage: 3, step: 2, st: 10 });
     kagit = group(box(-15, -10, 0, 30, 20, 0.3, M.black));
-    kagit.position.set(TCRT[0].x, TC.y0 - 20, 0);
+    kagit.position.set(TCRT[0].x, TC.y0 - 20, -OZ);
     kagit.visible = false;
     add("KAGIT", kagit, { ex: [0, -20, 0], stage: 4, st: 10 });
     kalem = group(cylAlong([0, -15, 0], [0, 1, 0], 3.5, 30, mat(0xe8b923, { rough: 0.6 }), 6), rod([0, 0, 0], [0, 5, 0], 3.5, mat(0xe9cfa0, { rough: 0.7 }), 16, 0.6));
-    kalem.position.set(SW[0].x + 1, SWB.y0 - 14, SWB.z0 + SWB.h / 2);
+    kalem.position.set(SW[0].x + 1, SWB.y0 - 14, 3.5); // dururken altlıkta yatar
     kalem.visible = false;
     add("KALEM", kalem, { ex: [0, -20, 0], stage: 4, st: 10 });
   }
@@ -858,8 +858,8 @@ export function buildBench(api, opts = {}) {
         const k = ph < 2 ? ph : ph < 4 ? ph - 2 : -1;
         const cliffOn = ph < 2, swOn = ph >= 2 && ph < 4;
         const u = (modeT % 2.5) / 2.5, slide = Math.sin(Math.min(u * 2, 1) * Math.PI / 2) * (u < 0.8 ? 1 : (1 - u) * 5);
-        kagit.position.set(TCRT[Math.max(0, cliffOn ? k : 0)].x, TC.y0 - 20 + (cliffOn ? slide * 17 : 0), 0);
-        kalem.position.set(SW[Math.max(0, swOn ? k : 0)].x + 1, SWB.y0 - 14 + (swOn ? slide * 7.5 : 0), SWB.z0 + SWB.h / 2);
+        kagit.position.set(TCRT[Math.max(0, cliffOn ? k : 0)].x, TC.y0 - 20 + (cliffOn ? slide * 17 : 0), -OZ);
+        kalem.position.set(SW[Math.max(0, swOn ? k : 0)].x + 1, SWB.y0 - 14 + (swOn ? slide * 7.5 : 0), swOn ? SWB.z0 + SWB.h / 2 : 3.5); // basarken elde
         kagit.visible = cliffOn;
         kalem.visible = swOn;
         const cl = [cliffOn && k === 0 && slide > 0.8, cliffOn && k === 1 && slide > 0.8];
@@ -890,7 +890,7 @@ export function buildBench(api, opts = {}) {
         const u = modeT / 12;
         const ex = 30 + 100 * (0.5 - 0.5 * Math.cos(u * Math.PI * 2));
         const ey = TUT.y - SPCB.t - 25 - 70 * (0.5 + 0.5 * Math.sin(u * Math.PI * 4));
-        engel.position.set(ex, ey, 2);
+        engel.position.set(ex, ey, 0); // karton altlıkta kayar
         SENS.forEach((s, k) => {
           const d = Math.abs(ex - s.x) < 20 ? TUT.y - SPCB.t - 1.1 - (ey + 1) : 1200;
           tofMm[k] = d;
@@ -899,7 +899,7 @@ export function buildBench(api, opts = {}) {
           chips[k].material.emissive?.setHex(0x202020);
         });
         led.material.emissive?.setHex(tofMm[1] < 150 ? 0x2060ff : 0);
-        if (modeT > 12) { modeT = 0; engel.position.set(150, -55, 2); setMode(0); }
+        if (modeT > 12) { modeT = 0; engel.position.set(150, -55, 0); setMode(0); }
         return;
       }
       if (!st.run) return;

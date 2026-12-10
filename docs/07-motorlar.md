@@ -10,7 +10,7 @@ Robotun neresindesin: AŞAMA 6'da güç kartını kurdun. Bu kart robotun "beyin
 
 | Figür | Adres | Ne gösterir |
 |---|---|---|
-| Şekil 7.1 · 3B | [07-motorlar-3b.html](../visuals/07-motorlar-3b.html) (koyu tema: adrese `?tema=koyu` ekle) | Kontrol kartı, iki motor ve test standı. 7.1–7.5 düğmeleri adımları sırayla gösterir. 7.5'te tekerlekler test sırasını oynar. |
+| Şekil 7.1 · 3B | [07-motorlar-3b.html](../visuals/07-motorlar-3b.html) | Kontrol kartı, iki motor ve test standı. Montaj sırası 7.1–7.5 adımlarıyla aynıdır. exploded-3d-q modeli. Döndür, yakınlaş, <b>Ayır</b> ile parçala. Bir parçaya tıkla: alttaki <b>Parça</b> sekmesi ne işe yaradığını, kendin yapılıp yapılamayacağını, nasıl yapılacağını veya nereden alınacağını ve nasıl bağlandığını gösterir. <b>Malzeme listesi</b> ve <b>Montaj sırası</b> sekmeleri de vardır. |
 
 ![Şekil 7.1 · Tekerlek motorları 3B](../visuals/png/07-motorlar.png)
 
