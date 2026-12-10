@@ -73,6 +73,26 @@ b2All.forEach((want, i) => {
   if (want.join(" | ") !== got.join(" | ")) errors.push(`bom.csv satır ${i + 1}: B2 "${want.join(" | ")}" · CSV "${got.join(" | ")}"`);
 });
 
+// 5. docs/03-guvenlik.md: her kural tek cümle, en çok 20 sözcük; pil bölümü ilk kural bölümü
+const sec = read("docs/03-guvenlik.md");
+const rules = [...sec.matchAll(/^- \*\*([A-Z]{2})-(\d\d)\*\* · (.+)$/gm)].map((m) => ({ pre: m[1], id: `${m[1]}-${m[2]}`, text: m[3].trim() }));
+const ruleIds = new Set();
+for (const r of rules) {
+  if (ruleIds.has(r.id)) errors.push(`docs/03: ${r.id} iki kez var`);
+  ruleIds.add(r.id);
+  const ends = (r.text.match(/[.!?](?=\s|$)/g) || []).length;
+  if (ends !== 1 || !/[.!?]$/.test(r.text)) errors.push(`docs/03: ${r.id} tek cümle değil: "${r.text}"`);
+  const words = r.text.replace(/\([^)]*\)/g, "").split(/\s+/).filter(Boolean).length;
+  if (words > 20) errors.push(`docs/03: ${r.id} ${words} sözcük (en çok 20)`);
+}
+const firstSec = (sec.match(/^## (.+)$/m) || [])[1] || "";
+if (!/Lityum pil/.test(firstSec)) errors.push(`docs/03: ilk bölüm pil bölümü değil: "${firstSec}"`);
+if (rules[0]?.pre !== "LP") errors.push("docs/03: ilk kural LP değil");
+for (const [pre, n] of Object.entries(rules.reduce((a, r) => ((a[r.pre] = (a[r.pre] || 0) + 1), a), {}))) {
+  for (let i = 1; i <= n; i++) if (!ruleIds.has(`${pre}-${String(i).padStart(2, "0")}`)) errors.push(`docs/03: ${pre}-${String(i).padStart(2, "0")} eksik`);
+}
+for (const m of sec.matchAll(/\b([A-Z]{2}-\d\d)\b/g)) if (!ruleIds.has(m[1])) errors.push(`docs/03: ${m[1]} metinde geçiyor ama kural yok`);
+
 if (errors.length) {
   console.log(`HATA: ${errors.length} sorun`);
   for (const e of errors) console.log("  - " + e);
@@ -80,4 +100,5 @@ if (errors.length) {
 } else {
   console.log(`GEÇTİ: ${rows.length} B2 kodu PLAN.md, parts.mjs, Şekil 1 ve docs/01 içinde aynı. Gövde kodları (G1–G${BODY.length}) figürde ve metinde var.`);
   console.log(`GEÇTİ: hardware/bom.csv ${bom.length} satır, B2 tablosu ile birebir aynı (kod, ad, adet, not).`);
+  console.log(`GEÇTİ: docs/03 ${rules.length} kural, her biri tek cümle ve en çok 20 sözcük. Pil bölümü en üstte.`);
 }

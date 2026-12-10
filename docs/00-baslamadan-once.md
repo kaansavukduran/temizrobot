@@ -55,7 +55,7 @@ Robotun sınırlarını baştan bilirsen, yanlış beklenti ile para ve zaman ha
 1. Aşamaları sırayla yap.
 2. Bir aşamanın başarı kontrolü geçmeden sonraki aşamaya geçme.
 3. Her ölçüm sonucunu not defterine yaz.
-4. Lityum pil kurallarını (AŞAMA 3) okumadan pile dokunma.
+4. Lityum pil kurallarını ([AŞAMA 3](03-guvenlik.md#1-lityum-pil-kuralları)) okumadan pile dokunma.
 5. Bir şey ısınırsa, koku verirse veya duman çıkarsa anahtarı hemen kapat.
 
 ## İşaretler
