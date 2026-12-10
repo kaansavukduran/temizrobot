@@ -4,7 +4,7 @@ Bu dosya robotun bütün bağlantılarını tablo olarak verir. Pin numaraları 
 
 Renk kuralı: kırmızı = artı, siyah = eksi (GND). Denge kabloları ince ve renklidir.
 
-Durum: "Güç" (AŞAMA 6), "Motorlar" (AŞAMA 7), "Enkoderler" (AŞAMA 8) "Mesafe sensörleri" (AŞAMA 9) "Uçurum ve tampon" (AŞAMA 10) ve "Pil ölçümü" (AŞAMA 11) bölümleri hazır. Diğer bölümler AŞAMA 12–14'te eklenir.
+Durum: "Güç" (AŞAMA 6), "Motorlar" (AŞAMA 7), "Enkoderler" (AŞAMA 8) "Mesafe sensörleri" (AŞAMA 9) "Uçurum ve tampon" (AŞAMA 10) "Pil ölçümü" (AŞAMA 11) ve "Fan ve fırça" (AŞAMA 12) bölümleri hazır. Diğer bölümler AŞAMA 13–14'te eklenir.
 
 ## Güç (AŞAMA 6)
 
@@ -152,3 +152,34 @@ Bölücü ESP32 soketinin arkasında, tek sırada durur: 33 kΩ (sol) ve 100 kΩ
 | B04 | Orta düğüm | ESP32 GPIO32 | 24–26 AWG | Açık yeşil | 11.3 |
 | B05 | 100 kΩ sağ bacağı | 470 µF artı bacağı (VBAT) | 24–26 AWG | Kırmızı | 11.3 |
 | B06 | 33 kΩ sol bacağı | ESP32 GND (B sırası) | 24–26 AWG | Siyah | 11.3 |
+
+## Fan ve fırça (AŞAMA 12)
+
+Figür: [Şekil 12.1 · 3B](../visuals/12-fan-ve-firca-3b.html). Rehber: [docs/12-fan-ve-firca.md](../docs/12-fan-ve-firca.md).
+
+İki MOSFET kanalı güç kartının arka boş bölgesinde durur (ÖNERİ). Fan kanalı solda (GPIO33), fırça kanalı sağda (GPIO5). M01–M13 her kanalda aynıdır; M13 sadece fan kanalındadır.
+
+| No | Nereden | Nereye | Kablo | Renk | Adım |
+|---|---|---|---|---|---|
+| M01 | Sinyal deliği (arka sıra) | Kapı girişi | 24–26 AWG | Sarı (fan), açık yeşil (fırça) | 12.2 |
+| M02 | 100 Ω sol bacağı | Kapı girişi | Kalaylı tel | — | 12.2 |
+| M03 | 100 Ω sağ bacağı | 10 kΩ üst bacağı | Kalaylı tel | — | 12.2 |
+| M04 | 10 kΩ üst bacağı | MOSFET G | 24–26 AWG | Sarı veya açık yeşil | 12.2 |
+| M05 | 10 kΩ alt bacağı | MOSFET S | 24–26 AWG | Siyah | 12.2 |
+| M06 | MOSFET D | 1N5819 anot | Kalaylı tel | — | 12.2 |
+| M07 | 1N5819 anot | Yük eksi deliği | Kalaylı tel | — | 12.2 |
+| M08 | 1N5819 katot (bant) | Yük artı deliği | Kalaylı tel | — | 12.2 |
+| M09 | Yük eksi deliği | Arka sıra yük eksi deliği | 18 AWG | Siyah | 12.2 |
+| M10 | Yük artı deliği | Arka sıra yük artı deliği | 18 AWG | Kırmızı | 12.2 |
+| M11 | MOSFET S | GND barası | 18 AWG | Siyah | 12.2 |
+| M12 | Yük artı deliği | VBAT barası | 18 AWG | Kırmızı | 12.2 |
+| M13 | GND kablo deliği (fan kanalı) | 10 kΩ alt bacağı | 24–26 AWG | Siyah | 12.2 |
+| M14 | ESP32 GPIO33 | Fan kanalı sinyal deliği | 24–26 AWG | Sarı | 12.3 |
+| M15 | ESP32 GPIO5 | Fırça kanalı sinyal deliği | 24–26 AWG | Açık yeşil | 12.3 |
+| M16 | ESP32 GND | Fan kanalı GND kablo deliği | 24–26 AWG | Siyah | 12.3 |
+| M17 | P17 fan kırmızı (+) | Fan kanalı arka yük artı deliği | Fan kablosu | Kırmızı | 12.3 |
+| M18 | P17 fan siyah (−) | Fan kanalı arka yük eksi deliği | Fan kablosu | Siyah | 12.3 |
+| M19 | P18 fırça motoru + ucu | Fırça kanalı arka yük artı deliği | 24–26 AWG | Kırmızı | 12.3 |
+| M20 | P18 fırça motoru − ucu | Fırça kanalı arka yük eksi deliği | 24–26 AWG | Siyah | 12.3 |
+
+Kapı devresi (B5 notu): 100 Ω seri, 10 kΩ GND'ye. Yüke ters paralel 1N5819.

@@ -65,7 +65,7 @@ export const INFO = {
   "LEHIM-12.3": { name: "Lehim noktaları 12.3", short: "Lehim 12.3", group: G3, role: "Arka sıradaki kablo delikleri ve motor uçları." },
   P17: { name: "12 V radyal fan (~97×33 mm)", short: "Radyal fan", group: G2, role: "Havayı ortasından emer, yan ağızdan üfler. Robotta toz haznesinden havayı çeker.", like: "Elektrikli süpürgenin küçük kardeşi.", without: "Robot tozu emmez, sadece süpürür.", detail: "Çoğu 12 V radyal fan fırçasızdır ve içinde sürücü devresi taşır. Bu yüzden PWM frekansı düşük tutulur (250 Hz, ÖNERİ). Üçüncü (sarı) veya dördüncü (mavi) kablo varsa boşta bırak ve yalıt (DOĞRULANMADI)." },
   P18: { name: "N20 motor 12 V ~60 rpm (fırça)", short: "Fırça motoru", group: G2, role: "Yan fırçayı yavaş döndürür.", like: "Saat mekanizması gibi yavaş ama güçlü.", without: "Köşedeki toz robotun önüne gelmez." },
-  P19: { name: "Yan fırça", short: "Yan fırça", group: G2, role: "Duvar dibindeki ve köşedeki tozu robotun önüne süpürür.", like: "Sokak süpürge aracının dönen fırçası.", without: "Robot duvar dibini temizleyemez.", detail: "Göbeği N20 miline doğrudan oturmaz (S8). AŞAMA 13'te ara parça basılır. Testte göbeği milde bantla tuttur." },
+  P19: { name: "Yan fırça", short: "Yan fırça", group: G2, role: "Duvar dibindeki ve köşedeki tozu robotun önüne süpürür.", like: "Sokak süpürge aracının dönen fırçası.", without: "Robot duvar dibini temizleyemez.", detail: "Göbeği N20 miline doğrudan oturmaz (S8). AŞAMA 13'te ara parça basılır. Bu modelde göbek ile mil arasında kısa bir ara parça durur (ÖNERİ)." },
   FSTAND: { name: "Fırça test standı (kutu)", short: "Fırça standı", group: G4, role: "Fırça motorunu yüksekte tutar. Fırça masaya değmeden döner.", like: "Bir lamba ayağı.", without: "Fırça masaya sürtünür, motor zorlanır." },
   KONTROL: { name: "Kontrol kartı (AŞAMA 7–11)", short: "Kontrol kartı", group: G4, role: "ESP32 burada. GPIO33 fan, GPIO5 fırça kapı sinyalini verir.", like: "Beyin: emri verir, işi kaslar yapar.", without: "MOSFET'ler kapı sinyali almaz. Fan ve fırça durur.", detail: "Bu aşamada kontrol kartına yeni parça eklenmez. Sadece üç kablo lehimlenir: GPIO33, GPIO5 ve GND soket pinlerinin alt ucuna." },
   BANT: { name: "Kâğıt bant (maskeleme bandı)", short: "Kâğıt bant", group: G4, role: "Fırça motorunu standa geçici tutar." },
@@ -85,7 +85,7 @@ export function buildClean(api) {
 
   // ---------- AŞAMA 6 güç kartı: hazır, rozetsiz, kabloları birleşik kodla ----------
   const rename = (code) => code.replace(/^(P28|LEHIM)-\d$/, "$1-6");
-  const papi = { ...api, onMode: null, add: (code, obj, o = {}) => (code === "MAT" ? new THREE.Group() : api.add(rename(code), obj, { ...o, glass: code === "P25" || o.glass })) };
+  const papi = { ...api, onMode: null, add: (code, obj, o = {}) => (code === "MAT" ? new THREE.Group() : api.add(rename(code), obj, { ...o, st: 6, glass: code === "P25" || o.glass })) };
   const power = buildPower(papi, { badges: false });
 
   // Daha büyük masa: fan ve fırça standı da sığar.
@@ -93,7 +93,7 @@ export function buildClean(api) {
 
   const byStep = {};
   const add = (code, obj, o = {}) => {
-    const g = api.add(code, on(obj), o);
+    const g = api.add(code, on(obj), { st: 12, ...o });
     if (o.step) (byStep[o.step] ||= []).push(g);
     return g;
   };
@@ -227,6 +227,8 @@ export function buildClean(api) {
   const brush = new THREE.Group();
   {
     brush.add(cylAlong([0, 0, 0], [0, 1, 0], 7, 4, C.brushHub, 32));
+    // Ara parça (S8, ÖNERİ): göbeği N20 miline bağlar. Mil ucuna 0,3 mm geçer.
+    brush.add(cylAlong([0, -7.1, 0], [0, 1, 0], 2.5, 11, C.brushHub, 16));
     for (let k = 0; k < 3; k++) {
       const a = (k / 3) * Math.PI * 2;
       const arm = new THREE.Group();
