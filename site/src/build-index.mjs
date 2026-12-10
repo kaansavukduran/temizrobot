@@ -37,11 +37,14 @@ const card = (s) => {
   const hasDoc = existsSync(join(ROOT, "docs", `${s.doc}.md`));
   const figs = s.figs.filter((f) => existsSync(join(ROOT, f.png)) && existsSync(join(ROOT, f.html)));
   if (!hasDoc && !figs.length) return "";
-  return `<section class="st" id="a${s.n}">
-  <h2><span>AŞAMA ${s.n}</span> ${esc(s.t)}</h2>
-  ${hasDoc ? `<p><a class="doc" href="docs/${s.doc}.html">Rehberi aç</a></p>` : ""}
-  ${figs.length ? `<div class="figs">${figs.map((f) => `<a class="fig${f.html.includes("-3b") ? " q" : ""}" href="${f.html}"><div class="im"><img loading="lazy" src="${f.png}" alt="${esc(f.cap)}"></div><span>${esc(f.cap)}</span></a>`).join("")}</div>` : ""}
-</section>`;
+  const title = hasDoc ? `<a href="docs/${s.doc}.html">${esc(s.t)}</a>` : esc(s.t);
+  return `<li class="st" id="a${s.n}">
+  <div class="no">${String(s.n).padStart(2, "0")}</div>
+  <div class="body">
+    <h2>${title}</h2>
+    ${figs.length ? `<div class="figs">${figs.map((f) => `<a class="fig${f.html.includes("-3b") ? " q" : ""}" href="${f.html}"><span class="im"><img loading="lazy" src="${f.png}" alt="${esc(f.cap)}"></span><span class="cap">${esc(f.cap)}</span></a>`).join("")}</div>` : ""}
+  </div>
+</li>`;
 };
 
 const html = `<!DOCTYPE html>
@@ -51,42 +54,59 @@ const html = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Örümcek Temizlik Robotu · Rehber</title>
 <link rel="icon" href="data:,">
+<link rel="preload" href="site/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/tema.css">
 <style>
-:root { color-scheme: light dark; --bg: #f6f5f1; --fg: #1d1f22; --mut: #5d6168; --card: #ffffff; --line: #dedbd3; --acc: #b5502c; }
-@media (prefers-color-scheme: dark) { :root { --bg: #15171a; --fg: #e8e6e1; --mut: #a2a6ad; --card: #1e2125; --line: #30343a; --acc: #e0794f; } }
 * { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); }
-main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
-h1 { font-size: 1.8rem; margin: 0 0 6px; }
-.lead { color: var(--mut); margin: 0 0 20px; max-width: 70ch; }
-.top { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
-.top a, a.doc { display: inline-block; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); text-decoration: none; }
-.top a:hover, a.doc:hover { border-color: var(--acc); }
-.st { border-top: 1px solid var(--line); padding: 18px 0 8px; }
-.st h2 { font-size: 1.2rem; margin: 0 0 8px; }
-.st h2 span { color: var(--acc); font-size: .85rem; letter-spacing: .04em; margin-right: 6px; }
-.figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 8px 0 12px; }
-.fig { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; color: var(--fg); text-decoration: none; }
-.fig:hover { border-color: var(--acc); }
-.fig .im { overflow: hidden; aspect-ratio: 16 / 10; background: #1b1d21; }
-.fig img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
-.fig.q img { object-fit: cover; object-position: 50% 0; transform: scale(1.9); transform-origin: 50% 12%; background: none; }
-.fig span { display: block; padding: 8px 10px; font-size: .9rem; color: var(--mut); }
-footer { color: var(--mut); font-size: .85rem; margin-top: 32px; }
+body { margin: 0; font: var(--fs-1)/var(--lh-body) var(--font-sans); background: var(--color-bg); color: var(--color-text); }
+a { color: inherit; }
+main { max-width: 1080px; margin: 0 auto; padding: var(--space-8) var(--space-4) var(--space-12); }
+header { border-bottom: 2px solid var(--color-line-strong); padding-bottom: var(--space-6); margin-bottom: var(--space-2); }
+h1 { font-size: var(--fs-4); line-height: var(--lh-head); font-weight: 600; margin: 0 0 var(--space-3); letter-spacing: -0.01em; }
+.lead { color: var(--color-muted); max-width: var(--measure); margin: 0 0 var(--space-6); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); }
+.btn { display: inline-block; padding: var(--space-3) var(--space-6); background: var(--color-accent); color: var(--color-accent-text); font-weight: 600; text-decoration: none; border-radius: var(--radius-2); min-height: 44px; }
+.btn:hover { filter: brightness(1.08); }
+.acts .link { color: var(--color-text); text-underline-offset: 3px; text-decoration-thickness: 1px; padding: var(--space-2) 0; }
+.acts .link:hover { color: var(--color-accent); }
+ol.stages { list-style: none; margin: 0; padding: 0; }
+.st { display: grid; grid-template-columns: 56px 1fr; gap: var(--space-4); padding: var(--space-6) 0; border-bottom: var(--line-1) solid var(--color-line); }
+.no { font: var(--fs-2)/1 var(--font-mono); color: var(--color-accent); padding-top: 4px; }
+.st h2 { font-size: var(--fs-2); line-height: var(--lh-head); font-weight: 600; margin: 0 0 var(--space-3); }
+.st h2 a { text-decoration: none; }
+.st h2 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; color: var(--color-accent); }
+.figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-4); }
+.fig { display: block; text-decoration: none; }
+.fig .im { display: block; overflow: hidden; aspect-ratio: 16 / 10; border: var(--line-1) solid var(--color-line); border-radius: var(--radius-1); background: var(--color-figure); }
+.fig img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; transition: transform var(--dur-1) var(--ease); }
+.fig.q img { object-fit: cover; object-position: 50% 0; transform: scale(2.4); transform-origin: 50% 20%; background: none; }
+.fig:hover .im { border-color: var(--color-accent); }
+.fig .cap { display: block; font-size: var(--fs-0); color: var(--color-muted); padding-top: var(--space-2); }
+.fig:hover .cap { color: var(--color-text); }
+footer { color: var(--color-muted); font-size: var(--fs-0); margin-top: var(--space-8); max-width: var(--measure); }
+footer code { font-family: var(--font-mono); }
+@media (max-width: 560px) { .st { grid-template-columns: 1fr; gap: var(--space-2); } h1 { font-size: var(--fs-3); } }
 </style>
 </head>
 <body>
 <main>
+<header>
 <h1>Örümcek Temizlik Robotu</h1>
-<p class="lead">Evde kendi temizlik robotunu yapman için adım adım rehber. Her aşamada bir rehber ve etkileşimli 3B model var. Bir resme tıkla: 3B model açılır. Modeli parmağınla veya fareyle döndür. <b>Ayır</b> düğmesi parçaları ayırır. Bir parçaya tıkla: alttaki kart ne işe yaradığını ve nasıl yapıldığını gösterir.</p>
-<nav class="top">
-  <a href="docs/00-baslamadan-once.html">Başlamadan önce</a>
-  <a href="docs/02-malzeme-listesi.html">Alışveriş listesi</a>
-  <a href="docs/03-guvenlik.html">Güvenlik</a>
-  <a href="https://github.com/kaansavukduran/temizrobot">Kaynak kod</a>
-</nav>
+<p class="lead">Evde kendi temizlik robotunu yapman için adım adım rehber. Her aşamada bir rehber ve bir 3B model var. Bir resme dokun: 3B model açılır. Modeli parmağınla döndür. <b>Ayır</b> düğmesi parçaları ayırır. Bir parçaya dokun: alttaki kart ne işe yaradığını ve nasıl yapıldığını gösterir.</p>
+<div class="acts">
+  <a class="btn" href="docs/00-baslamadan-once.html">AŞAMA 0'dan başla</a>
+  <a class="link" href="docs/02-malzeme-listesi.html">Alışveriş listesi</a>
+  <a class="link" href="docs/03-guvenlik.html">Güvenlik kuralları</a>
+  <a class="link" href="https://github.com/kaansavukduran/temizrobot">Kaynak kod</a>
+</div>
+</header>
+<ol class="stages">
 ${STAGES.map(card).filter(Boolean).join("\n")}
-<footer>Bu sayfa <code>node site/src/build-index.mjs</code> komutuyla üretilir. Elle düzenleme.</footer>
+</ol>
+<footer>
+<p>Yazı tipi: IBM Plex Sans ve IBM Plex Mono, SIL Open Font License 1.1. 3B çizim: three.js (MIT). Ayrıntı: <a href="https://github.com/kaansavukduran/temizrobot/blob/HEAD/CREDITS.md">CREDITS.md</a>.</p>
+<p>Bu sayfa <code>node site/src/build-index.mjs</code> komutuyla üretilir. Elle düzenleme.</p>
+</footer>
 </main>
 </body>
 </html>

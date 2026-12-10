@@ -1,0 +1,35 @@
+/* Örümcek Temizlik Robotu · arayüz tokenları.
+   Yön (PROPOSED, arayuz-tasarim-sorgu): teknik kullanım kılavuzu. Kâğıt zemin, siyah metin, tek vurgu (fırça kolu turuncusu).
+   Fontlar: IBM Plex Sans ve IBM Plex Mono (SIL OFL 1.1, site/fonts/OFL.txt), sitede barındırılır. Türkçe glifler latin + latin-ext dosyalarında. */
+@font-face { font-family: "Plex Sans"; src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Plex Sans"; src: url("fonts/ibm-plex-sans-latin-ext-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Plex Sans"; src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Plex Sans"; src: url("fonts/ibm-plex-sans-latin-ext-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Plex Mono"; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2212; }
+@font-face { font-family: "Plex Mono"; src: url("fonts/ibm-plex-mono-latin-ext-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF; }
+
+:root {
+  color-scheme: light dark;
+  --font-sans: "Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  /* tip ölçeği: 1.25 oran, gövde 17 px */
+  --fs-0: 0.8125rem; --fs-1: 1.0625rem; --fs-2: 1.328rem; --fs-3: 1.66rem; --fs-4: 2.075rem;
+  --lh-body: 1.6; --lh-head: 1.2; --measure: 68ch;
+  /* boşluk: 4 px ızgara */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --radius-1: 2px; --radius-2: 4px;
+  --line-1: 1px;
+  --dur-1: 120ms; --ease: cubic-bezier(.2, .7, .3, 1);
+  /* renk rolleri (açık tema). Kontrast: metin 15,8:1, ikincil 7,0:1, vurgu metin 5,0:1 (zemin üstünde) */
+  --color-bg: #f4f1ea; --color-surface: #fbfaf6; --color-text: #1b1c1e; --color-muted: #4f5359;
+  --color-line: #d6d1c4; --color-line-strong: #1b1c1e; --color-accent: #b4441c; --color-accent-text: #ffffff;
+  --color-ok: #2f6b3a; --color-warn: #8a5a00; --color-error: #a3241c; --color-figure: #1d2025;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #141518; --color-surface: #1b1d21; --color-text: #ecebe6; --color-muted: #a9adb3;
+    --color-line: #2e3238; --color-line-strong: #ecebe6; --color-accent: #e3764b; --color-accent-text: #141518;
+    --color-ok: #7cc28a; --color-warn: #e0b04f; --color-error: #f08a80; --color-figure: #1d2025;
+  }
+}
+@media (prefers-reduced-motion: reduce) { :root { --dur-1: 0ms; } }
