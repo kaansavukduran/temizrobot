@@ -47,7 +47,7 @@ Bu depo, evde kendi temizlik robotunu yapman için adım adım bir rehberdir. Re
 |---|---|---|---|
 | 0 | Depo kurulumu | klasörler, `CLAUDE.md`, `README.md` | Bitti |
 | 1 | Robotun anatomisi | `docs/01-robot-anatomisi.md`, patlatılmış figür, blok şema | Bitti |
-| 2 | Malzeme ve alet listesi (alışveriş listesi) | `hardware/bom.csv`, `docs/02-malzeme-listesi.md` | Bekliyor |
+| 2 | Malzeme ve alet listesi (alışveriş listesi) | `hardware/bom.csv`, `docs/02-malzeme-listesi.md` | Bitti |
 | 3 | Güvenlik ve çalışma alanı | `docs/03-guvenlik.md` | Bekliyor |
 | 4 | Lehim dersi (pratik) | `docs/04-lehim-dersi.md` | Bekliyor |
 | 5 | Multimetre ve ilk program | `docs/05-...`, `firmware/tests/blink` | Bekliyor |

@@ -160,6 +160,7 @@ site/              GitHub Pages
 
 - Rehber: `docs/NN-kisa-ad.md`. NN aşama numarasıdır. Türkçe karakter yerine ASCII kullan (`guc`, `ucurum`).
 - Figür: `visuals/NN-kisa-ad.html` (açık tema) ve `visuals/NN-kisa-ad-koyu.html`. Rehberdeki adım bu figüre link verir. GitHub önizlemesi için `visuals/png/NN-kisa-ad.png` ekle.
+- Malzeme listesi kaynağı: `hardware/src/bom-data.mjs`. `node hardware/src/build-bom.mjs` komutu `hardware/bom.csv` ve `docs/02-malzeme-listesi.md` dosyalarını üretir. Bu iki dosyayı elle düzenleme.
 - Figür kaynağı: `visuals/src/build-*.mjs`. Çizim kiti: `visuals/kit/` (anatomy kiti, MIT).
 - Parça adı, adet ve görev için tek kaynak: `visuals/src/parts.mjs`. Ad değişirse `node visuals/src/check-codes.mjs` çalıştır.
 - Figür bitmeden önce anatomy skill çizgi ucu denetimi (`scripts/lines.mjs`) 0 hata vermeli.
@@ -184,6 +185,8 @@ Bu maddeler Bölüm B'yi değiştirmez. İlgili aşamadan önce kullanıcıya so
 - S4 · Açılış pinleri (AŞAMA 12 ve 15). GPIO0, GPIO2 ve GPIO5 açılış ayar (strapping) pinleridir. GPIO5 üstündeki 10 kΩ GND direnci açılışı etkileyebilir. DOĞRULANMADI. Test: güç ver, kart her seferinde normal açılmalı.
 - S5 · MOSFET kapı voltajı (AŞAMA 12). IRLZ44N direnç değerleri 4 V ve 5 V kapı voltajı için verilir. ESP32 3,3 V verir. DOĞRULANMADI: fan akımında ısınmanın kabul edilebilir olması.
 - S6 · USB ve pil birlikte (AŞAMA 5–14). ÖNERİ: kod yüklerken robot anahtarını kapat. DOĞRULANMADI: DevKit kartında USB 5 V hattında koruma diyotu olup olmadığı.
+- S7 · Şarj bağlantısı (AŞAMA 6'dan önce sor). B4 şarj adaptörünün (P12) robota nasıl bağlanacağını yazmaz. Adaptörlerin çoğu 5,5×2,1 mm yuvarlak fiş ile gelir. DOĞRULANMADI.
+- S8 · Yan fırça göbeği (AŞAMA 13). Robot süpürge fırçasının göbeği N20 miline doğrudan oturmaz. ÖNERİ: AŞAMA 13'te bir ara parça bas.
 
 ## 9. Görsel kuralları
 
