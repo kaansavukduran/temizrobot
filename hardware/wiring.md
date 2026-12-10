@@ -4,7 +4,7 @@ Bu dosya robotun bütün bağlantılarını tablo olarak verir. Pin numaraları 
 
 Renk kuralı: kırmızı = artı, siyah = eksi (GND). Denge kabloları ince ve renklidir.
 
-Durum: "Güç" (AŞAMA 6), "Motorlar" (AŞAMA 7), "Enkoderler" (AŞAMA 8) ve "Mesafe sensörleri" (AŞAMA 9) bölümleri hazır. Diğer bölümler AŞAMA 10–14'te eklenir.
+Durum: "Güç" (AŞAMA 6), "Motorlar" (AŞAMA 7), "Enkoderler" (AŞAMA 8) "Mesafe sensörleri" (AŞAMA 9) ve "Uçurum ve tampon" (AŞAMA 10) bölümleri hazır. Diğer bölümler AŞAMA 11–14'te eklenir.
 
 ## Güç (AŞAMA 6)
 
@@ -113,3 +113,27 @@ Kartın ön kenarında 3 sütun × 5 satır delik. Sütun: SOL, ÖN, SAĞ. Satı
 | T16 | XSHUT, SAĞ | ESP32 GPIO4 (adres 0x32) | 24–26 AWG | Gri | 9.3 |
 
 Modülün GPIO1 deliği boş kalır.
+
+## Uçurum ve tampon (AŞAMA 10)
+
+Figür: [Şekil 10.1 · 3B](../visuals/10-ucurum-ve-tampon-3b.html). Rehber: [docs/10-ucurum-ve-tampon.md](../docs/10-ucurum-ve-tampon.md).
+
+Kartın sol ön kenarında 4 sütun × 3 satır delik. Sütun: uçurum SOL, uçurum SAĞ, tampon SOL, tampon SAĞ. Satır (kenardan içe): V (3V3), G (GND), S (sinyal). TCRT5000 3V3 ile beslenir (S1, ÖNERİ).
+
+| No | Nereden | Nereye | Kablo | Renk | Adım |
+|---|---|---|---|---|---|
+| U01 | TCRT5000 ×2 VCC | V satırı, kendi sütunu | 24–26 AWG | Turuncu | 10.1 / 10.3 |
+| U02 | TCRT5000 ×2 GND | G satırı, kendi sütunu | 24–26 AWG | Siyah | 10.1 / 10.3 |
+| U03 | TCRT5000 ×2 DO | S satırı, kendi sütunu | 24–26 AWG | Pembe | 10.1 / 10.3 |
+| U04 | Mikro switch ×2 C | G satırı, kendi sütunu | 24–26 AWG | Siyah | 10.2 / 10.3 |
+| U05 | Mikro switch ×2 NO | S satırı, kendi sütunu | 24–26 AWG | Kahverengi | 10.2 / 10.3 |
+| U06 | V satırı (2 delik) | Birbirine (alt yüz) | Kalaylı tel | — | 10.3 |
+| U07 | G satırı (4 delik) | Birbirine (alt yüz) | Kalaylı tel | — | 10.3 |
+| U08 | V satırı | ESP32 3V3 | 24–26 AWG | Turuncu | 10.3 |
+| U09 | G satırı | ESP32 GND (A sırası) | 24–26 AWG | Siyah | 10.3 |
+| U10 | S, uçurum SOL | ESP32 GPIO35 | 24–26 AWG | Pembe | 10.3 |
+| U11 | S, uçurum SAĞ | ESP32 GPIO39 (VN) | 24–26 AWG | Pembe | 10.3 |
+| U12 | S, tampon SOL | ESP32 GPIO18 | 24–26 AWG | Kahverengi | 10.3 |
+| U13 | S, tampon SAĞ | ESP32 GPIO19 | 24–26 AWG | Kahverengi | 10.3 |
+
+Switch'in NC ucu ve modülün AO pini boş kalır.

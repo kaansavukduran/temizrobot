@@ -97,3 +97,11 @@
 #define TOF_WALL_MM       80       // duvar takibinde yan sensörün hedef uzaklığı, mm
 #define TOF_XSHUT_DRIVE   0        // 0 = XSHUT pinini bırak (modüldeki direnç yükseltir). Sensör açılmazsa 1 yap. DOĞRULANMADI.
 #define I2C_FREQ_HZ       400000   // I2C saat hızı, Hz. Kablolar uzunsa 100000 yap.
+
+// Uçurum sensörleri TCRT5000 ve tampon switch'leri (AŞAMA 10).
+#define CLIFF_ACTIVE_HIGH 1        // 1 = DO pini HIGH iken uçurum (zemin yansıtmıyor). Test ters gösterirse 0 yap. DOĞRULANMADI.
+#define CLIFF_CONFIRM_MS  15       // uçurum bu süre boyunca sürerse kabul edilir, ms. Tek parazit darbesini eler.
+#define BUMPER_DEBOUNCE_MS 30      // tampon switch'i sıçrama süresi, ms. Bu süreden kısa değişim yok sayılır.
+#define CLIFF_BACKOFF_MM  60       // uçurumda robot bu kadar geri gider (AŞAMA 15), mm
+#define BUMPER_BACKOFF_MM 40       // çarpmada robot bu kadar geri gider (AŞAMA 15), mm
+

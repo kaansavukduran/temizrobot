@@ -76,7 +76,14 @@ export const STEPS9 = [
   { n: 4, name: "9.4 Adres verme", text: "Programı yükle. Seri ekran sensörleri sırayla açar: ön 0x30, sol 0x31, sağ 0x32. Tarama üç adresi gösterir." },
   { n: 5, name: "9.5 Test", text: "Beyaz kartonu sensörlerin önünde gezdir. Seri ekrandaki mm değeri karton yaklaşınca düşer." },
 ];
-export const STEPS = { 7: STEPS7, 8: STEPS8, 9: STEPS9 };
+export const STEPS10 = [
+  { n: 1, name: "10.1 Uçurum sensörleri", text: "İki TCRT5000 modülünü karton bloğa bantla. Göz ucu blok kenarından taşsın ve zemine baksın. VCC, GND, DO pinlerine kablo lehimle. Lehim noktası 1." },
+  { n: 2, name: "10.2 Tampon switch'leri", text: "İki mikro switch'i ikinci bloğa bantla. C ucuna siyah, NO ucuna kahverengi kablo lehimle. NC boş kalır. Lehim noktası 2." },
+  { n: 3, name: "10.3 Kart ve alt yüz", text: "Kabloları kartın sol ön kenarındaki 10 deliğe lehimle. Alt yüzde: VCC→3V3, GND→GND, DO→35/39, NO→18/19. Lehim noktası 3." },
+  { n: 4, name: "10.4 Eşik ayarı", text: "Modül zemin üstündeyken potansiyometreyi çevir: yeşil LED yanmalı. Siyah kâğıt altına girince LED sönmeli." },
+  { n: 5, name: "10.5 Test", text: "Siyah kâğıdı göz ucunun altına sür: UCURUM. Kalemle switch koluna bas: CARPMA." },
+];
+export const STEPS = { 7: STEPS7, 8: STEPS8, 9: STEPS9, 10: STEPS10 };
 
 const G1 = "Kontrol kartı", G2 = "Motorlar", G3 = "Kablolar ve lehim", G4 = "Tezgâh", G5 = "Sensörler";
 export const GROUPS7 = [G1, G2, G5, G3, G4];
@@ -121,6 +128,20 @@ export const INFO7 = {
   "LEHIM-9.3": { name: "Lehim noktaları 9.3", short: "Lehim 9.3", group: G3, role: "Kart ön kenarındaki 15 delik ve alt yüz köprüleri." },
   "P28-9": { name: "AŞAMA 9 kabloları", short: "Kablolar (9)", group: G3, role: "Mesafe sensörü kabloları. AŞAMA 9'da lehimlendi." },
   "LEHIM-9": { name: "AŞAMA 9 lehimleri", short: "Lehim (9)", group: G3, role: "Sensör ve kart delikleri. AŞAMA 9'da yapıldı." },
+  P07: { name: "TCRT5000 uçurum sensörü ×2", short: "TCRT5000", group: "Sensörler", role: "Zemine kızılötesi ışık tutar. Işık dönerse zemin var. Dönmezse önde uçurum (merdiven, masa kenarı) var.", like: "Karanlıkta yere tutulan el feneri: ışık yerden yansıyorsa yer oradadır.", without: "Robot merdivenden düşer.", detail: "Modülde bir göz (verici ve alıcı), bir karşılaştırıcı yonga (LM393) ve mavi potansiyometre var. Potansiyometre eşiği ayarlar. DO çıkışı dijitaldir: zemin var veya yok. Besleme 3V3 (S1, ÖNERİ). Siyah yüzey de ışığı yutar: koyu halı uçurum gibi görünebilir." },
+  P08: { name: "Kollu mikro switch ×2 (tampon)", short: "Mikro switch", group: "Sensörler", role: "Ön tampon bir engele çarpınca kolu bastırır. Switch kapanır ve ESP32 çarpmayı anlar.", like: "Kapı zili düğmesi: basınca devre kapanır.", without: "Robot cam veya ince sandalye ayağı gibi mesafe sensörünün görmediği engellere sürtünerek devam eder.", detail: "Üç ucu var: C (ortak), NO (normalde açık), NC (normalde kapalı). C GND'ye, NO GPIO18/19'a gider. NC boş kalır. Uç adları gövdede yazar (DOĞRULANMADI: üreticiye göre sıra değişir)." },
+  STUT: { name: "Karton blok: uçurum sensörleri (geçici)", short: "Uçurum bloğu", group: "Sensörler", role: "İki TCRT5000 modülünü zeminden 3 mm yukarıda tutar.", like: "Bir rafın kenarı.", without: "Göz ucu zemine değer veya çok yukarıda kalır. Ölçüm bozulur.", detail: "9 mm kalınlıkta karton veya köpük. Göz ucu bloğun ön kenarından 7 mm taşar. AŞAMA 14'te modüller gövde tabanına taşınır." },
+  BTUT: { name: "Karton blok: tampon switch'leri (geçici)", short: "Tampon bloğu", group: "Sensörler", role: "İki mikro switch'i test için sabit tutar.", like: "Masa üstü zil tablası.", without: "Switch'e basınca kayar." },
+  KAGIT: { name: "Siyah kâğıt (uçurum benzetimi)", short: "Siyah kâğıt", group: "Sensörler", role: "Işığı yutar. Göz ucunun altına girince sensör uçurum görür.", like: "Gece gökyüzü: fener ışığı geri dönmez.", without: "Testi masa kenarında yaparsın. Bu da doğru yöntemdir." },
+  KALEM: { name: "Kalem (çarpma benzetimi)", short: "Kalem", group: "Sensörler", role: "Switch koluna basar. Tamponun engele çarpmasını taklit eder." },
+  "P28-10.1": { name: "Uçurum sensörü kabloları (Adım 10.1)", short: "Uçurum kabloları", group: G3, role: "Her modülden üç kablo: turuncu VCC (3,3 V), siyah GND, pembe DO (dijital çıkış).", like: "Bir alarm kapısının hattı.", without: "ESP32 uçurumu bilemez." },
+  "P28-10.2": { name: "Tampon kabloları (Adım 10.2)", short: "Tampon kabloları", group: G3, role: "Her switch'ten iki kablo: siyah C (GND), kahverengi NO (sinyal).", like: "Zil teli.", without: "ESP32 çarpmayı bilemez." },
+  "P28-10.3": { name: "Alt yüz kabloları (Adım 10.3)", short: "Alt yüz (10)", group: G3, role: "VCC ve GND satırlarını köprüler. DO'ları GPIO35/39'a, NO'ları GPIO18/19'a bağlar." },
+  "LEHIM-10.1": { name: "Lehim noktaları 10.1", short: "Lehim 10.1", group: G3, role: "Modül pinleri: modül başına 3 nokta." },
+  "LEHIM-10.2": { name: "Lehim noktaları 10.2", short: "Lehim 10.2", group: G3, role: "Switch uçları: switch başına 2 nokta." },
+  "LEHIM-10.3": { name: "Lehim noktaları 10.3", short: "Lehim 10.3", group: G3, role: "Kart sol ön kenarındaki 10 delik ve alt yüz köprüleri." },
+  "P28-10": { name: "AŞAMA 10 kabloları", short: "Kablolar (10)", group: G3, role: "Uçurum ve tampon kabloları. AŞAMA 10'da lehimlendi." },
+  "LEHIM-10": { name: "AŞAMA 10 lehimleri", short: "Lehim (10)", group: G3, role: "Modül, switch ve kart delikleri. AŞAMA 10'da yapıldı." },
   MAT: { name: "Yanmaz silikon altlık", short: "Silikon altlık", group: G4, color: "#b9b4aa", role: "Çalışma yüzeyi (Adım 3.1)." },
 };
 
@@ -184,6 +205,30 @@ const UNDER9 = [
   ...SENS.map((s, k) => [[SCOL[k], SROW.X], ESP(s.xs), "gray"]),
 ];
 
+// AŞAMA 10: uçurum (TCRT5000 ×2) ve tampon (mikro switch ×2). Kartın sol ön kenarında 4 sütun × 3 satır delik.
+// Sütun: uçurum sol, uçurum sağ, tampon sol, tampon sağ. Satır (kenardan içe): V (3V3), G (GND), S (sinyal).
+const KCOL = [18, 18 + 2 * P, 18 + 4 * P, 18 + 6 * P];
+const KROW = { V: 3, G: 3 + P, S: 3 + 2 * P };
+const STUT = { x: -95, y: -42, w: 40, d: 32, h: 9 }; // uçurum bloğu
+const BTUT = { x: -45, y: -42, w: 52, d: 22, h: 9 }; // tampon bloğu
+const TCRT = [{ x: -86, id: "sol", pin: "35" }, { x: -66, id: "sağ", pin: "VN" }]; // modül orta çizgisi (x)
+const TC = { w: 14, y0: STUT.y - 7, y1: STUT.y + 25, z: STUT.h, t: 1.6, pinY: STUT.y + 22.5 }; // modül kartı ölçüsü (DOĞRULANMADI)
+const TPIN = ["VCC", "GND", "DO"];
+const tPin = (k, i) => [TCRT[k].x - P + i * P, TC.pinY];
+const SW = [{ x: -40, id: "sol", pin: "18" }, { x: -15, id: "sağ", pin: "19" }]; // switch gövdesinin sol ucu (x)
+const SWB = { y0: BTUT.y + 4, y1: BTUT.y + 14, z0: BTUT.h, h: 6.4, len: 20 };
+const sPin = (k, i) => [SW[k].x + 2 + i * 8, SWB.y1]; // C, NO, NC (DOĞRULANMADI)
+const UNDER10 = [
+  [[KCOL[0], KROW.V], [KCOL[1], KROW.V], "tin"],
+  ...[0, 1, 2].map((i) => [[KCOL[i], KROW.G], [KCOL[i + 1], KROW.G], "tin"]),
+  [[KCOL[0], KROW.V], ESP("3V3"), "orange"],
+  [[KCOL[0], KROW.G], ESP("GND"), "black"],
+  [[KCOL[0], KROW.S], ESP("35"), "pink"],
+  [[KCOL[1], KROW.S], ESP("VN"), "pink"],
+  [[KCOL[2], KROW.S], ESP("18"), "brown"],
+  [[KCOL[3], KROW.S], ESP("19"), "brown"],
+];
+
 // İki düzlem doğrusu kesişiyor mu (uçlar hariç)?
 function crosses(a, b, c, d) {
   const o = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
@@ -240,6 +285,8 @@ export function buildBench(api, opts = {}) {
     orange: mat(0xe07a20, { rough: 0.55 }),
     white: mat(0xeeeeea, { rough: 0.55 }),
     purple: mat(0x8e44ad, { rough: 0.55 }),
+    pink: mat(0xd85a9a, { rough: 0.55 }),
+    brown: mat(0x8b5a2b, { rough: 0.55 }),
     cyan: mat(0x1aa0b0, { rough: 0.55 }),
     gray: mat(0x9aa0a8, { rough: 0.55 }),
     sensPcb: mat(0x4b2a7a, { rough: 0.5 }),
@@ -324,14 +371,14 @@ export function buildBench(api, opts = {}) {
 
   // ---------- Alt yüz kabloları (P28-3) ----------
   {
-    const ALL = [...UNDER7.map((u) => [...u, 7]), ...(STG >= 8 ? UNDER8.map((u) => [...u, 8]) : []), ...(STG >= 9 ? UNDER9.map((u) => [...u, 9]) : [])];
+    const ALL = [...UNDER7.map((u) => [...u, 7]), ...(STG >= 8 ? UNDER8.map((u) => [...u, 8]) : []), ...(STG >= 9 ? UNDER9.map((u) => [...u, 9]) : []), ...(STG >= 10 ? UNDER10.map((u) => [...u, 10]) : [])];
     const lv = levels(ALL);
-    const G = { 7: [group(), group()], 8: [group(), group()], 9: [group(), group()] };
+    const G = { 7: [group(), group()], 8: [group(), group()], 9: [group(), group()], 10: [group(), group()] };
     ALL.forEach(([a, b, col, st], i) => {
       const [g3, g4] = G[st];
       const tin = col === "tin";
-      const z = tin ? TAIL - 0.6 : TAIL - 1.0 - lv[i] * 0.95;
-      const r = tin ? 0.35 : 0.42;
+      const z = tin ? TAIL - 0.6 : TAIL - 0.9 - lv[i] * 0.85;
+      const r = tin ? 0.35 : 0.4;
       const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
       const pts = tin
         ? [[a[0], a[1], TAIL + 0.4], [a[0], a[1], z], [b[0], b[1], z], [b[0], b[1], TAIL + 0.4]]
@@ -346,6 +393,8 @@ export function buildBench(api, opts = {}) {
     add("LEHIM-3", G[8][1], { ex: [0, 0, -30], stage: 0, step: 3, st: 8 });
     add("P28-3", G[9][0], { ex: [0, 0, -30], stage: 0, step: 3, st: 9 });
     add("LEHIM-3", G[9][1], { ex: [0, 0, -30], stage: 0, step: 3, st: 9 });
+    add("P28-3", G[10][0], { ex: [0, 0, -30], stage: 0, step: 3, st: 10 });
+    add("LEHIM-3", G[10][1], { ex: [0, 0, -30], stage: 0, step: 3, st: 10 });
   }
   // ---------- AŞAMA 8: 10 kΩ çekme dirençleri (P22) ----------
   {
@@ -399,6 +448,59 @@ export function buildBench(api, opts = {}) {
     engel = group(box(-20, -1, 0, 40, 2, 46, M.white, 0.5));
     engel.position.set(150, -55, 2);
     add("ENGEL", engel, { ex: [0, -20, 0], stage: 4, st: 9 });
+  }
+
+  // ---------- AŞAMA 10: uçurum sensörleri, tampon switch'leri ----------
+  const tcLed = [], pots = [], levers = [];
+  let kagit = null, kalem = null;
+  if (STG >= 10) {
+    add("STUT", group(box(STUT.x, STUT.y, 0, STUT.w, STUT.d, STUT.h, C.card, 0.8)), { ex: [-20, 0, 0], stage: 4, step: 1, st: 10 });
+    add("BTUT", group(box(BTUT.x, BTUT.y, 0, BTUT.w, BTUT.d, BTUT.h, C.card, 0.8)), { ex: [0, -20, 0], stage: 4, step: 2, st: 10 });
+    const tg = group();
+    TCRT.forEach((m, k) => {
+      const z1 = TC.z + TC.t;
+      tg.add(box(m.x - TC.w / 2, TC.y0, TC.z, TC.w, TC.y1 - TC.y0, TC.t, M.pcbBlue, 0.3));
+      // Göz: verici (koyu mavi) ve alıcı (siyah) yan yana, kartın altında, zemine bakar.
+      tg.add(box(m.x - 5.1, TC.y0 + 0.6, TC.z - 6.2, 10.2, 5.6, 6.2, M.black, 0.4));
+      tg.add(cylZ(m.x - 2.6, TC.y0 + 3.4, TC.z - 6.4, 1.6, 0.25, mat(0x2a3f8f, { rough: 0.2 }), 16), cylZ(m.x + 2.6, TC.y0 + 3.4, TC.z - 6.4, 1.6, 0.25, mat(0x111111, { rough: 0.2 }), 16));
+      // Potansiyometre (mavi kutu, pirinç vida), LM393 yongası, iki LED.
+      const pot = group(box(m.x - 3.25, TC.y0 + 14, z1, 6.5, 6.5, 4.5, mat(0x2a63c9, { rough: 0.5 }), 0.4));
+      const screw = new THREE.Group();
+      screw.add(cylZ(0, 0, 0, 1.8, 0.6, M.brass, 20), boxC(0, 0, 0.55, 3, 0.5, 0.3, M.black), boxC(0, 0, 0.55, 0.5, 3, 0.3, M.black));
+      screw.position.set(m.x, TC.y0 + 17.25, z1 + 4.5);
+      pot.add(screw);
+      pots.push(screw);
+      tg.add(pot, box(m.x - 2.5, TC.y0 + 22, z1, 5, 4, 1.5, M.chip));
+      tg.add(boxC(m.x + 4.5, TC.y0 + 10, z1, 1.6, 1, 0.7, mat(0xd02020, { rough: 0.4, emissive: 0x400000 })));
+      const led = boxC(m.x - 4.5, TC.y0 + 10, z1, 1.6, 1, 0.7, mat(0x20b040, { rough: 0.4, emissive: 0x000000 }));
+      tg.add(led);
+      tcLed.push(led);
+      tg.add(headerRow(tPin(k, 0)[0], TC.pinY, z1, 3, { pin: 8, down: -1.6, body: 2.5 }));
+      tg.add(label(m.id.toUpperCase(), [m.x, TC.y0 + 6.5, z1 + 0.01], 10, 3, { color: "#ffffff", size: 0.7 }));
+    });
+    add("P07", tg, { ex: [0, 0, 22], stage: 3, step: 1, st: 10 });
+    const sg = group();
+    SW.forEach((w, k) => {
+      sg.add(box(w.x, SWB.y0, SWB.z0, SWB.len, SWB.y1 - SWB.y0, SWB.h, mat(0x22252a, { rough: 0.5 }), 0.4));
+      sg.add(label(["C", "NO", "NC"].join("  "), [w.x + 10, (SWB.y0 + SWB.y1) / 2 + 2.5, SWB.z0 + SWB.h + 0.01], 14, 3, { color: "#d8d8d8", size: 0.6 }));
+      for (let i = 0; i < 3; i++) { const [px, py] = sPin(k, i); sg.add(box(px - 1.5, py, SWB.z0 + 1.7, 3, 3.5, 3, M.steel)); }
+      // Kol: sağ uçta menteşe, sol uca doğru gövdeden 3 mm uzaklaşır. Basınca gövdeye yaklaşır.
+      const lv = new THREE.Group();
+      lv.add(box(-20, -0.15, -2, 20, 0.3, 4, M.steel), cylZ(-20, -1.6, -2, 1.6, 4, M.white, 16));
+      lv.position.set(w.x + SWB.len - 1, SWB.y0 - 0.4, SWB.z0 + SWB.h / 2);
+      lv.rotation.z = -0.15;
+      sg.add(lv);
+      levers.push(lv);
+    });
+    add("P08", sg, { ex: [0, 0, 22], stage: 3, step: 2, st: 10 });
+    kagit = group(box(-15, -10, 0, 30, 20, 0.3, M.black));
+    kagit.position.set(TCRT[0].x, TC.y0 - 20, 0);
+    kagit.visible = false;
+    add("KAGIT", kagit, { ex: [0, -20, 0], stage: 4, st: 10 });
+    kalem = group(cylAlong([0, -15, 0], [0, 1, 0], 3.5, 30, mat(0xe8b923, { rough: 0.6 }), 6), rod([0, 0, 0], [0, 5, 0], 3.5, mat(0xe9cfa0, { rough: 0.7 }), 16, 0.6));
+    kalem.position.set(SW[0].x + 1, SWB.y0 - 14, SWB.z0 + SWB.h / 2);
+    kalem.visible = false;
+    add("KALEM", kalem, { ex: [0, -20, 0], stage: 4, st: 10 });
   }
 
   // ---------- Test standı, motorlar, tekerlekler ----------
@@ -476,6 +578,7 @@ export function buildBench(api, opts = {}) {
     boxCol(MX - WR, WHEEL_Y.R - 6, MZ - WR, 2 * WR, 12, 2 * WR),
     boxCol(PWR.x, PWR.y, 0, PWR.w, PWR.d, PWR.h),
     ...HDR5.map(([x, y]) => boxCol(x - 1.3, y - 1.3, BT + 2.5, 2.6, 2.6, 14)),
+    ...(STG >= 10 ? [boxCol(STUT.x, STUT.y, 0, STUT.w, STUT.d, STUT.h), boxCol(BTUT.x, BTUT.y, 0, BTUT.w, BTUT.d, BTUT.h), ...TCRT.map((m) => boxCol(m.x - TC.w / 2, TC.y0, 0, TC.w, TC.y1 - TC.y0, TC.z + TC.t + 7)), ...SW.map((w) => boxCol(w.x - 22, SWB.y0 - 4, SWB.z0, SWB.len + 22, SWB.y1 - SWB.y0 + 4, SWB.h))] : []),
     ...(STG >= 9 ? [boxCol(TUT.x, TUT.y, 0, TUT.w, TUT.d, TUT.h), ...SENS.map((s) => boxCol(s.x - SPCB.w / 2, TUT.y - SPCB.t - 1.2, SPCB.z0, SPCB.w, SPCB.t + 1.2, SPCB.h))] : []),
     ...[[3.5, 3.5], [88.5, 3.5], [3.5, 66.5], [88.5, 66.5]].map(([x, y]) => ({ type: "cylZ", c: [x, y], r: 2.6, z0: 0, z1: BT + 1 })),
   ];
@@ -518,6 +621,22 @@ export function buildBench(api, opts = {}) {
       WIRES.push({ st: 9, step: 2, sk: k, cls: cls[sig], r: 0.5, k: 1.04, a, b: [hx, hy, BT + 0.2], via: [[a[0], -35, 18], [a[0] * 0.7 + hx * 0.3, -29, 17], [mx, -18, 4 + j * 1.1], [hx + (j - 2) * 1.2, -5, 5 + j * 1.1], [hx + (j - 2) * 0.6, -1, BT + 3 + j], [hx, hy - 1.5, BT + 6]] });
     }));
   }
+  // AŞAMA 10 · Uçurum ve tampon kabloları: pin ucundan bloğun arkasına, masa üstünden kartın sol ön kenarına.
+  if (STG >= 10) {
+    const cls = { V: "orange", G: "black", S: "pink" };
+    TCRT.forEach((m, k) => ["V", "G", "S"].forEach((sig, i) => {
+      const [px, py] = tPin(k, i);
+      const a = [px, py, TC.z + TC.t + 8.4];
+      const hx = KCOL[k], hy = KROW[sig];
+      WIRES.push({ st: 10, step: 1, sk: "c" + k, cls: cls[sig], r: 0.5, k: 1.04, a, b: [hx, hy, BT + 0.2], via: [[px, py + 4, 20], [px + 4, STUT.y + STUT.d + 6, 3 + i], [-12, -14 + k * 4 + i * 1.3, 1 + i], [hx - 6 + i, -6, 3 + i], [hx + (i - 1) * 0.6, -1, BT + 3 + i], [hx, hy - 1.5, BT + 6]] });
+    }));
+    SW.forEach((w, k) => [["G", "black", 0], ["S", "brown", 1]].forEach(([sig, cl, i]) => {
+      const [px, py] = sPin(k, i);
+      const a = [px, py + 3.2, SWB.z0 + 3.2];
+      const hx = KCOL[2 + k], hy = KROW[sig];
+      WIRES.push({ st: 10, step: 2, sk: "b" + k, cls: cl, r: 0.5, k: 1.04, a, b: [hx, hy, BT + 0.2], via: [[px, py + 8, SWB.z0 + 3], [px + 4, BTUT.y + BTUT.d + 5, 2], [hx - 4 + i, -8, 2 + i], [hx + (i - 0.5) * 0.6, -1, BT + 3 + i], [hx, hy - 1.5, BT + 6]] });
+    }));
+  }
   // Elle döşenen kablo köşe yapmaz: yol Chaikin yöntemiyle yumuşatılır (uçlar sabit).
   const smooth = (route, k = 3) => {
     let pts = route.map((p) => new THREE.Vector3(...p));
@@ -547,14 +666,23 @@ export function buildBench(api, opts = {}) {
     return r;
   });
   // Sadece yan yana giden kablolar birbirine çarpar (hesap süresi kısa kalır): motor, güç ve enkoder demetleri.
-  const bundle = (r) => (r.wst === 9 ? "tof" + r.sk : r.wst === 8 ? "enc" : r.wstep === 1 ? "mot" : "pwr");
-  for (const b of ["mot", "pwr", "enc", "tof0", "tof1", "tof2"]) linkRopes(...ropes.filter((r) => bundle(r) === b));
-  for (let t = 0; t < 1.2; t += 1 / 240) for (const r of ropes) r.step(1 / 240, 16);
-  for (let k = 0; k < 200; k++) for (const r of ropes) r.relax(1);
+  const bundle = (r) => (r.wst === 10 ? "k10" : r.wst === 9 ? "tof" + r.sk : r.wst === 8 ? "enc" : r.wstep === 1 ? "mot" : "pwr");
+  for (const b of ["mot", "pwr", "enc", "tof0", "tof1", "tof2", "k10"]) linkRopes(...ropes.filter((r) => bundle(r) === b));
+  // Benzetim süresi sayfa açılış süresini belirler: yol (via) şekli zaten verir, kısa benzetim yeterlidir.
+  for (let t = 0; t < 0.7; t += 1 / 240) for (const r of ropes) r.step(1 / 240, 16);
+  for (let k = 0; k < 110; k++) for (const r of ropes) r.relax(1);
+  // Bükülmesi sınıra yakın kablolar ek dinlendirme alır (sadece onlar: açılış hızlı kalır).
+  for (let pass = 0; pass < 3; pass++) {
+    const hard = ropes.filter((r) => r.stats().maxBend > 32 || r.stats().stretch > 1.02);
+    if (!hard.length) break;
+    for (let k = 0; k < 80; k++) for (const r of hard) r.relax(1);
+  }
   for (const r of ropes) r.update();
   add("P28-1", group(...ropes.filter((r) => r.wst === 7 && r.wstep === 1).map((r) => r.mesh)), { ex: [0, 0, 60], stage: 0, step: 1 });
   add("P28-1", group(...ropes.filter((r) => r.wst === 8 && r.wstep === 1).map((r) => r.mesh)), { ex: [0, 0, 60], stage: 0, step: 1, st: 8 });
   add("P28-2", group(...ropes.filter((r) => r.wst === 9).map((r) => r.mesh)), { ex: [0, -10, 50], stage: 0, step: 2, st: 9 });
+  add("P28-1", group(...ropes.filter((r) => r.wst === 10 && r.wstep === 1).map((r) => r.mesh)), { ex: [0, 0, 50], stage: 0, step: 1, st: 10 });
+  add("P28-2", group(...ropes.filter((r) => r.wst === 10 && r.wstep === 2).map((r) => r.mesh)), { ex: [0, 0, 50], stage: 0, step: 2, st: 10 });
   // Dupont fişleri buck kablolarının ucunda (5V header'ının üstünde).
   add("P28-4", group(...ropes.filter((r) => r.wst === 7 && r.wstep === 4).map((r) => r.mesh), ...HDR5.map(([x, y]) => boxC(x, y, BT + 2.6, 2.5, 2.5, 14, C.dupont, 0.3))), { ex: [0, 0, 60], stage: 0, step: 4 });
 
@@ -585,6 +713,12 @@ export function buildBench(api, opts = {}) {
     add("LEHIM-3", group(solder(SCOL.flatMap((x) => SIG.map((sg) => [x, SROW[sg], BT - 0.2])), 0.95, 1.2), solder(SCOL.flatMap((x) => SIG.map((sg) => [x, SROW[sg], BZ - 1.1]))), badge(84, 8, BT + 0.05, 3, 9)), { ex: [0, 0, 20], stage: 0, step: 3, st: 9 });
   }
 
+  if (STG >= 10) {
+    add("LEHIM-1", group(solder(TCRT.flatMap((m, k) => [0, 1, 2].map((i) => [...tPin(k, i), TC.z + TC.t + 7.6])), 0.75, 1.1), badge(STUT.x + 5, STUT.y + STUT.d - 5, STUT.h + 0.05, 1, 10)), { ex: [0, 0, 40], stage: 0, step: 1, st: 10 });
+    add("LEHIM-2", group(...SW.flatMap((w, k) => [0, 1].map((i) => { const [px, py] = sPin(k, i); return box(px - 1.7, py + 2.2, SWB.z0 + 1.5, 3.4, 1.6, 3.4, M.solder, 0.6); })), badge(BTUT.x + BTUT.w - 5, BTUT.y + BTUT.d - 4, BTUT.h + 0.05, 2, 10)), { ex: [0, 0, 40], stage: 0, step: 2, st: 10 });
+    add("LEHIM-3", group(solder(KCOL.flatMap((x, c) => ["V", "G", "S"].filter((r) => c < 2 || r !== "V").map((r) => [x, KROW[r], BT - 0.2])), 0.95, 1.2), solder(KCOL.flatMap((x, c) => ["V", "G", "S"].filter((r) => c < 2 || r !== "V").map((r) => [x, KROW[r], BZ - 1.1]))), badge(14, 14, BT + 0.05, 3, 10)), { ex: [0, 0, 20], stage: 0, step: 3, st: 10 });
+  }
+
   // ---------- Adımlar ve test hareketi ----------
   const SEQ = [
     { t: "İleri", l: 1, r: 1 }, { t: "Dur", l: 0, r: 0 },
@@ -596,6 +730,7 @@ export function buildBench(api, opts = {}) {
   const cnt = { l: 0, r: 0 };
   const tofMm = [1200, 1200, 1200];
   let tofMsg = "";
+  let safeMsg = "";
   function setMode(i) {
     mode = (i + steps.length) % steps.length;
     const n = steps[mode].n;
@@ -611,12 +746,47 @@ export function buildBench(api, opts = {}) {
     settle(i) { setMode(i); },
     status: (st) => {
       if (STG === 7 && steps[mode].n === 5 && st.run) return `7.5 Test · ${seqNow().t}`;
+      if (STG === 10 && st.run && steps[mode].n >= 4) return `${steps[mode].name} · ${safeMsg}`;
       if (STG === 9 && st.run && steps[mode].n === 4) return `9.4 Adres verme · ${tofMsg}`;
       if (STG === 9 && st.run && steps[mode].n === 5) return `9.5 Test · ${SENS.map((s, k) => `${s.id} ${tofMm[k] >= 1200 ? "1200+" : Math.round(tofMm[k])} mm`).join(" | ")}${tofMm[1] < 150 ? " · ENGEL" : ""}`;
       if (STG === 8 && steps[mode].n >= 4 && st.run) return `${steps[mode].name} · sol ${Math.round(cnt.l)} darbe · sağ ${Math.round(cnt.r)} darbe`;
       return steps[mode].name + " · " + steps[mode].text;
     },
     tick(dt, st) {
+      if (STG === 10) {
+        const t5 = st.run && steps[mode].n === 5;
+        kagit.visible = kalem.visible = t5;
+        if (!st.run) return;
+        modeT += dt;
+        if (steps[mode].n < 4) { if (modeT > 4) { modeT = 0; setMode(mode + 1); } return; }
+        if (steps[mode].n === 4) {
+          // Vida yavaş döner. Eşik geçilince yeşil LED yanar (zemin görülüyor).
+          const a = Math.min(modeT / 5, 1);
+          for (const p of pots) p.rotation.z = -a * Math.PI * 1.5;
+          const on = a > 0.6;
+          for (const l of tcLed) l.material.emissive?.setHex(on ? 0x20c040 : 0);
+          safeMsg = on ? "yeşil LED yandı: zemin görülüyor · ucurum L:0 R:0" : "vidayı saat yönünde çevir · LED sönük";
+          if (modeT > 7) { modeT = 0; setMode(mode + 1); }
+          return;
+        }
+        // 10.5: kâğıt sol, sonra sağ gözün altına girer. Sonra kalem sol, sonra sağ switch'e basar.
+        const ph = Math.floor(modeT / 2.5) % 6;
+        const k = ph < 2 ? ph : ph < 4 ? ph - 2 : -1;
+        const cliffOn = ph < 2, swOn = ph >= 2 && ph < 4;
+        const u = (modeT % 2.5) / 2.5, slide = Math.sin(Math.min(u * 2, 1) * Math.PI / 2) * (u < 0.8 ? 1 : (1 - u) * 5);
+        kagit.position.set(TCRT[Math.max(0, cliffOn ? k : 0)].x, TC.y0 - 20 + (cliffOn ? slide * 17 : 0), 0);
+        kalem.position.set(SW[Math.max(0, swOn ? k : 0)].x + 1, SWB.y0 - 14 + (swOn ? slide * 7.5 : 0), SWB.z0 + SWB.h / 2);
+        kagit.visible = cliffOn;
+        kalem.visible = swOn;
+        const cl = [cliffOn && k === 0 && slide > 0.8, cliffOn && k === 1 && slide > 0.8];
+        const bp = [swOn && k === 0 && slide > 0.8, swOn && k === 1 && slide > 0.8];
+        tcLed.forEach((l, i) => l.material.emissive?.setHex(cl[i] ? 0 : 0x20c040));
+        levers.forEach((l, i) => { l.rotation.z = (swOn && k === i) ? -0.15 * (1 - slide) : -0.15; });
+        safeMsg = `${cl[0] ? "UCURUM sol" : cl[1] ? "UCURUM sag" : bp[0] ? "CARPMA sol" : bp[1] ? "CARPMA sag" : "zemin"} · ucurum L:${+cl[0]} R:${+cl[1]} | tampon L:${+bp[0]} R:${+bp[1]}`;
+        led.material.emissive?.setHex(cl[0] || cl[1] || bp[0] || bp[1] ? 0x2060ff : 0);
+        if (modeT > 15) { modeT = 0; setMode(0); }
+        return;
+      }
       if (STG === 9) {
         const show = st.run && steps[mode].n === 5;
         for (const c of cones) c.visible = show;

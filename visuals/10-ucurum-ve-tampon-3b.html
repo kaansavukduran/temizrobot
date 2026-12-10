@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şekil 10.1 · Uçurum sensörü ve tampon (3B)</title>
+<script type="importmap">{ "imports": { "three": "./3b/vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<noscript>Bu 3B figür JavaScript ister. Rehberdeki PNG görüntüsünü kullan.</noscript>
+<script type="module">
+import { mountViewer } from "./3b/viewer.js";
+import { benchFor } from "./3b/kontrol.js";
+const B = benchFor(10);
+const v = mountViewer({
+  fig: "Şekil 10.1 · 3B",
+  title: "Uçurum sensörü ve tampon",
+  ariaLabel: "Kontrol kartı, iki TCRT5000 uçurum sensörü, iki mikro switch ve kablolarının parçalanabilir 3B modeli",
+  info: B.INFO,
+  groups: B.GROUPS,
+  build: B.build,
+  glassLabel: "Kartı saydam yap",
+  glassTitle: "Pertinaksı saydam yap: alt yüzdeki kablolar görünür",
+  shadowSize: 300,
+  floorRadius: 900,
+  minDistance: 30,
+  maxDistance: 1200,
+  runLabel: "Adımları oynat",
+  runText: "Adımlar",
+  explodeLabel: "Parçala",
+  infoTitle: "Kontrol kartını incele",
+  infoText: "Alttaki düğmelerle 10.1–10.5 adımlarını gör. Rozetteki sayı adım numarasıdır. Bir parçaya tıkla: ne olduğu, neye benzediği ve yoksa ne olacağı görünür. <b>Kartı saydam yap</b> kartın altındaki kabloları gösterir. 10.4'te potansiyometre döner ve yeşil LED yanar. 10.5'te siyah kâğıt uçurumu, kalem çarpmayı taklit eder.",
+  readout: "P01–P08 · P22–P28 · P30",
+  extraLabel: "Adım",
+  extra: B.STEPS.map((m, i) => ({ id: "s" + m.n, label: m.name, title: m.text, pressed: i === B.STEPS.length - 1, do: (h) => { h.state.touched = true; h.setRun(false); h.model.setMode(i); } })),
+  views: {
+    genel: { label: "Genel", pos: [230, 270, -300], target: [10, 10, 5] },
+    kart: { label: "Kontrol kartı", pos: [40, 110, -90], target: [5, 15, -5] },
+    alt: { label: "Alt yüz", pos: [6, 150, 150], target: [6, 6, 25] },
+    motor: { label: "Motorlar", pos: [190, 90, -40], target: [90, 35, -55] },
+    ust: { label: "Üstten", pos: [1, 460, 0], target: [10, 0, -5] },
+    sensor: { label: "Sensörler", pos: [70, 110, 260], target: [40, 10, 90] },
+    guvenlik: { label: "Uçurum ve tampon", pos: [-60, 110, 230], target: [-80, 5, 85] },
+  },
+  explodeView: { pos: [240, 280, -290], target: [5, 35, -5] },
+  tour: [
+    { after: 1.5, do: (h) => h.setRun(true) },
+    { after: 30, do: (h) => h.setRun(false) },
+    { after: 1, do: (h) => h.setExplode(1) },
+    { after: 5, do: (h) => h.setExplode(0) },
+  ],
+  caption: 'Döndürmek için sürükle. Yakınlaşmak için fare tekerleğini veya iki parmağı kullan. Klavye: <b>E</b> parçala / birleştir, <b>C</b> renk kodu, <b>L</b> etiketler, <b>I</b> sadece seçili, <b>R</b> sıfırla, <b>Boşluk</b> adımları oynat, <b>Esc</b> seçimi kaldır. Turuncu = 3V3, siyah = GND, pembe = uçurum DO, kahverengi = tampon NO. Rozetteki sayı adım numarasıdır. Önceki aşamaların parçaları hazır görünür. Tekerlekteki beyaz işaret dönüş yönünü gösterir: üst yüz ÖN okuna gidiyorsa motor ileri döner. Pin sırası karttan karta değişir: kartın üstündeki yazıya uy. Adımlar: <a href="../docs/10-ucurum-ve-tampon.md">docs/10</a>.',
+});
+v.api.onMode = (m) => {
+  for (const btn of v.bar.querySelectorAll("[data-extra]")) btn.setAttribute("aria-pressed", String(btn.dataset.extra === m.id));
+};
+// Denetim. Bilerek iç içe: pinler sokete ve karta girer, lehim pini sarar, kablo ucu lehimin içindedir,
+// Dupont fişi pini örter, mil tekerleğe girer, bant motoru ve standı sarar.
+const codes = [...v.byCode.keys()];
+const J = codes.filter((c) => c.startsWith("LEHIM"));
+const W = codes.filter((c) => c.startsWith("P28"));
+const T = ["P01", "P02", "P03", "P06", "P07", "P08", "P22", "P23", "P24", "P25", "P26", "P27", ...W];
+const pairs = [["P01", "P26"], ["P02", "P25"], ["P26", "P25"], ["P27", "P25"], ["P24", "P25"], ["P30", "P25"], ["P04", "P03"], ["P23", "P03"], ["BANT", "P03"], ["BANT", "STAND"], ["P03", "STAND"], ["OK", "STAND"], ["GUC", "P28-7.4"], ["GUC", "P28-7"], ...[["P22","P25"],["P28-3","P22"],["P06","TUTUCU"],["P07","STUT"],["P08","BTUT"]]];
+for (const w of W) pairs.push([w, "P26"], [w, "P02"], [w, "P27"], [w, "P24"], [w, "P03"], [w, "P23"], [w, "P25"], [w, "P22"], [w, "P06"], [w, "P07"], [w, "P08"]);
+window.__audit = {
+  allow: J.flatMap((j) => T.map((t) => [j, t])).concat(pairs),
+  poses: B.STEPS.map((m, i) => ({ name: m.name, do: (h) => h.model.settle(i) })).concat([{ name: "Ayrılmış", do: (h) => { h.model.settle(B.STEPS.length - 1); h.setExplodeNow(1); } }, { name: "Birleşik", do: (h) => h.setExplodeNow(0) }]),
+};
+</script>
+</body>
+</html>

@@ -191,28 +191,54 @@ export class Rope {
     const MAXB = (22 * Math.PI) / 180;
     const minSkip = seg * 2 * Math.cos(MAXB / 2);
     const minSkip3 = seg * 3 * Math.cos(MAXB / 2) * 0.985;
+    let near = this.colliders;
     for (let it = 0; it < iters; it++) {
       for (let i = 0; i < n - 1; i++) this.link(i, i + 1, seg, 1, 0);
       for (let i = 0; i < n - 2; i++) this.link(i, i + 2, minSkip, 1, 1);
       for (let i = 0; i < n - 3; i++) this.link(i, i + 3, minSkip3, 0.6, 1);
       for (let i = 0; i < n - 2; i++) this.link(i, i + 2, seg * 2, this.stiffness * 0.08, 1);
-      // Çarpışma.
+      // Çarpışma. Hız için: sadece kablonun kutusuna yakın çarpıştırıcılar denenir (sonuç aynıdır).
+      if (it % 8 === 0) near = this.nearColliders(near);
       for (let i = 0; i < n; i++) {
         if (!w[i]) { this.contact[i] = 0; continue; }
         let hit = 0;
-        for (const c of this.colliders) hit |= pushOut(p[i], c, this.r + 0.3); // 0,3 mm pay: eğri noktalar arasında cisme değmez
+        for (const c of near) hit |= pushOut(p[i], c, this.r + 0.3); // 0,3 mm pay: eğri noktalar arasında cisme değmez
         this.contact[i] = hit ? 1 : 0;
       }
-      // Diğer kablolarla çarpışma (kablolar birbirinin içinden geçmez).
+      // Diğer kablolarla çarpışma (kablolar birbirinin içinden geçmez). Uzak noktalar karekök almadan elenir.
       for (const o of this.others) {
-        const R = this.r + o.r + 0.3;
-        for (let i = 3; i < n - 3; i++) for (let j = 3; j < o.n - 3; j++) {
-          const d = _v2.subVectors(p[i], o.p[j]);
-          const L = d.length();
-          if (L < R && L > 1e-6) { const k = ((R - L) / L) * 0.5; p[i].addScaledVector(d, k); o.p[j].addScaledVector(d, -k); }
+        const R = this.r + o.r + 0.3, R2 = R * R;
+        const op = o.p, on = o.n - 3;
+        for (let i = 3; i < n - 3; i++) {
+          const pi = p[i];
+          for (let j = 3; j < on; j++) {
+            const pj = op[j];
+            const dx = pi.x - pj.x;
+            if (dx > R || dx < -R) continue;
+            const dy = pi.y - pj.y;
+            if (dy > R || dy < -R) continue;
+            const dz = pi.z - pj.z;
+            if (dz > R || dz < -R) continue;
+            const L2 = dx * dx + dy * dy + dz * dz;
+            if (L2 >= R2 || L2 < 1e-12) continue;
+            const L = Math.sqrt(L2), k = ((R - L) / L) * 0.5;
+            pi.x += dx * k; pi.y += dy * k; pi.z += dz * k;
+            pj.x -= dx * k; pj.y -= dy * k; pj.z -= dz * k;
+          }
         }
       }
     }
+  }
+  // Kablonun kutusuna 12 mm'den yakın çarpıştırıcılar (zemin hep dahil).
+  nearColliders() {
+    let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+    for (const v of this.p) { if (v.x < x0) x0 = v.x; if (v.x > x1) x1 = v.x; if (v.y < y0) y0 = v.y; if (v.y > y1) y1 = v.y; if (v.z < z0) z0 = v.z; if (v.z > z1) z1 = v.z; }
+    const m = 12;
+    return this.colliders.filter((c) => {
+      if (c.type === "box") return !(c.max[0] < x0 - m || c.min[0] > x1 + m || c.max[1] < y0 - m || c.min[1] > y1 + m || c.max[2] < z0 - m || c.min[2] > z1 + m);
+      if (c.type === "cylZ") return !(c.c[0] + c.r < x0 - m || c.c[0] - c.r > x1 + m || c.c[1] + c.r < y0 - m || c.c[1] - c.r > y1 + m || c.z1 < z0 - m || c.z0 > z1 + m);
+      return true;
+    });
   }
   // Kabloyu uçlar arasında yeniden ser (ani konum değişiminde: önceki şekil cisimlerin arasında takılı kalmasın).
   reset(lift = 0.15) {

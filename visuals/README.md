@@ -19,6 +19,7 @@ Kısayollar: E parçala / birleştir, C renk kodu (her parça tek renk; aynı gr
 | `07-motorlar-3b.html` | Şekil 7.1 · 3B kontrol kartı: ESP32, TB6612, iki N20 motor, test standı. 5 adım; 7.5 tekerlek test sırasını oynatır. "Kartı saydam yap" alt yüz kablolarını gösterir. |
 | `08-enkoder-3b.html` | Şekil 8.1 · 3B: AŞAMA 7 kartına enkoder kabloları ve 10 kΩ çekme dirençleri. 8.4–8.5 tekerlekleri döndürür, darbe sayar. |
 | `09-mesafe-sensorleri-3b.html` | Şekil 9.1 · 3B: üç VL53L0X, karton tutucu, 15 delik ve alt yüz köprüleri. 9.4 adres verme sırası, 9.5 ölçüm konisi ve engel kartonu. |
+| `10-ucurum-ve-tampon-3b.html` | Şekil 10.1 · 3B: iki TCRT5000, iki mikro switch, karton bloklar, 10 delik. 10.4 eşik ayarı, 10.5 siyah kâğıt ve kalem testi. |
 | `3b/viewer.js` | Ortak görüntüleyici: döndürme, parçalama, seçim, liste, bakış açıları, tema. |
 | `3b/kit.js` | Model yardımcıları (kutu, silindir, kablo, etiket). |
 | `3b/robot.js`, `3b/multimetre.js`, `3b/lehim.js`, `3b/guc.js` | Modeller. Ölçüler mm. |
