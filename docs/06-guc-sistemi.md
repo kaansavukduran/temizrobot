@@ -12,7 +12,7 @@ Robotun neresindesin: güç kartı robotun "kalbi"dir. AŞAMA 7'den başlayarak 
 
 | Figür | Adres | Ne gösterir |
 |---|---|---|
-| Şekil 6.1 · 3B | [06-guc-sistemi-3b.html](../visuals/06-guc-sistemi-3b.html) (koyu tema: adrese `?tema=koyu` ekle) | Güç kartının 3B modeli. Döndür, yakınlaş, parçala. 6.1–6.5 düğmeleri her adımın kablolarını sırayla gösterir. |
+| Şekil 6.1 · 3B | [06-guc-sistemi-3b.html](../visuals/06-guc-sistemi-3b.html) | Güç kartı. Montaj sırası 6.1–6.5 adımlarıyla aynıdır. exploded-3d-q modeli. Döndür, yakınlaş, <b>Ayır</b> ile parçala. Bir parçaya tıkla: alttaki <b>Parça</b> sekmesi ne işe yaradığını, kendin yapılıp yapılamayacağını, nasıl yapılacağını veya nereden alınacağını ve nasıl bağlandığını gösterir. <b>Malzeme listesi</b> ve <b>Montaj sırası</b> sekmeleri de vardır. |
 
 ![Şekil 6.1 · Güç sistemi 3B](../visuals/png/06-guc-sistemi.png)
 
