@@ -193,6 +193,7 @@ Bu maddeler Bölüm B'yi değiştirmez. İlgili aşamadan önce kullanıcıya so
 ## 9. Görsel kuralları
 
 - `anatomy` skill ile izometrik, etkileşimli SVG üret.
+- Kullanıcı isteği (2026-12-10): her figürün ayrıca 3B sürümü olur. 3B figür döndürülür, yakınlaştırılır, parçalara ayrılır, parça parça gösterilir ve hareketli parçaları oynatılır. Araç: Three.js, `visuals/3b/`. Sayfa üretici: `node visuals/src/build-3b.mjs`. Dosya adı: `visuals/NN-kisa-ad-3b.html`.
 - Fare bir parçanın üstüne gelince parça kodu (P01 vb.), adı ve görevi görünür.
 - Güç hattı ve sinyal hattı farklı renkte çizilir. Kırmızı = artı, siyah = eksi (GND).
 - Lehim noktaları numaralıdır. Numara rehberdeki adım numarasıyla aynıdır.

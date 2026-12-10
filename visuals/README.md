@@ -2,6 +2,21 @@
 
 Bu klasör rehberin etkileşimli figürlerini tutar. Figürleri `anatomy` skill yöntemiyle üretiriz: izometrik, katı (solid) SVG çizim, HTML kart içinde.
 
+## 3B figürler
+
+3B figürler Three.js (MIT lisanslı 3B çizim kütüphanesi, `3b/vendor/three/`) ile çalışır. Okuyucu modeli fareyle döndürür, yakınlaştırır ve parçalara ayırır. Bir parçaya tıklayınca kodu, adı ve görevi görünür. "Sadece bunu göster" düğmesi parçayı tek başına gösterir. "Çalıştır" düğmesi hareketli parçaları oynatır. Koyu tema için adrese `?tema=koyu` ekle.
+
+| Dosya | İçerik |
+|---|---|
+| `01-robot-3b.html` | Şekil 1 · 3B robot. Katlar ayrılır. Çalıştırınca tekerlekler, fırça ve fan döner; robot zeminde dolaşır. |
+| `05-multimetre-3b.html` | Şekil 5.1 · 3B multimetre sahnesi. Mod düğmeleri kadranı çevirir, probları pine taşır, ekran değerini gösterir. |
+| `3b/viewer.js` | Ortak görüntüleyici: döndürme, parçalama, seçim, liste, bakış açıları, tema. |
+| `3b/kit.js` | Model yardımcıları (kutu, silindir, kablo, etiket). |
+| `3b/robot.js`, `3b/multimetre.js` | Modeller. Ölçüler mm. |
+| `3b/parts.js` | `src/parts.mjs` kopyası. Elle düzenleme. |
+
+Üretme: `node visuals/src/build-3b.mjs`. Sayfalar ES modül kullanır. Yerelde denemek için bir HTTP sunucusu aç: `python3 -m http.server` (`visuals/` içinde). Dosyaya çift tıklayınca tarayıcı modülleri yüklemez.
+
 ## Dosyalar
 
 | Dosya | İçerik |

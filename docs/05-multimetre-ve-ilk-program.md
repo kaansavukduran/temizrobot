@@ -10,6 +10,7 @@ Sonuç: kart üstündeki LED yanıp söner. Bilgisayardaki seri ekranda "ESP32 h
 
 | Figür | Açık tema | Koyu tema | Ne gösterir |
 |---|---|---|---|
+| Şekil 5.1 · 3B | [05-multimetre-3b.html](../visuals/05-multimetre-3b.html) | adrese `?tema=koyu` ekle | Aynı sahne 3B. Döndür, yakınlaş, parçala. Mod düğmeleri kadranı çevirir ve probları taşır. |
 | Şekil 5.1 · Multimetre ile ölçüm | [05-multimetre.html](../visuals/05-multimetre.html) | [koyu](../visuals/05-multimetre-koyu.html) | Multimetre, problar, USB ile beslenen ESP32 ve kablo eki. Dört mod: 5V pini, 3V3 pini, ters prob, süreklilik. |
 
 ![Şekil 5.1 · Multimetre ile ölçüm](../visuals/png/05-multimetre.png)

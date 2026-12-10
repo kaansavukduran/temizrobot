@@ -73,7 +73,7 @@ README.md            bu dosya
 CLAUDE.md            Claude Code çalışma kuralları, pin haritası
 PLAN.md              tam iş planı ve sabit kararlar
 docs/                rehber (Türkçe, adım adım)
-visuals/             etkileşimli izometrik figürler
+visuals/             etkileşimli izometrik figürler ve 3B figürler (Three.js)
 hardware/            malzeme listesi, kablo tablosu, 3B modeller, kesim şablonları
 firmware/robot/      robotun ana yazılımı
 firmware/tests/      her modül için ayrı test programı

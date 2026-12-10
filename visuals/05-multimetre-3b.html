@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şekil 5.1 · Multimetre ile ölçüm (3B)</title>
+<script type="importmap">{ "imports": { "three": "./3b/vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<noscript>Bu 3B figür JavaScript ister. Rehberdeki PNG görüntüsünü kullan.</noscript>
+<script type="module">
+import { mountViewer } from "./3b/viewer.js";
+import { buildMultimeter, INFO, GROUPS, MODES } from "./3b/multimetre.js";
+const v = mountViewer({
+  fig: "Şekil 5.1 · 3B",
+  title: "Multimetre ile ölçüm",
+  ariaLabel: "Multimetre, problar ve USB ile beslenen ESP32 kartının 3B modeli",
+  info: INFO,
+  groups: GROUPS,
+  build: buildMultimeter,
+  shadowSize: 300,
+  floorRadius: 900,
+  minDistance: 40,
+  maxDistance: 1400,
+  runLabel: "Modları gez",
+  explodeLabel: "Parçala",
+  infoTitle: "Ölçüm modunu seç",
+  infoText: "Alttaki düğmelerle modu seç: 5V pini, 3V3 pini, ters prob, süreklilik, kapalı. Kadran döner, problar yerine gider, ekran değeri gösterir. Fareyi bir parçanın üstüne getir: adı ve görevi görünür.",
+  readout: "A06 · P01",
+  extraLabel: "Ölçüm modu",
+  extra: MODES.map((m, i) => ({ id: m.id, label: m.label, title: m.text, pressed: m.id === "off", do: (h) => { h.state.touched = true; h.setRun(false); h.model.setMode(i); } })),
+  views: {
+    genel: { label: "Genel", pos: [330, 260, 200], target: [-20, 10, -5] },
+    kart: { label: "Kart", pos: [180, 120, 60], target: [60, 10, 5] },
+    olcer: { label: "Multimetre", pos: [120, 220, 30], target: [-80, 10, 0] },
+    ust: { label: "Üstten", pos: [1, 560, 0], target: [-20, 0, 0] },
+  },
+  explodeView: { pos: [360, 320, 220], target: [-20, 40, -5] },
+  tour: [
+    { after: 1.5, do: (h) => h.setRun(true) },
+    { after: 22, do: (h) => h.setRun(false) },
+  ],
+  caption: 'Döndürmek için sürükle. Yakınlaşmak için fare tekerleğini veya iki parmağı kullan. Klavye: <b>Boşluk</b> modları sırayla gezer, <b>E</b> parçala / birleştir. Ekrandaki değerler örnektir: 5V pini için 4,3–5,2 V aralığı DOĞRULANMADI. Pin yerleri kart modeline göre değişir; kart üstündeki yazıyı oku. Adımlar: <a href="../docs/05-multimetre-ve-ilk-program.md">docs/05</a>. Durağan sürüm: <a href="05-multimetre.html">Şekil 5.1 (izometrik)</a>.',
+});
+v.api.onMode = (m) => {
+  for (const b of v.bar.querySelectorAll("[data-extra]")) b.setAttribute("aria-pressed", String(b.dataset.extra === m.id));
+};
+</script>
+</body>
+</html>

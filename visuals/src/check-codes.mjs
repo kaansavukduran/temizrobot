@@ -147,6 +147,14 @@ for (const dir of ["firmware/tests", "firmware/robot/src"]) {
     for (const m of read(f).matchAll(/\b(pinMode|digitalWrite|digitalRead|analogRead|ledcAttachPin)\s*\(\s*\d+/g)) errors.push(`${f}: ${m[1]} sabit pin numarası alıyor`);
 }
 
+// 8. 3B figürlerin parça bilgisi (visuals/3b/parts.js) parts.mjs ile aynı mı?
+{
+  const txt = read("visuals/3b/parts.js");
+  const info = JSON.parse(txt.slice(txt.indexOf("{"), txt.indexOf(";\nexport const GROUPS")));
+  const want = Object.fromEntries([...PARTS, ...BODY].map((p) => [p.code, { name: p.name, short: p.short, qty: p.qty, group: p.group, role: p.role }]));
+  if (JSON.stringify(info) !== JSON.stringify(want)) errors.push("visuals/3b/parts.js eski. Çalıştır: node visuals/src/build-3b.mjs");
+}
+
 if (errors.length) {
   console.log(`HATA: ${errors.length} sorun`);
   for (const e of errors) console.log("  - " + e);

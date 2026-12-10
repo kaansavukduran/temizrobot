@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şekil 1 · Robotun anatomisi (3B)</title>
+<script type="importmap">{ "imports": { "three": "./3b/vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<noscript>Bu 3B figür JavaScript ister. Rehberdeki PNG görüntüsünü kullan.</noscript>
+<script type="module">
+import { mountViewer } from "./3b/viewer.js";
+import { buildRobot, LAYERS } from "./3b/robot.js";
+import { INFO, GROUPS } from "./3b/parts.js";
+mountViewer({
+  fig: "Şekil 1 · 3B",
+  title: "Robotun anatomisi",
+  ariaLabel: "Örümcek temizlik robotunun döndürülebilir 3B modeli",
+  info: INFO,
+  groups: GROUPS,
+  layers: LAYERS,
+  build: buildRobot,
+  shadowSize: 520,
+  explodeLabel: "Parçala",
+  runLabel: "Çalıştır",
+  runText: "Sürüş",
+  infoTitle: "Robotu incele",
+  infoText: "Fareyi bir parçanın üstüne getir: kodu, adı ve görevi görünür. Tıklayınca seçilir. <b>Parçala</b> katları ayırır. <b>Çalıştır</b> tekerlekleri, fırçayı ve fanı döndürür; robot birleşikken zeminde dolaşır.",
+  readout: "P01–P32 · G1–G6",
+  views: {
+    genel: { label: "Genel", pos: [300, 250, 370], target: [0, 40, 0] },
+    on: { label: "Önden", pos: [720, 140, 0], target: [0, 60, 0] },
+    yan: { label: "Yandan", pos: [0, 140, 720], target: [0, 60, 0] },
+    ust: { label: "Üstten", pos: [1, 820, 0], target: [0, 0, 0] },
+    alt: { label: "Alttan", pos: [380, -260, 260], target: [0, 60, 0] },
+  },
+  explodeView: { pos: [640, 560, 820], target: [0, 215, 0] },
+  tour: [
+    { after: 2.5, do: (v) => v.setExplode(1) },
+    { after: 4.5, do: (v) => v.select("P01") },
+    { after: 3.5, do: (v) => { v.select(null); v.setExplode(0); } },
+    { after: 2.5, do: (v) => v.setRun(true) },
+    { after: 9, do: (v) => v.setRun(false) },
+  ],
+  caption: 'Döndürmek için sürükle. Yakınlaşmak için fare tekerleğini veya iki parmağı kullan. Klavye: <b>E</b> parçala / birleştir, <b>Boşluk</b> çalıştır, <b>Esc</b> seçimi kaldır. Bir parçaya çift tıklarsan kamera ona yaklaşır. Ölçüler PLAN.md B1 ve B2 ile uyumludur. Yerleşim AŞAMA 13\'e kadar ÖNERİ niteliğindedir. Renkler gerçek parçaların genel görünüşüdür; satın aldığın parçanın rengi farklı olabilir. Durağan sürüm: <a href="01-robot-anatomisi.html">Şekil 1 (izometrik)</a>.',
+});
+</script>
+</body>
+</html>
