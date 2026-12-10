@@ -6,11 +6,11 @@ Lehim, iki metal parçayı erimiş bir alaşımla birleştirme işidir. Alaşım
 
 ## Figürler
 
-| Figür | Açık tema | Koyu tema | Ne gösterir |
-|---|---|---|---|
-| Şekil 4.1 · Lehim noktası | [04-lehim-noktasi.html](../visuals/04-lehim-noktasi.html) | [koyu](../visuals/04-lehim-noktasi-koyu.html) | Havya ucu, ped, pin ve lehim teli. Doğru açı ve sıra, 8 adımlık animasyon. |
-| Şekil 4.2 · İyi ve kötü lehim | [04-lehim-kalite.html](../visuals/04-lehim-kalite.html) | [koyu](../visuals/04-lehim-kalite-koyu.html) | İyi lehim, soğuk lehim, fazla lehim, köprü ve az lehim yan yana. |
-| Şekil 4.3 · Kablo ekleme | [04-kablo-ekleme.html](../visuals/04-kablo-ekleme.html) | [koyu](../visuals/04-kablo-ekleme-koyu.html) | İki kabloyu uç uca ekleme ve daralan makaronla kapatma. |
+| Figür | Açık tema | Koyu tema | 3B | Ne gösterir |
+|---|---|---|---|---|
+| Şekil 4.1 · Lehim noktası | [04-lehim-noktasi.html](../visuals/04-lehim-noktasi.html) | [koyu](../visuals/04-lehim-noktasi-koyu.html) | [3B](../visuals/04-lehim-noktasi-3b.html) | Havya ucu, ped, pin ve lehim teli. Doğru açı ve sıra, 8 adımlık animasyon. |
+| Şekil 4.2 · İyi ve kötü lehim | [04-lehim-kalite.html](../visuals/04-lehim-kalite.html) | [koyu](../visuals/04-lehim-kalite-koyu.html) | [3B](../visuals/04-lehim-kalite-3b.html) | İyi lehim, soğuk lehim, fazla lehim, köprü ve az lehim yan yana. |
+| Şekil 4.3 · Kablo ekleme | [04-kablo-ekleme.html](../visuals/04-kablo-ekleme.html) | [koyu](../visuals/04-kablo-ekleme-koyu.html) | [3B](../visuals/04-kablo-ekleme-3b.html) | İki kabloyu uç uca ekleme ve daralan makaronla kapatma. |
 
 ![Şekil 4.1 · Lehim noktası](../visuals/png/04-lehim-noktasi.png)
 

@@ -124,6 +124,145 @@ window.__audit = {
 };
 `,
   },
+  {
+    file: "04-lehim-noktasi-3b.html",
+    title: "Şekil 4.1 · Lehim noktası (3B)",
+    module: `
+import { mountViewer } from "./3b/viewer.js";
+import { buildJoint, JOINT_INFO, JOINT_GROUPS, JOINT_PHASES } from "./3b/lehim.js";
+const v = mountViewer({
+  fig: "Şekil 4.1 · 3B",
+  title: "Lehim noktası: açı ve sıra",
+  ariaLabel: "Havya, lehim teli, bakır ped ve header pininin döndürülebilir 3B modeli",
+  info: JOINT_INFO,
+  groups: JOINT_GROUPS,
+  build: buildJoint,
+  shadowSize: 140,
+  floorRadius: 400,
+  minDistance: 8,
+  maxDistance: 400,
+  runLabel: "Adımları oynat",
+  explodeLabel: "Parçala",
+  infoTitle: "Adımı seç",
+  infoText: "Alttaki düğmelerle 8 adımı tek tek gör. <b>Adımları oynat</b> hepsini sırayla gösterir. Havya arkadan 45° ile gelir, lehim teli karşı taraftan pede ve pine değer. Lehim teli fizik kablosudur: sarkar, karta ve pinlere girmez.",
+  readout: "A01 · A02 · P25 · P27",
+  extraLabel: "Adım",
+  extra: JOINT_PHASES.map((m, i) => ({ id: m.id, label: (i + 1) + " " + m.name, title: m.text, pressed: i === 0, do: (h) => { h.state.touched = true; h.setRun(false); h.model.setMode(i); } })),
+  views: {
+    genel: { label: "Genel", pos: [70, 55, 60], target: [0, 16, 0] },
+    yakin: { label: "Yakın", pos: [18, 24, 12], target: [0, 16, 0] },
+    yan: { label: "Yandan", pos: [0, 22, 60], target: [0, 18, 0] },
+    ust: { label: "Üstten", pos: [1, 120, 0], target: [0, 15, 0] },
+  },
+  explodeView: { pos: [110, 80, 90], target: [0, 18, 0] },
+  tour: [
+    { after: 1.5, do: (h) => h.setRun(true) },
+    { after: 22, do: (h) => h.setRun(false) },
+  ],
+  caption: 'Döndürmek için sürükle. Yakınlaşmak için fare tekerleğini veya iki parmağı kullan. Klavye: <b>Boşluk</b> adımları oynatır, <b>E</b> parçala / birleştir. Ölçek: delikler arası 2,54 mm. Havya yatayla yaklaşık 45° açı yapar. Toplam temas süresi 2–4 saniyedir. Süreler ÖNERİ niteliğindedir. Adımlar: <a href="../docs/04-lehim-dersi.md">docs/04</a>. Durağan sürüm: <a href="04-lehim-noktasi.html">Şekil 4.1 (izometrik)</a>.',
+});
+v.api.onMode = (m) => {
+  for (const b of v.bar.querySelectorAll("[data-extra]")) b.setAttribute("aria-pressed", String(b.dataset.extra === m.id));
+};
+// Denetim: pinler kart deliklerinden geçer, lehim pini ıslatır; 5–6. adımda havya ucu ve tel erimiş lehimin içindedir.
+window.__audit = {
+  allow: [["P27", "P25"], ["P27", "P25-ped"], ["LEHIM", "P27"], ["LEHIM", "A01"], ["LEHIM", "A02"], ["LEHIM", "P25-ped"], ["LEHIM", "P25"]],
+  poses: JOINT_PHASES.map((m, i) => ({ name: m.name, do: (h) => h.model.settle(i) })),
+};
+`,
+  },
+  {
+    file: "04-lehim-kalite-3b.html",
+    title: "Şekil 4.2 · İyi ve kötü lehim (3B)",
+    module: `
+import { mountViewer } from "./3b/viewer.js";
+import { buildQuality, QUALITY_INFO, QUALITY_GROUPS, QUALITY_MODES } from "./3b/lehim.js";
+mountViewer({
+  fig: "Şekil 4.2 · 3B",
+  title: "İyi lehim ve kötü lehim",
+  ariaLabel: "Beş lehim türünün yan yana döndürülebilir 3B modeli",
+  info: QUALITY_INFO,
+  groups: QUALITY_GROUPS,
+  build: buildQuality,
+  shadowSize: 120,
+  floorRadius: 400,
+  minDistance: 8,
+  maxDistance: 300,
+  runLabel: "Döndür",
+  runText: "Tabla",
+  explodeLabel: "Parçala",
+  infoTitle: "Lehim türünü incele",
+  infoText: "Bir lehim türünün üstüne gel veya alttaki düğmeye bas: adı, nedeni ve düzeltme yolu görünür. Yakından bak: iyi lehim parlak bir koni, soğuk lehim mat ve pürüzlüdür.",
+  readout: "P25 · P27",
+  extraLabel: "Lehim",
+  extra: QUALITY_MODES.map((m) => ({ id: m.id, label: m.name, title: m.label, do: (h) => { h.state.touched = true; h.select(m.id); } })),
+  views: {
+    genel: { label: "Genel", pos: [34, 30, 24], target: [0, 16, 0] },
+    yakin: { label: "Yakın", pos: [14, 21, 0], target: [0, 16, 0] },
+    yan: { label: "Yandan", pos: [30, 17, 0], target: [0, 16.5, 0] },
+    ust: { label: "Üstten", pos: [1, 60, 0], target: [0, 15, 0] },
+  },
+  explodeView: { pos: [60, 50, 45], target: [0, 16, 0] },
+  tour: [
+    { after: 2, do: (h) => h.select("J-iyi") },
+    { after: 3, do: (h) => h.select("J-soguk") },
+    { after: 3, do: (h) => h.select("J-fazla") },
+    { after: 3, do: (h) => h.select("J-kopru") },
+    { after: 3, do: (h) => h.select("J-az") },
+    { after: 3, do: (h) => h.select(null) },
+  ],
+  caption: 'Soldan sağa: iyi lehim, soğuk lehim, fazla lehim, lehim köprüsü (iki pin), az lehim. Ölçek: delikler arası 2,54 mm. Döndürmek için sürükle. <b>Döndür</b> kartı yavaşça çevirir. Adımlar: <a href="../docs/04-lehim-dersi.md">docs/04</a>. Durağan sürüm: <a href="04-lehim-kalite.html">Şekil 4.2 (izometrik)</a>.',
+});
+window.__audit = { allow: ["J-iyi", "J-soguk", "J-fazla", "J-kopru", "J-az"].flatMap((j) => [[j, "P27"], [j, "P25"]]).concat([["P27", "P25"]]) };
+`,
+  },
+  {
+    file: "04-kablo-ekleme-3b.html",
+    title: "Şekil 4.3 · Kablo ekleme (3B)",
+    module: `
+import { mountViewer } from "./3b/viewer.js";
+import { buildSplice, SPLICE_INFO, SPLICE_GROUPS, SPLICE_PHASES } from "./3b/lehim.js";
+const v = mountViewer({
+  fig: "Şekil 4.3 · 3B",
+  title: "Kablo ekleme ve makaron",
+  ariaLabel: "İki kablonun lehimle eklenmesi ve daralan makaron ile kapatılmasının 3B modeli",
+  info: SPLICE_INFO,
+  groups: SPLICE_GROUPS,
+  build: buildSplice,
+  shadowSize: 260,
+  floorRadius: 600,
+  minDistance: 8,
+  maxDistance: 600,
+  runLabel: "Adımları oynat",
+  explodeLabel: "Parçala",
+  infoTitle: "Adımı seç",
+  infoText: "Alttaki düğmelerle 8 adımı tek tek gör. Kablolar fizik kablosudur: yerçekimiyle masaya yatar, takoz kanalından geçer, makaronun içinden geçer ve birbirine girmez.",
+  readout: "P28 · P29 · A01 · A08",
+  extraLabel: "Adım",
+  extra: SPLICE_PHASES.map((m, i) => ({ id: m.id, label: (i + 1) + " " + m.name, title: m.text, pressed: i === 0, do: (h) => { h.state.touched = true; h.setRun(false); h.model.setMode(i); } })),
+  views: {
+    genel: { label: "Genel", pos: [110, 90, 110], target: [0, 5, 0] },
+    yakin: { label: "Yakın", pos: [26, 16, -22], target: [0, 2, 0] },
+    yan: { label: "Yandan", pos: [0, 30, 120], target: [0, 4, 0] },
+    ust: { label: "Üstten", pos: [1, 220, 0], target: [0, 0, 0] },
+  },
+  explodeView: { pos: [150, 130, 150], target: [0, 12, 0] },
+  tour: [
+    { after: 1.5, do: (h) => h.setRun(true) },
+    { after: 24, do: (h) => h.setRun(false) },
+  ],
+  caption: 'Döndürmek için sürükle. Yakınlaşmak için fare tekerleğini veya iki parmağı kullan. Klavye: <b>Boşluk</b> adımları oynatır, <b>E</b> parçala / birleştir. Ölçü: soyma boyu 7 mm, makaron boyu 20 mm. Makaron 2:1 daralır: çapı en çok yarıya iner. Kabloya oturunca durur; burada 4,2 mm\\'den yaklaşık 2,9 mm\\'ye iner. Ölçüler ÖNERİ niteliğindedir. Adımlar: <a href="../docs/04-lehim-dersi.md">docs/04</a>. Durağan sürüm: <a href="04-kablo-ekleme.html">Şekil 4.3 (izometrik)</a>.',
+});
+v.api.onMode = (m) => {
+  for (const b of v.bar.querySelectorAll("[data-extra]")) b.setAttribute("aria-pressed", String(b.dataset.extra === m.id));
+};
+// Denetim: lehim bakır telleri sarar; iki bakır uç birbirine değer; soyulan kılıf soyulmadan önce bakırın üstündedir.
+window.__audit = {
+  allow: [["LEHIM", "P28-A"], ["LEHIM", "P28-B"], ["P28-A", "P28-B"], ["YALITIM", "P28-A"], ["YALITIM", "P28-B"]],
+  poses: SPLICE_PHASES.map((m, i) => ({ name: m.name, do: (h) => h.model.settle(i) })),
+};
+`,
+  },
 ];
 
 for (const p of PAGES) {

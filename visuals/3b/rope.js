@@ -12,6 +12,7 @@ const G = -9810; // mm/s²
 // cylZ:    { c:[x,y], r, z0, z1, holes:[{c:[x,y], r}] }  (delikli disk: delik içindeki nokta serbest)
 // capsule: { a:[x,y,z], b:[x,y,z], r, floor? }  (a ve b canlı Vector3 da olabilir; floor: kapsül masada yatabilir)
 // floor:   { z }
+// pipeX:   { x0, x1, c:[y,z], ri }  (yatay boru içi: kablo borunun içinde kalır)
 function pushOut(p, c, r) {
   if (c.type === "floor") {
     if (p.z < c.z + r) { p.z = c.z + r; return 1; }
@@ -69,6 +70,17 @@ function pushOut(p, c, r) {
     } else if (up <= down) p.z = c.z1 + r;
     else p.z = c.z0 - r;
     return 4;
+  }
+  if (c.type === "pipeX") {
+    // Yatay borunun (makaron) içi: nokta x aralığındaysa boru ekseninden en çok (ri − kablo yarıçapı) uzakta kalır.
+    if (p.x < c.x0 || p.x > c.x1) return 0;
+    const rr = c.ri - (r - 0.3);
+    const dy = p.y - c.c[0], dz = p.z - c.c[1];
+    const d = Math.hypot(dy, dz);
+    if (d <= rr) return 0;
+    const k = Math.max(0, rr) / d;
+    p.y = c.c[0] + dy * k; p.z = c.c[1] + dz * k;
+    return 6;
   }
   if (c.type === "capsule") {
     const a = c.a.isVector3 ? c.a : new THREE.Vector3(...c.a);
@@ -204,6 +216,19 @@ export class Rope {
         }
       }
     }
+  }
+  // Kabloyu uçlar arasında yeniden ser (ani konum değişiminde: önceki şekil cisimlerin arasında takılı kalmasın).
+  reset(lift = 0.15) {
+    const A = this.A, B = this.B, n = this.n;
+    for (let i = 0; i < n; i++) {
+      const t = i / (n - 1);
+      const v = A.clone().lerp(B, t);
+      v.z += Math.sin(t * Math.PI) * Math.min(40, this.len * lift);
+      this.p[i].copy(v);
+      this.q[i].copy(v);
+    }
+    this.pin();
+    return this;
   }
   // Kablo dengeye gelene kadar benzet (yapım anında).
   settle(seconds = 3, dt = 1 / 240) {

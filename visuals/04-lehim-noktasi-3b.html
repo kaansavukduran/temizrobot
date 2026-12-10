@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şekil 4.1 · Lehim noktası (3B)</title>
+<script type="importmap">{ "imports": { "three": "./3b/vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<noscript>Bu 3B figür JavaScript ister. Rehberdeki PNG görüntüsünü kullan.</noscript>
+<script type="module">
+import { mountViewer } from "./3b/viewer.js";
+import { buildJoint, JOINT_INFO, JOINT_GROUPS, JOINT_PHASES } from "./3b/lehim.js";
+const v = mountViewer({
+  fig: "Şekil 4.1 · 3B",
+  title: "Lehim noktası: açı ve sıra",
+  ariaLabel: "Havya, lehim teli, bakır ped ve header pininin döndürülebilir 3B modeli",
+  info: JOINT_INFO,
+  groups: JOINT_GROUPS,
+  build: buildJoint,
+  shadowSize: 140,
+  floorRadius: 400,
+  minDistance: 8,
+  maxDistance: 400,
+  runLabel: "Adımları oynat",
+  explodeLabel: "Parçala",
+  infoTitle: "Adımı seç",
+  infoText: "Alttaki düğmelerle 8 adımı tek tek gör. <b>Adımları oynat</b> hepsini sırayla gösterir. Havya arkadan 45° ile gelir, lehim teli karşı taraftan pede ve pine değer. Lehim teli fizik kablosudur: sarkar, karta ve pinlere girmez.",
+  readout: "A01 · A02 · P25 · P27",
+  extraLabel: "Adım",
+  extra: JOINT_PHASES.map((m, i) => ({ id: m.id, label: (i + 1) + " " + m.name, title: m.text, pressed: i === 0, do: (h) => { h.state.touched = true; h.setRun(false); h.model.setMode(i); } })),
+  views: {
+    genel: { label: "Genel", pos: [70, 55, 60], target: [0, 16, 0] },
+    yakin: { label: "Yakın", pos: [18, 24, 12], target: [0, 16, 0] },
+    yan: { label: "Yandan", pos: [0, 22, 60], target: [0, 18, 0] },
+    ust: { label: "Üstten", pos: [1, 120, 0], target: [0, 15, 0] },
+  },
+  explodeView: { pos: [110, 80, 90], target: [0, 18, 0] },
+  tour: [
+    { after: 1.5, do: (h) => h.setRun(true) },
+    { after: 22, do: (h) => h.setRun(false) },
+  ],
+  caption: 'Döndürmek için sürükle. Yakınlaşmak için fare tekerleğini veya iki parmağı kullan. Klavye: <b>Boşluk</b> adımları oynatır, <b>E</b> parçala / birleştir. Ölçek: delikler arası 2,54 mm. Havya yatayla yaklaşık 45° açı yapar. Toplam temas süresi 2–4 saniyedir. Süreler ÖNERİ niteliğindedir. Adımlar: <a href="../docs/04-lehim-dersi.md">docs/04</a>. Durağan sürüm: <a href="04-lehim-noktasi.html">Şekil 4.1 (izometrik)</a>.',
+});
+v.api.onMode = (m) => {
+  for (const b of v.bar.querySelectorAll("[data-extra]")) b.setAttribute("aria-pressed", String(b.dataset.extra === m.id));
+};
+// Denetim: pinler kart deliklerinden geçer, lehim pini ıslatır; 5–6. adımda havya ucu ve tel erimiş lehimin içindedir.
+window.__audit = {
+  allow: [["P27", "P25"], ["P27", "P25-ped"], ["LEHIM", "P27"], ["LEHIM", "A01"], ["LEHIM", "A02"], ["LEHIM", "P25-ped"], ["LEHIM", "P25"]],
+  poses: JOINT_PHASES.map((m, i) => ({ name: m.name, do: (h) => h.model.settle(i) })),
+};
+</script>
+</body>
+</html>

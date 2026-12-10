@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şekil 4.3 · Kablo ekleme (3B)</title>
+<script type="importmap">{ "imports": { "three": "./3b/vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<noscript>Bu 3B figür JavaScript ister. Rehberdeki PNG görüntüsünü kullan.</noscript>
+<script type="module">
+import { mountViewer } from "./3b/viewer.js";
+import { buildSplice, SPLICE_INFO, SPLICE_GROUPS, SPLICE_PHASES } from "./3b/lehim.js";
+const v = mountViewer({
+  fig: "Şekil 4.3 · 3B",
+  title: "Kablo ekleme ve makaron",
+  ariaLabel: "İki kablonun lehimle eklenmesi ve daralan makaron ile kapatılmasının 3B modeli",
+  info: SPLICE_INFO,
+  groups: SPLICE_GROUPS,
+  build: buildSplice,
+  shadowSize: 260,
+  floorRadius: 600,
+  minDistance: 8,
+  maxDistance: 600,
+  runLabel: "Adımları oynat",
+  explodeLabel: "Parçala",
+  infoTitle: "Adımı seç",
+  infoText: "Alttaki düğmelerle 8 adımı tek tek gör. Kablolar fizik kablosudur: yerçekimiyle masaya yatar, takoz kanalından geçer, makaronun içinden geçer ve birbirine girmez.",
+  readout: "P28 · P29 · A01 · A08",
+  extraLabel: "Adım",
+  extra: SPLICE_PHASES.map((m, i) => ({ id: m.id, label: (i + 1) + " " + m.name, title: m.text, pressed: i === 0, do: (h) => { h.state.touched = true; h.setRun(false); h.model.setMode(i); } })),
+  views: {
+    genel: { label: "Genel", pos: [110, 90, 110], target: [0, 5, 0] },
+    yakin: { label: "Yakın", pos: [26, 16, -22], target: [0, 2, 0] },
+    yan: { label: "Yandan", pos: [0, 30, 120], target: [0, 4, 0] },
+    ust: { label: "Üstten", pos: [1, 220, 0], target: [0, 0, 0] },
+  },
+  explodeView: { pos: [150, 130, 150], target: [0, 12, 0] },
+  tour: [
+    { after: 1.5, do: (h) => h.setRun(true) },
+    { after: 24, do: (h) => h.setRun(false) },
+  ],
+  caption: 'Döndürmek için sürükle. Yakınlaşmak için fare tekerleğini veya iki parmağı kullan. Klavye: <b>Boşluk</b> adımları oynatır, <b>E</b> parçala / birleştir. Ölçü: soyma boyu 7 mm, makaron boyu 20 mm. Makaron 2:1 daralır: çapı en çok yarıya iner. Kabloya oturunca durur; burada 4,2 mm\'den yaklaşık 2,9 mm\'ye iner. Ölçüler ÖNERİ niteliğindedir. Adımlar: <a href="../docs/04-lehim-dersi.md">docs/04</a>. Durağan sürüm: <a href="04-kablo-ekleme.html">Şekil 4.3 (izometrik)</a>.',
+});
+v.api.onMode = (m) => {
+  for (const b of v.bar.querySelectorAll("[data-extra]")) b.setAttribute("aria-pressed", String(b.dataset.extra === m.id));
+};
+// Denetim: lehim bakır telleri sarar; iki bakır uç birbirine değer; soyulan kılıf soyulmadan önce bakırın üstündedir.
+window.__audit = {
+  allow: [["LEHIM", "P28-A"], ["LEHIM", "P28-B"], ["P28-A", "P28-B"], ["YALITIM", "P28-A"], ["YALITIM", "P28-B"]],
+  poses: SPLICE_PHASES.map((m, i) => ({ name: m.name, do: (h) => h.model.settle(i) })),
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şekil 4.2 · İyi ve kötü lehim (3B)</title>
+<script type="importmap">{ "imports": { "three": "./3b/vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<noscript>Bu 3B figür JavaScript ister. Rehberdeki PNG görüntüsünü kullan.</noscript>
+<script type="module">
+import { mountViewer } from "./3b/viewer.js";
+import { buildQuality, QUALITY_INFO, QUALITY_GROUPS, QUALITY_MODES } from "./3b/lehim.js";
+mountViewer({
+  fig: "Şekil 4.2 · 3B",
+  title: "İyi lehim ve kötü lehim",
+  ariaLabel: "Beş lehim türünün yan yana döndürülebilir 3B modeli",
+  info: QUALITY_INFO,
+  groups: QUALITY_GROUPS,
+  build: buildQuality,
+  shadowSize: 120,
+  floorRadius: 400,
+  minDistance: 8,
+  maxDistance: 300,
+  runLabel: "Döndür",
+  runText: "Tabla",
+  explodeLabel: "Parçala",
+  infoTitle: "Lehim türünü incele",
+  infoText: "Bir lehim türünün üstüne gel veya alttaki düğmeye bas: adı, nedeni ve düzeltme yolu görünür. Yakından bak: iyi lehim parlak bir koni, soğuk lehim mat ve pürüzlüdür.",
+  readout: "P25 · P27",
+  extraLabel: "Lehim",
+  extra: QUALITY_MODES.map((m) => ({ id: m.id, label: m.name, title: m.label, do: (h) => { h.state.touched = true; h.select(m.id); } })),
+  views: {
+    genel: { label: "Genel", pos: [34, 30, 24], target: [0, 16, 0] },
+    yakin: { label: "Yakın", pos: [14, 21, 0], target: [0, 16, 0] },
+    yan: { label: "Yandan", pos: [30, 17, 0], target: [0, 16.5, 0] },
+    ust: { label: "Üstten", pos: [1, 60, 0], target: [0, 15, 0] },
+  },
+  explodeView: { pos: [60, 50, 45], target: [0, 16, 0] },
+  tour: [
+    { after: 2, do: (h) => h.select("J-iyi") },
+    { after: 3, do: (h) => h.select("J-soguk") },
+    { after: 3, do: (h) => h.select("J-fazla") },
+    { after: 3, do: (h) => h.select("J-kopru") },
+    { after: 3, do: (h) => h.select("J-az") },
+    { after: 3, do: (h) => h.select(null) },
+  ],
+  caption: 'Soldan sağa: iyi lehim, soğuk lehim, fazla lehim, lehim köprüsü (iki pin), az lehim. Ölçek: delikler arası 2,54 mm. Döndürmek için sürükle. <b>Döndür</b> kartı yavaşça çevirir. Adımlar: <a href="../docs/04-lehim-dersi.md">docs/04</a>. Durağan sürüm: <a href="04-lehim-kalite.html">Şekil 4.2 (izometrik)</a>.',
+});
+window.__audit = { allow: ["J-iyi", "J-soguk", "J-fazla", "J-kopru", "J-az"].flatMap((j) => [[j, "P27"], [j, "P25"]]).concat([["P27", "P25"]]) };
+</script>
+</body>
+</html>

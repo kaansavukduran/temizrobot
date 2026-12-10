@@ -9,10 +9,13 @@ Bu klasör rehberin etkileşimli figürlerini tutar. Figürleri `anatomy` skill 
 | Dosya | İçerik |
 |---|---|
 | `01-robot-3b.html` | Şekil 1 · 3B robot. Katlar ayrılır. Çalıştırınca tekerlekler, fırça ve fan döner; robot zeminde dolaşır. |
+| `04-lehim-noktasi-3b.html` | Şekil 4.1 · 3B lehim noktası. 8 adım: havya, lehim teli, ped ve pin. Lehim teli fizik kablosudur. |
+| `04-lehim-kalite-3b.html` | Şekil 4.2 · 3B iyi ve kötü lehim. Beş lehim türü; düğme veya fare ile nedeni ve düzeltmesi görünür. |
+| `04-kablo-ekleme-3b.html` | Şekil 4.3 · 3B kablo ekleme. 8 adım: soy, makaronu geçir, lehimle, makaronu kaydır ve daralt. Kablolar fizik kablosudur. |
 | `05-multimetre-3b.html` | Şekil 5.1 · 3B multimetre sahnesi. Mod düğmeleri kadranı çevirir, probları pine taşır, ekran değerini gösterir. |
 | `3b/viewer.js` | Ortak görüntüleyici: döndürme, parçalama, seçim, liste, bakış açıları, tema. |
 | `3b/kit.js` | Model yardımcıları (kutu, silindir, kablo, etiket). |
-| `3b/robot.js`, `3b/multimetre.js` | Modeller. Ölçüler mm. |
+| `3b/robot.js`, `3b/multimetre.js`, `3b/lehim.js` | Modeller. Ölçüler mm. |
 | `3b/parts.js` | `src/parts.mjs` kopyası. Elle düzenleme. |
 | `3b/rope.js` | Fizik kablosu (Verlet ip modeli): sabit boy, yerçekimi, bükülme sınırı (komşu parçalar arası en çok 22°), sürtünme. Kablo cisimlerin ve diğer kabloların içinden geçmez. |
 | `3b/audit.js` | İç içe geçme denetimi: bir parçanın yüzey noktası başka bir parçanın kapalı hacmine girerse raporlar. |

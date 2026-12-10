@@ -13,6 +13,8 @@ export function auditScene(v, o = {}) {
   v.scene.updateMatrixWorld(true);
   v.scene.traverse((m) => {
     if (!m.isMesh || !m.userData.part) return;
+    // Çoğaltılmış küçük parçalar (InstancedMesh: kart pedleri) denetlenmez: örnekleme örnek matrislerini bilmez.
+    if (m.isInstancedMesh) return;
     for (let x = m; x; x = x.parent) if (!x.visible) return;
     const g = m.geometry;
     const type = g.type;
