@@ -237,6 +237,8 @@ export function buildMultimeter(api) {
   for (const p of Object.values(probes)) p.rope.colliders = cols;
   usbRope.colliders = cols.slice(0, 7);
   const ropes = [probes.kirmizi.rope, probes.siyah.rope, usbRope];
+  // Prob kabloları arasında 1,2 mm pay: düğümler arasındaki doğru parçaları da birbirine girmez.
+  for (const r of ropes) r.linkPad = 1.2;
   linkRopes(...ropes);
 
   // Hedef noktalar: prob ucu ve sapın yönü (uçtan sapa).
@@ -365,3 +367,27 @@ export function buildMultimeter(api) {
     },
   };
 }
+
+// Alt parçaların yapım kartı. Pin ve multimetre parçaları ayrı alınmaz.
+// q.js bu alanları make.js kaydının üstüne yazar.
+const ELEK = "Elektronik komponent mağazaları", PAZAR = "Büyük çevrim içi pazar yerleri", HIRD = "Hırdavat";
+const PIN = (joins, connects) => ({ mode: "buy", difficulty: 1, time: "—",
+  why: "Kartın bir pinidir. ESP32 kartı (P01) ile birlikte gelir; ayrı alınmaz.",
+  materials: [], tools: [], steps: [], check: "", joins, connects,
+  source: { names: ["ESP32 DevKit V1 (P01) üstünde"], spec: "Pin adını kartın üstündeki yazıdan oku. Pin sırasını sayma.", search: ["ESP32 DevKit V1 pinout"], where: [ELEK, PAZAR] },
+  safety: "Probu tek pine değdir. İki pine birden değerse kısa devre olur." });
+const PARCA = (why, joins, connects) => ({ mode: "buy", difficulty: 1, time: "—", why,
+  materials: [], tools: [], steps: [], check: "", joins, connects,
+  source: { names: ["Dijital multimetre (A06) ile gelir"], spec: "Ayrı alınmaz. Prob kablosu kopunca yedek prob seti alınabilir.", search: ["multimetre prob seti"], where: [ELEK, HIRD] } });
+export const MAKE = {
+  "P01-5V": PIN("Kırmızı prob bu pine değer. Siyah prob GND pinine değer. Ekran 4,7–5,2 V gösterir.", ["A06-kirmizi", "P01-GND"]),
+  "P01-3V3": PIN("Kırmızı prob bu pine değer. Siyah prob GND pinine değer. Ekran 3,2–3,4 V gösterir.", ["A06-kirmizi", "P01-GND"]),
+  "P01-GND": PIN("Siyah prob bu pine değer. Bütün voltaj ölçümleri bu pine göre yapılır.", ["A06-siyah"]),
+  "P01-LED": { ...PIN("Kart üstünde GPIO2'ye bağlıdır. Ölçüm gerekmez; Blink programı yüklenince yanıp söner.", ["P01"]), safety: "" },
+  "A06-kadran": PARCA("Multimetrenin parçasıdır; gövdeyle birlikte gelir.", "Gövdenin ortasındadır. Ölçümden önce çevrilir. Problar devreye değerken çevrilmez.", ["A06"]),
+  "A06-ekran": PARCA("Multimetrenin parçasıdır; gövdeyle birlikte gelir.", "Gövdenin üst kısmındadır. Ayrı bağlantısı yoktur.", ["A06"]),
+  "A06-soket": PARCA("Multimetrenin parçasıdır; gövdeyle birlikte gelir.", "Gövdenin alt kısmındadır. COM soketine siyah prob, VΩ soketine kırmızı prob takılır. 10A soketi bu rehberde boş kalır.", ["A06-kirmizi", "A06-siyah"]),
+  "A06-kirmizi": PARCA("Multimetreyle birlikte gelir. Kopan prob yedek setle değişir.", "Fişi VΩ soketine takılır. Ucu ölçülen noktanın artı tarafına değer.", ["A06-soket", "P01-5V", "P01-3V3"]),
+  "A06-siyah": PARCA("Multimetreyle birlikte gelir. Kopan prob yedek setle değişir.", "Fişi COM soketine takılır. Ucu GND pinine değer.", ["A06-soket", "P01-GND"]),
+  P28: { joins: "Süreklilik testinde iki prob kablonun iki ucuna değer. Bip sesi bağlantının sağlam olduğunu gösterir.", connects: ["A06-kirmizi", "A06-siyah", "P29"] },
+};
