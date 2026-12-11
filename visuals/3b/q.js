@@ -95,7 +95,7 @@ export function toParts(build, o = {}) {
     const n = famCount.get(fi) || 0;
     famCount.set(fi, n + 1);
     const base = makeFor(code);
-    const make = base ? { ...base, ...(o.make?.[code] || {}) } : { mode: "buy", joins: "—" };
+    const make = base || o.make?.[code] ? { ...(base || {}), ...(o.make?.[code] || {}) } : { mode: "buy", joins: "—" };
     make.connects = [...new Set((make.connects || []).map(resolve).filter((c) => c && c !== code))];
     const layerEx = it.layer && o.layers?.[it.layer] ? o.layers[it.layer] : [0, 0, 0];
     let ex0 = o.ex?.[code] || Object.entries(o.ex || {}).find(([k]) => k.endsWith("*") && code.startsWith(k.slice(0, -1)))?.[1] || it.ex;

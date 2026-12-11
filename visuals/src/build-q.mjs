@@ -126,6 +126,12 @@ export const PAGES = [
     build: "buildSplice",
     opts: `{ info: SPLICE_INFO, groups: SPLICE_GROUPS, order: (c) => ["MAT", "A05", "P28-A", "P28-B", "YALITIM", "P29", "A01", "LEHIM", "A08"].indexOf(c), lift: 2, mode: 3, allowPairs: [["P28-A", "P29", "makaron kabloyu sarar"], ["P28-B", "P29", "makaron kabloyu sarar"], ["LEHIM", "P28-A", "kablo ucu lehimin içindedir"], ["LEHIM", "P28-B", "kablo ucu lehimin içindedir"], ["P28-A", "P28-B", "bakır uçlar üst üste biner"], ["YALITIM", "P28-A", "soyulan kılıf kablo ucunda"], ["YALITIM", "P28-B", "soyulan kılıf kablo ucunda"]] }`,
   },
+  {
+    file: "13-govde-3b.html", doc: "13-govde.md", title: "Şekil 13.1 · Gövde parçaları (3B)", heading: "Gövde: parçaları tanı, bas, birleştir", from: "3b/govde.js",
+    imports: `import { toParts } from "./3b/q.js";\nimport { buildGovde, INFO, GROUPS, MAKE } from "./3b/govde.js";`,
+    build: "buildGovde",
+    opts: `{ info: INFO, groups: GROUPS, make: MAKE, masses: { "G1-1": 0.042, "G1-2": 0.042, "G1-3": 0.042, "G1-4": 0.042, "G2-1": 0.027, "G2-2": 0.027, "G2-3": 0.027, "G2-4": 0.027, "G3-1": 0.05, "G3-2": 0.05, "G3-3": 0.05, "G3-4": 0.05, "G3-S": 0.008, "G3-B": 0.006, "G3-K": 0.002, "G4-1": 0.022, "G4-2": 0.022, "G5": 0.045, "G5-K": 0.015, "G5-H": 0.035, "G6": 0.012, "G6-K": 0.001, "G7-S": 0.004, "G7-T": 0.003, "G8": 0.001, P30: 0.012 }, allowPairs: [["G8", "P18", "mil ara parçanın deliğine girer"], ["G3-1", "G3-B", "bacak pimi kabuktaki deliğe girer, kalça kabuğa yapışır"], ["G3-1", "G3-K", "bacak pimi kabuktaki deliğe girer, kalça kabuğa yapışır"], ["G3-2", "G3-B", "bacak pimi kabuktaki deliğe girer, kalça kabuğa yapışır"], ["G3-2", "G3-K", "bacak pimi kabuktaki deliğe girer, kalça kabuğa yapışır"], ["G3-3", "G3-B", "bacak pimi kabuktaki deliğe girer, kalça kabuğa yapışır"], ["G3-3", "G3-K", "bacak pimi kabuktaki deliğe girer, kalça kabuğa yapışır"], ["G3-4", "G3-B", "bacak pimi kabuktaki deliğe girer, kalça kabuğa yapışır"], ["G3-4", "G3-K", "bacak pimi kabuktaki deliğe girer, kalça kabuğa yapışır"]] }`,
+  },
 ];
 
 const only = process.argv[2];
