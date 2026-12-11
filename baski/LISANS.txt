@@ -1,0 +1,14 @@
+Örümcek Temizlik Robotu • Model kullanım koşulları • v2.0.0
+
+Projenin özgün STL, OpenSCAD ve kesim şablonlarını kişisel ve eğitim
+amaçlı indirebilir, değiştirebilir ve basabilirsiniz. Okulda ders için
+kullanabilir, kendi parçalarınızı üretmesi için dosyaları bir baskı
+atölyesine iletebilirsiniz. Atölye bunları yalnız siparişiniz için kullanabilir.
+
+Dosyaların veya değiştirilmiş sürümlerinin yeniden dağıtımı ve modellerin
+ya da basılmış parçaların ticari satışı ayrıca hak sahibinin iznini gerektirir.
+Paylaşmak için proje bağlantısını kullanın.
+https://github.com/kaansavukduran/temizrobot
+
+Bu izin yazılımı ve üçüncü taraf varlıkları kapsamaz. Fiziksel uyum ve
+dayanım garantisi verilmez. Montajdan önce kendi malzemenizle kontrol edin.

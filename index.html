@@ -1,220 +1,110 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Örümcek Temizlik Robotu · Rehber</title>
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yapım rehberi · Örümcek Temizlik Robotu</title>
 <link rel="icon" href="data:,">
-<link rel="preload" href="site/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>try { if (localStorage.getItem("tema") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+<script>try{if(localStorage.tema==="light")document.documentElement.dataset.theme="light"}catch{}</script>
 <link rel="stylesheet" href="site/tema.css">
-<style>
-* { box-sizing: border-box; }
-body { margin: 0; font: var(--fs-1)/var(--lh-body) var(--font-sans); background: var(--color-bg); color: var(--color-text); }
-a { color: inherit; }
-main { max-width: 1080px; margin: 0 auto; padding: var(--space-8) var(--space-4) var(--space-12); }
-header { border-bottom: 2px solid var(--color-line-strong); padding-bottom: var(--space-6); margin-bottom: var(--space-2); }
-h1 { font-size: var(--fs-4); line-height: var(--lh-head); font-weight: 600; margin: 0 0 var(--space-3); letter-spacing: -0.01em; }
-.lead { color: var(--color-muted); max-width: var(--measure); margin: 0 0 var(--space-6); }
-.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); }
-.btn { display: inline-block; padding: var(--space-3) var(--space-6); background: var(--color-accent); color: var(--color-accent-text); font-weight: 600; text-decoration: none; border-radius: var(--radius-2); min-height: 44px; }
-.btn:hover { filter: brightness(1.08); }
-.acts .link { color: var(--color-text); text-underline-offset: 3px; text-decoration-thickness: 1px; padding: var(--space-2) 0; }
-.acts .link:hover { color: var(--color-accent); }
-ol.stages { list-style: none; margin: 0; padding: 0; }
-.st { display: grid; grid-template-columns: 56px 1fr; gap: var(--space-4); padding: var(--space-6) 0; border-bottom: var(--line-1) solid var(--color-line); }
-.no { font: var(--fs-2)/1 var(--font-mono); color: var(--color-accent); padding-top: 4px; }
-.st h2 { font-size: var(--fs-2); line-height: var(--lh-head); font-weight: 600; margin: 0 0 var(--space-3); }
-.st h2 a { text-decoration: none; }
-.st h2 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; color: var(--color-accent); }
-.figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-4); }
-.fig { display: block; text-decoration: none; }
-.fig .im { display: block; overflow: hidden; aspect-ratio: 16 / 10; border: var(--line-1) solid var(--color-line); border-radius: var(--radius-1); background: var(--color-figure); }
-.fig img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; transition: transform var(--dur-1) var(--ease); }
-.fig.q img { object-fit: cover; object-position: 50% 0; transform: scale(2.4); transform-origin: 50% 20%; background: none; }
-.fig:hover .im { border-color: var(--color-accent); }
-.fig .cap { display: block; font-size: var(--fs-0); color: var(--color-muted); padding-top: var(--space-2); }
-.fig:hover .cap { color: var(--color-text); }
-.top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); }
-.tema { font: inherit; font-size: var(--fs-0); color: var(--color-text); background: none; border: var(--line-1) solid var(--color-line); border-radius: var(--radius-2); padding: var(--space-2) var(--space-3); min-height: 44px; cursor: pointer; white-space: nowrap; }
-.tema:hover { border-color: var(--color-accent); }
-.tema:focus-visible, a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-footer { color: var(--color-muted); font-size: var(--fs-0); margin-top: var(--space-8); max-width: var(--measure); }
-footer code { font-family: var(--font-mono); }
-@media (max-width: 560px) { .st { grid-template-columns: 1fr; gap: var(--space-2); } h1 { font-size: var(--fs-3); } }
-</style>
+<link rel="stylesheet" href="site/rehber.css">
+<link rel="stylesheet" href="site/atolye.css">
+<script defer src="site/atolye.js"></script>
 </head>
-<body>
-<main>
-<header>
-<div class="top"><h1>Örümcek Temizlik Robotu</h1><button type="button" id="tema" class="tema" aria-pressed="false">Açık tema</button></div>
-<p class="lead">Evde kendi temizlik robotunu yapman için adım adım rehber. Her aşamada bir rehber ve bir 3B model var. Bir resme dokun: 3B model açılır. Modeli parmağınla döndür. <b>Ayır</b> düğmesi parçaları ayırır. Bir parçaya dokun: alttaki kart ne işe yaradığını ve nasıl yapıldığını gösterir.</p>
-<div class="acts">
-  <a class="btn" href="docs/00-baslamadan-once.html">AŞAMA 0'dan başla</a>
-  <a class="link" href="docs/02-malzeme-listesi.html">Alışveriş listesi</a>
-  <a class="link" href="docs/03-guvenlik.html">Güvenlik kuralları</a>
-  <a class="link" href="https://github.com/kaansavukduran/temizrobot">Kaynak kod</a>
-</div>
-</header>
-<ol class="stages">
-<li class="st" id="a0">
-  <div class="no">00</div>
-  <div class="body">
-    <h2><a href="docs/00-baslamadan-once.html">Başlamadan önce</a></h2>
-    
-  </div>
+<body><a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="mast wrap"><a class="brand" href="index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path d="M5 13h7l3-6m16 6h-7l-3-6M5 23h7l3 6m16-6h-7l-3 6"/><circle cx="18" cy="18" r="4" fill="currentColor"/></svg>Örümcek</a>
+<nav aria-label="Ana menü"><a href="index.html#rehber" aria-current="page">Rehber</a><a href="visuals/01-robot-3b.html">3B model</a><a href="baski/">Baskı dosyaları</a><a href="docs/02-malzeme-listesi.html">Malzemeler</a></nav>
+<button class="tema" type="button" id="tema" hidden>Açık tema</button></header>
+<main id="icerik" tabindex="-1" class="wrap"><section class="hero">
+<div><h1>Örümcek<br>Temizlik Robotu</h1>
+<p>Parçaları tanı, gövdeyi bas ve kendi robotunu kur. İlk kez lehim yapıyorsan da adım adım ilerleyebilirsin.</p>
+<div class="actions"><a class="btn" href="docs/00-baslamadan-once.html">Yapmaya başla →</a><a href="baski/">Baskı dosyaları ↓</a></div></div>
+<a class="heroArt" href="visuals/01-robot-3b.html"><img width="1440" height="1080" src="site/robot.webp" fetchpriority="high" alt="Örümcek kabuklu, tekerlekli robot"><span>3B olarak incele →</span></a>
+</section>
+<div class="quick"><a href="docs/03-guvenlik.html">Güvenlik</a><a href="baski/rehber.html">İlk baskım</a><a href="baski/rehber.html#hizmet">Yazıcım yok</a><a href="docs/16-telefon-sayfasi.html">Telefon kumandası</a><a href="docs/18-test-ve-sorun-giderme.html">Sorun giderme</a></div>
+<div id="rehber" class="sectionTitle"><h2>Yapım rehberi</h2>
+<div class="search" hidden><label><span class="sr">Aşama veya parça ara</span><input type="search" placeholder="Aşama, parça veya kod ara"></label><output aria-live="polite"></output></div></div>
+<div id="progress" hidden><progress value="0" max="20" aria-label="Tamamlanan aşamalar"></progress><span></span><a></a></div>
+<ul class="results" hidden><li data-key="P01 ESP32 DevKit V1 (38 pin)"><a href="docs/02-malzeme-listesi.html#p01">P01 · ESP32 DevKit V1 (38 pin)</a></li><li data-key="P02 TB6612FNG motor sürücü kartı"><a href="docs/02-malzeme-listesi.html#p02">P02 · TB6612FNG motor sürücü kartı</a></li><li data-key="P03 N20 redüktörlü motor, 12 V, ~200 rpm, enkoderli"><a href="docs/02-malzeme-listesi.html#p03">P03 · N20 redüktörlü motor, 12 V, ~200 rpm, enkoderli</a></li><li data-key="P04 N20 uyumlu tekerlek, ~43 mm"><a href="docs/02-malzeme-listesi.html#p04">P04 · N20 uyumlu tekerlek, ~43 mm</a></li><li data-key="P05 Sarhoş teker (ball caster), küçük"><a href="docs/02-malzeme-listesi.html#p05">P05 · Sarhoş teker (ball caster), küçük</a></li><li data-key="P06 VL53L0X mesafe sensörü (ToF: ışık uçuş süresi)"><a href="docs/02-malzeme-listesi.html#p06">P06 · VL53L0X mesafe sensörü (ToF: ışık uçuş süresi)</a></li><li data-key="P07 TCRT5000 IR sensör modülü"><a href="docs/02-malzeme-listesi.html#p07">P07 · TCRT5000 IR sensör modülü</a></li><li data-key="P08 Mikro switch, kollu"><a href="docs/02-malzeme-listesi.html#p08">P08 · Mikro switch, kollu</a></li><li data-key="P09 3S 18650 pil yuvası"><a href="docs/02-malzeme-listesi.html#p09">P09 · 3S 18650 pil yuvası</a></li><li data-key="P10 18650 Li-ion hücre, aynı model ve şarj seviyesi"><a href="docs/02-malzeme-listesi.html#p10">P10 · 18650 Li-ion hücre, aynı model ve şarj seviyesi</a></li><li data-key="P11 3S BMS (pil koruma kartı), en az 10 A"><a href="docs/02-malzeme-listesi.html#p11">P11 · 3S BMS (pil koruma kartı), en az 10 A</a></li><li data-key="P12 12,6 V Li-ion şarj adaptörü, 1–2 A"><a href="docs/02-malzeme-listesi.html#p12">P12 · 12,6 V Li-ion şarj adaptörü, 1–2 A</a></li><li data-key="P13 MP1584 veya LM2596 voltaj düşürücü (buck)"><a href="docs/02-malzeme-listesi.html#p13">P13 · MP1584 veya LM2596 voltaj düşürücü (buck)</a></li><li data-key="P14 Bıçak sigorta yuvası + 5 A sigorta"><a href="docs/02-malzeme-listesi.html#p14">P14 · Bıçak sigorta yuvası + 5 A sigorta</a></li><li data-key="P15 Açma-kapama anahtarı, en az 5 A"><a href="docs/02-malzeme-listesi.html#p15">P15 · Açma-kapama anahtarı, en az 5 A</a></li><li data-key="P16 XT60 konnektör çifti"><a href="docs/02-malzeme-listesi.html#p16">P16 · XT60 konnektör çifti</a></li><li data-key="P17 12 V radyal (blower) fan, ~97×33 mm"><a href="docs/02-malzeme-listesi.html#p17">P17 · 12 V radyal (blower) fan, ~97×33 mm</a></li><li data-key="P18 N20 motor, 12 V, düşük devir (~60 rpm)"><a href="docs/02-malzeme-listesi.html#p18">P18 · N20 motor, 12 V, düşük devir (~60 rpm)</a></li><li data-key="P19 Yan fırça (robot süpürge yedek parçası)"><a href="docs/02-malzeme-listesi.html#p19">P19 · Yan fırça (robot süpürge yedek parçası)</a></li><li data-key="P20 IRLZ44N MOSFET (lojik seviye transistör)"><a href="docs/02-malzeme-listesi.html#p20">P20 · IRLZ44N MOSFET (lojik seviye transistör)</a></li><li data-key="P21 1N5819 Schottky diyot"><a href="docs/02-malzeme-listesi.html#p21">P21 · 1N5819 Schottky diyot</a></li><li data-key="P22 Direnç seti: 100 Ω, 10 kΩ, 33 kΩ, 100 kΩ"><a href="docs/02-malzeme-listesi.html#p22">P22 · Direnç seti: 100 Ω, 10 kΩ, 33 kΩ, 100 kΩ</a></li><li data-key="P23 100 nF seramik kondansatör"><a href="docs/02-malzeme-listesi.html#p23">P23 · 100 nF seramik kondansatör</a></li><li data-key="P24 470 µF 25 V elektrolitik kondansatör"><a href="docs/02-malzeme-listesi.html#p24">P24 · 470 µF 25 V elektrolitik kondansatör</a></li><li data-key="P25 Delikli pertinaks (perfboard), 7×9 cm"><a href="docs/02-malzeme-listesi.html#p25">P25 · Delikli pertinaks (perfboard), 7×9 cm</a></li><li data-key="P26 Dişi pin header (ESP32 için soket)"><a href="docs/02-malzeme-listesi.html#p26">P26 · Dişi pin header (ESP32 için soket)</a></li><li data-key="P27 Erkek pin header, JST-XH konnektör seti"><a href="docs/02-malzeme-listesi.html#p27">P27 · Erkek pin header, JST-XH konnektör seti</a></li><li data-key="P28 Silikon kablo: 18 AWG (güç), 24–26 AWG (sinyal)"><a href="docs/02-malzeme-listesi.html#p28">P28 · Silikon kablo: 18 AWG (güç), 24–26 AWG (sinyal)</a></li><li data-key="P29 Daralan makaron seti"><a href="docs/02-malzeme-listesi.html#p29">P29 · Daralan makaron seti</a></li><li data-key="P30 M3 vida, somun, aralık parçası seti"><a href="docs/02-malzeme-listesi.html#p30">P30 · M3 vida, somun, aralık parçası seti</a></li><li data-key="P31 Cırt bant + mikrofiber bez"><a href="docs/02-malzeme-listesi.html#p31">P31 · Cırt bant + mikrofiber bez</a></li><li data-key="P32 Toz haznesi filtresi (HEPA parçası veya ince sünger)"><a href="docs/02-malzeme-listesi.html#p32">P32 · Toz haznesi filtresi (HEPA parçası veya ince sünger)</a></li><li data-key="P33 DC panel soketi 5,5×2,1 mm (dişi), en az 3 A"><a href="docs/02-malzeme-listesi.html#p33">P33 · DC panel soketi 5,5×2,1 mm (dişi), en az 3 A</a></li><li data-key="G1 Taban · 1 (sol ön)"><a href="baski/#taban-1">G1 · Taban · 1 (sol ön)</a></li><li data-key="G1 Taban · 2 (sol arka)"><a href="baski/#taban-2">G1 · Taban · 2 (sol arka)</a></li><li data-key="G1 Taban · 3 (sağ arka)"><a href="baski/#taban-3">G1 · Taban · 3 (sağ arka)</a></li><li data-key="G1 Taban · 4 (sağ ön)"><a href="baski/#taban-4">G1 · Taban · 4 (sağ ön)</a></li><li data-key="G2 Ara kat · 1 (sol ön)"><a href="baski/#ara-kat-1">G2 · Ara kat · 1 (sol ön)</a></li><li data-key="G2 Ara kat · 2 (sol arka)"><a href="baski/#ara-kat-2">G2 · Ara kat · 2 (sol arka)</a></li><li data-key="G2 Ara kat · 3 (sağ arka)"><a href="baski/#ara-kat-3">G2 · Ara kat · 3 (sağ arka)</a></li><li data-key="G2 Ara kat · 4 (sağ ön)"><a href="baski/#ara-kat-4">G2 · Ara kat · 4 (sağ ön)</a></li><li data-key="G3 Kabuk · 1 (sol ön)"><a href="baski/#kabuk-1">G3 · Kabuk · 1 (sol ön)</a></li><li data-key="G3 Kabuk · 2 (sol arka)"><a href="baski/#kabuk-2">G3 · Kabuk · 2 (sol arka)</a></li><li data-key="G3 Kabuk · 3 (sağ arka)"><a href="baski/#kabuk-3">G3 · Kabuk · 3 (sağ arka)</a></li><li data-key="G3 Kabuk · 4 (sağ ön)"><a href="baski/#kabuk-4">G3 · Kabuk · 4 (sağ ön)</a></li><li data-key="G3 Kabuk ek şeridi · 1"><a href="baski/#kabuk-serit-1">G3 · Kabuk ek şeridi · 1</a></li><li data-key="G3 Kabuk ek şeridi · 2"><a href="baski/#kabuk-serit-2">G3 · Kabuk ek şeridi · 2</a></li><li data-key="G3 Kabuk ek şeridi · 3"><a href="baski/#kabuk-serit-3">G3 · Kabuk ek şeridi · 3</a></li><li data-key="G3 Kabuk ek şeridi · 4"><a href="baski/#kabuk-serit-4">G3 · Kabuk ek şeridi · 4</a></li><li data-key="G3 Süs bacağı · 1"><a href="baski/#bacak-1">G3 · Süs bacağı · 1</a></li><li data-key="G3 Süs bacağı · 2"><a href="baski/#bacak-2">G3 · Süs bacağı · 2</a></li><li data-key="G3 Süs bacağı · 3"><a href="baski/#bacak-3">G3 · Süs bacağı · 3</a></li><li data-key="G3 Süs bacağı · 4"><a href="baski/#bacak-4">G3 · Süs bacağı · 4</a></li><li data-key="G3 Süs bacağı · 5"><a href="baski/#bacak-5">G3 · Süs bacağı · 5</a></li><li data-key="G3 Süs bacağı · 6"><a href="baski/#bacak-6">G3 · Süs bacağı · 6</a></li><li data-key="G3 Süs bacağı · 7"><a href="baski/#bacak-7">G3 · Süs bacağı · 7</a></li><li data-key="G3 Süs bacağı · 8"><a href="baski/#bacak-8">G3 · Süs bacağı · 8</a></li><li data-key="G4 Tampon · sol"><a href="baski/#tampon-sol">G4 · Tampon · sol</a></li><li data-key="G4 Tampon · sağ"><a href="baski/#tampon-sag">G4 · Tampon · sağ</a></li><li data-key="G5 Toz haznesi"><a href="baski/#hazne">G5 · Toz haznesi</a></li><li data-key="G5 Hazne kapağı"><a href="baski/#hazne-kapak">G5 · Hazne kapağı</a></li><li data-key="G5 Hava kanalı"><a href="baski/#hava-kanali">G5 · Hava kanalı</a></li><li data-key="G6 Motor yatağı · sol"><a href="baski/#yatak-sol">G6 · Motor yatağı · sol</a></li><li data-key="G6 Motor yatağı · sağ"><a href="baski/#yatak-sag">G6 · Motor yatağı · sağ</a></li><li data-key="G6 Motor yatağı · fırça"><a href="baski/#yatak-firca">G6 · Motor yatağı · fırça</a></li><li data-key="G6 Motor kayışı · sol"><a href="baski/#kayis-sol">G6 · Motor kayışı · sol</a></li><li data-key="G6 Motor kayışı · sağ"><a href="baski/#kayis-sag">G6 · Motor kayışı · sağ</a></li><li data-key="G7 Mesafe sensörü tutucusu · sağ"><a href="baski/#tof-tutucu-sag">G7 · Mesafe sensörü tutucusu · sağ</a></li><li data-key="G7 Mesafe sensörü tutucusu · ön"><a href="baski/#tof-tutucu-on">G7 · Mesafe sensörü tutucusu · ön</a></li><li data-key="G7 Mesafe sensörü tutucusu · sol"><a href="baski/#tof-tutucu-sol">G7 · Mesafe sensörü tutucusu · sol</a></li><li data-key="G7 Tampon anahtarı tutucusu · sol"><a href="baski/#switch-tutucu-sol">G7 · Tampon anahtarı tutucusu · sol</a></li><li data-key="G7 Tampon anahtarı tutucusu · sağ"><a href="baski/#switch-tutucu-sag">G7 · Tampon anahtarı tutucusu · sağ</a></li><li data-key="G8 Yan fırça adaptörü"><a href="baski/#firca-ara-parca">G8 · Yan fırça adaptörü</a></li></ul>
+<div class="guide"><nav aria-label="Bölümler"><a href="#bolum-0">Hazırlık ve malzemeler</a><a href="#bolum-4">Elektroniği öğren</a><a href="#bolum-13">Gövdeyi üret</a><a href="#bolum-14">Robotu birleştir</a><a href="#bolum-15">Yazılımı yükle</a><a href="#bolum-17">Test et ve kullan</a></nav>
+<div><section class="chapter" id="bolum-0"><h3>Hazırlık ve malzemeler</h3>
+<ol><li id="a0" data-key="Başlamadan önce 0 ">
+<div class="stage"><span class="num">00</span><a href="docs/00-baslamadan-once.html">Başlamadan önce</a>
+<label hidden><input type="checkbox" data-done="0" aria-label="Başlamadan önce tamamlandı">Tamam</label></div>
 </li>
-<li class="st" id="a1">
-  <div class="no">01</div>
-  <div class="body">
-    <h2><a href="docs/01-robot-anatomisi.html">Robotun anatomisi</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/01-robot-3b.html"><span class="im"><img loading="lazy" src="visuals/png/01-robot-3b.png" alt="Bütün robot, 3B. Parçala ve parçaya tıkla."></span><span class="cap">Bütün robot, 3B. Parçala ve parçaya tıkla.</span></a><a class="fig" href="visuals/01-robot-anatomisi-koyu.html" data-acik="visuals/01-robot-anatomisi.html" data-koyu="visuals/01-robot-anatomisi-koyu.html"><span class="im"><img loading="lazy" src="visuals/png/01-robot-anatomisi.png" alt="Patlatılmış izometrik figür."></span><span class="cap">Patlatılmış izometrik figür.</span></a><a class="fig" href="visuals/01-blok-sema-koyu.html" data-acik="visuals/01-blok-sema.html" data-koyu="visuals/01-blok-sema-koyu.html"><span class="im"><img loading="lazy" src="visuals/png/01-blok-sema.png" alt="Güç ve sinyal blok şeması."></span><span class="cap">Güç ve sinyal blok şeması.</span></a></div>
-  </div>
+<li id="a1" data-key="Robotun anatomisi 1 Bütün robot, 3B. Parçala ve parçaya tıkla. Patlatılmış izometrik figür. Güç ve sinyal blok şeması.">
+<div class="stage"><span class="num">01</span><a href="docs/01-robot-anatomisi.html">Robotun anatomisi</a>
+<label hidden><input type="checkbox" data-done="1" aria-label="Robotun anatomisi tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/01-robot-3b.html" data-acik="visuals/01-robot-3b.html" data-koyu="visuals/01-robot-3b.html"><img src="visuals/png/01-robot-3b.png" loading="lazy" alt=""><span>Bütün robot, 3B. Parçala ve parçaya tıkla.</span></a><a class="figure" href="visuals/01-robot-anatomisi-koyu.html" data-acik="visuals/01-robot-anatomisi.html" data-koyu="visuals/01-robot-anatomisi-koyu.html"><img src="visuals/png/01-robot-anatomisi.png" loading="lazy" alt=""><span>Patlatılmış izometrik figür.</span></a><a class="figure" href="visuals/01-blok-sema-koyu.html" data-acik="visuals/01-blok-sema.html" data-koyu="visuals/01-blok-sema-koyu.html"><img src="visuals/png/01-blok-sema.png" loading="lazy" alt=""><span>Güç ve sinyal blok şeması.</span></a></div></li>
+<li id="a2" data-key="Malzeme ve alet listesi 2 ">
+<div class="stage"><span class="num">02</span><a href="docs/02-malzeme-listesi.html">Malzeme ve alet listesi</a>
+<label hidden><input type="checkbox" data-done="2" aria-label="Malzeme ve alet listesi tamamlandı">Tamam</label></div>
 </li>
-<li class="st" id="a2">
-  <div class="no">02</div>
-  <div class="body">
-    <h2><a href="docs/02-malzeme-listesi.html">Malzeme ve alet listesi</a></h2>
-    
-  </div>
-</li>
-<li class="st" id="a3">
-  <div class="no">03</div>
-  <div class="body">
-    <h2><a href="docs/03-guvenlik.html">Güvenlik ve çalışma alanı</a></h2>
-    
-  </div>
-</li>
-<li class="st" id="a4">
-  <div class="no">04</div>
-  <div class="body">
-    <h2><a href="docs/04-lehim-dersi.html">Lehim dersi</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/04-lehim-noktasi-3b.html"><span class="im"><img loading="lazy" src="visuals/png/04-lehim-noktasi-3b.png" alt="Lehim noktası, 3B."></span><span class="cap">Lehim noktası, 3B.</span></a><a class="fig q" href="visuals/04-lehim-kalite-3b.html"><span class="im"><img loading="lazy" src="visuals/png/04-lehim-kalite-3b.png" alt="İyi ve kötü lehim, 3B."></span><span class="cap">İyi ve kötü lehim, 3B.</span></a><a class="fig q" href="visuals/04-kablo-ekleme-3b.html"><span class="im"><img loading="lazy" src="visuals/png/04-kablo-ekleme-3b.png" alt="Kablo ekleme, 3B."></span><span class="cap">Kablo ekleme, 3B.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a5">
-  <div class="no">05</div>
-  <div class="body">
-    <h2><a href="docs/05-multimetre-ve-ilk-program.html">Multimetre ve ilk program</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/05-multimetre-3b.html"><span class="im"><img loading="lazy" src="visuals/png/05-multimetre-3b.png" alt="Multimetre ile ölçüm, 3B."></span><span class="cap">Multimetre ile ölçüm, 3B.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a6">
-  <div class="no">06</div>
-  <div class="body">
-    <h2><a href="docs/06-guc-sistemi.html">Güç sistemi</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/06-guc-sistemi-3b.html"><span class="im"><img loading="lazy" src="visuals/png/06-guc-sistemi.png" alt="Güç kartı ve kablo yolu, 3B."></span><span class="cap">Güç kartı ve kablo yolu, 3B.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a7">
-  <div class="no">07</div>
-  <div class="body">
-    <h2><a href="docs/07-motorlar.html">Tekerlek motorları</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/07-motorlar-3b.html"><span class="im"><img loading="lazy" src="visuals/png/07-motorlar.png" alt="Kontrol kartı ve motorlar, 3B."></span><span class="cap">Kontrol kartı ve motorlar, 3B.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a8">
-  <div class="no">08</div>
-  <div class="body">
-    <h2><a href="docs/08-enkoder.html">Enkoder ve düz gitme</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/08-enkoder-3b.html"><span class="im"><img loading="lazy" src="visuals/png/08-enkoder.png" alt="Enkoder kabloları, 3B."></span><span class="cap">Enkoder kabloları, 3B.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a9">
-  <div class="no">09</div>
-  <div class="body">
-    <h2><a href="docs/09-mesafe-sensorleri.html">Mesafe sensörleri</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/09-mesafe-sensorleri-3b.html"><span class="im"><img loading="lazy" src="visuals/png/09-mesafe-sensorleri.png" alt="Üç mesafe sensörü, 3B."></span><span class="cap">Üç mesafe sensörü, 3B.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a10">
-  <div class="no">10</div>
-  <div class="body">
-    <h2><a href="docs/10-ucurum-ve-tampon.html">Uçurum sensörü ve tampon</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/10-ucurum-ve-tampon-3b.html"><span class="im"><img loading="lazy" src="visuals/png/10-ucurum-ve-tampon.png" alt="Uçurum sensörleri ve tampon switch'leri, 3B."></span><span class="cap">Uçurum sensörleri ve tampon switch'leri, 3B.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a11">
-  <div class="no">11</div>
-  <div class="body">
-    <h2><a href="docs/11-pil-olcumu.html">Pil ölçümü</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/11-pil-olcumu-3b.html"><span class="im"><img loading="lazy" src="visuals/png/11-pil-olcumu.png" alt="Pil voltaj bölücüsü, 3B."></span><span class="cap">Pil voltaj bölücüsü, 3B.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a12">
-  <div class="no">12</div>
-  <div class="body">
-    <h2><a href="docs/12-fan-ve-firca.html">Fan ve yan fırça</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/12-fan-ve-firca-3b.html"><span class="im"><img loading="lazy" src="visuals/png/12-fan-ve-firca-3b.png" alt="MOSFET kanalları, fan ve fırça, 3B."></span><span class="cap">MOSFET kanalları, fan ve fırça, 3B.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a13">
-  <div class="no">13</div>
-  <div class="body">
-    <h2><a href="docs/13-govde.html">Gövde tasarımı ve üretimi</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/13-govde-3b.html"><span class="im"><img loading="lazy" src="visuals/png/13-govde-3b.png" alt="Gövde parçaları, 3B."></span><span class="cap">Gövde parçaları, 3B.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a14">
-  <div class="no">14</div>
-  <div class="body">
-    <h2><a href="docs/14-ana-kart-ve-montaj.html">Ana devre kartı ve montaj</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/14-ana-kart-3b.html"><span class="im"><img loading="lazy" src="visuals/png/14-ana-kart-3b.png" alt="Kartlar, kablo demetleri ve gövde montajı, 3B."></span><span class="cap">Kartlar, kablo demetleri ve gövde montajı, 3B.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a15">
-  <div class="no">15</div>
-  <div class="body">
-    <h2><a href="docs/15-ana-yazilim.html">Ana yazılım (davranış)</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/14-ana-kart-3b.html"><span class="im"><img loading="lazy" src="visuals/png/14-ana-kart-3b.png" alt="Monte robot, yeni sensör ve teker yerleşimi, 3B."></span><span class="cap">Monte robot, yeni sensör ve teker yerleşimi, 3B.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a16">
-  <div class="no">16</div>
-  <div class="body">
-    <h2><a href="docs/16-telefon-sayfasi.html">Telefon kontrol sayfası</a></h2>
-    <div class="figs"><a class="fig" href="visuals/png/16-telefon-sayfasi.png"><span class="im"><img loading="lazy" src="visuals/png/16-telefon-sayfasi.png" alt="Telefondaki kontrol sayfası, koyu tema."></span><span class="cap">Telefondaki kontrol sayfası, koyu tema.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a17">
-  <div class="no">17</div>
-  <div class="body">
-    <h2><a href="docs/17-orumcek-kabugu.html">Örümcek kabuğu ve bacaklar</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/17-orumcek-kabugu-3b.html"><span class="im"><img loading="lazy" src="visuals/png/17-orumcek-kabugu-3b.png" alt="Kabuk, bacaklar ve sensör görüş konileri, 3B."></span><span class="cap">Kabuk, bacaklar ve sensör görüş konileri, 3B.</span></a><a class="fig q" href="visuals/17-servo-3b.html"><span class="im"><img loading="lazy" src="visuals/png/17-servo-3b.png" alt="İsteğe bağlı servo bağlantısı, 3B."></span><span class="cap">İsteğe bağlı servo bağlantısı, 3B.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a18">
-  <div class="no">18</div>
-  <div class="body">
-    <h2><a href="docs/18-test-ve-sorun-giderme.html">Kalibrasyon, test parkuru, sorun giderme</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/14-ana-kart-3b.html"><span class="im"><img loading="lazy" src="visuals/png/14-ana-kart-3b.png" alt="Monte robot: sorun ararken parçanın yerini bul, 3B."></span><span class="cap">Monte robot: sorun ararken parçanın yerini bul, 3B.</span></a></div>
-  </div>
-</li>
-<li class="st" id="a19">
-  <div class="no">19</div>
-  <div class="body">
-    <h2><a href="docs/19-bakim.html">Bakım ve yayın</a></h2>
-    <div class="figs"><a class="fig q" href="visuals/01-robot-3b.html"><span class="im"><img loading="lazy" src="visuals/png/01-robot-3b.png" alt="Bütün robot: paspas, fırça, hazne ve sensörler, 3B."></span><span class="cap">Bütün robot: paspas, fırça, hazne ve sensörler, 3B.</span></a></div>
-  </div>
-</li>
-</ol>
-<footer>
-<p>Yazı tipi: IBM Plex Sans ve IBM Plex Mono, SIL Open Font License 1.1. 3B çizim: three.js (MIT). Ayrıntı: <a href="https://github.com/kaansavukduran/temizrobot/blob/HEAD/CREDITS.md">CREDITS.md</a>.</p>
-<p>Bu sayfa <code>node site/src/build-index.mjs</code> komutuyla üretilir. Elle düzenleme.</p>
-</footer>
-</main>
-<script>
-(() => {
-  const b = document.getElementById("tema"), r = document.documentElement;
-  const yaz = () => { const acik = r.dataset.theme === "light"; b.textContent = acik ? "Koyu tema" : "Açık tema"; b.setAttribute("aria-pressed", String(acik));
-    document.querySelectorAll("a[data-acik]").forEach((a) => { a.href = acik ? a.dataset.acik : a.dataset.koyu; }); };
-  b.addEventListener("click", () => {
-    if (r.dataset.theme === "light") delete r.dataset.theme; else r.dataset.theme = "light";
-    try { localStorage.setItem("tema", r.dataset.theme === "light" ? "light" : "dark"); } catch (e) {}
-    yaz();
-  });
-  yaz();
-})();
-</script>
-</body>
-</html>
+<li id="a3" data-key="Güvenlik ve çalışma alanı 3 ">
+<div class="stage"><span class="num">03</span><a href="docs/03-guvenlik.html">Güvenlik ve çalışma alanı</a>
+<label hidden><input type="checkbox" data-done="3" aria-label="Güvenlik ve çalışma alanı tamamlandı">Tamam</label></div>
+</li></ol></section><section class="chapter" id="bolum-4"><h3>Elektroniği öğren</h3>
+<ol><li id="a4" data-key="Lehim dersi 4 Lehim noktası, 3B. İyi ve kötü lehim, 3B. Kablo ekleme, 3B.">
+<div class="stage"><span class="num">04</span><a href="docs/04-lehim-dersi.html">Lehim dersi</a>
+<label hidden><input type="checkbox" data-done="4" aria-label="Lehim dersi tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/04-lehim-noktasi-3b.html" data-acik="visuals/04-lehim-noktasi-3b.html" data-koyu="visuals/04-lehim-noktasi-3b.html"><img src="visuals/png/04-lehim-noktasi-3b.png" loading="lazy" alt=""><span>Lehim noktası, 3B.</span></a><a class="figure" href="visuals/04-lehim-kalite-3b.html" data-acik="visuals/04-lehim-kalite-3b.html" data-koyu="visuals/04-lehim-kalite-3b.html"><img src="visuals/png/04-lehim-kalite-3b.png" loading="lazy" alt=""><span>İyi ve kötü lehim, 3B.</span></a><a class="figure" href="visuals/04-kablo-ekleme-3b.html" data-acik="visuals/04-kablo-ekleme-3b.html" data-koyu="visuals/04-kablo-ekleme-3b.html"><img src="visuals/png/04-kablo-ekleme-3b.png" loading="lazy" alt=""><span>Kablo ekleme, 3B.</span></a></div></li>
+<li id="a5" data-key="Multimetre ve ilk program 5 Multimetre ile ölçüm, 3B.">
+<div class="stage"><span class="num">05</span><a href="docs/05-multimetre-ve-ilk-program.html">Multimetre ve ilk program</a>
+<label hidden><input type="checkbox" data-done="5" aria-label="Multimetre ve ilk program tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/05-multimetre-3b.html" data-acik="visuals/05-multimetre-3b.html" data-koyu="visuals/05-multimetre-3b.html"><img src="visuals/png/05-multimetre-3b.png" loading="lazy" alt=""><span>Multimetre ile ölçüm, 3B.</span></a></div></li>
+<li id="a6" data-key="Güç sistemi 6 Güç kartı ve kablo yolu, 3B.">
+<div class="stage"><span class="num">06</span><a href="docs/06-guc-sistemi.html">Güç sistemi</a>
+<label hidden><input type="checkbox" data-done="6" aria-label="Güç sistemi tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/06-guc-sistemi-3b.html" data-acik="visuals/06-guc-sistemi-3b.html" data-koyu="visuals/06-guc-sistemi-3b.html"><img src="visuals/png/06-guc-sistemi.png" loading="lazy" alt=""><span>Güç kartı ve kablo yolu, 3B.</span></a></div></li>
+<li id="a7" data-key="Tekerlek motorları 7 Kontrol kartı ve motorlar, 3B.">
+<div class="stage"><span class="num">07</span><a href="docs/07-motorlar.html">Tekerlek motorları</a>
+<label hidden><input type="checkbox" data-done="7" aria-label="Tekerlek motorları tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/07-motorlar-3b.html" data-acik="visuals/07-motorlar-3b.html" data-koyu="visuals/07-motorlar-3b.html"><img src="visuals/png/07-motorlar.png" loading="lazy" alt=""><span>Kontrol kartı ve motorlar, 3B.</span></a></div></li>
+<li id="a8" data-key="Enkoder ve düz gitme 8 Enkoder kabloları, 3B.">
+<div class="stage"><span class="num">08</span><a href="docs/08-enkoder.html">Enkoder ve düz gitme</a>
+<label hidden><input type="checkbox" data-done="8" aria-label="Enkoder ve düz gitme tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/08-enkoder-3b.html" data-acik="visuals/08-enkoder-3b.html" data-koyu="visuals/08-enkoder-3b.html"><img src="visuals/png/08-enkoder.png" loading="lazy" alt=""><span>Enkoder kabloları, 3B.</span></a></div></li>
+<li id="a9" data-key="Mesafe sensörleri 9 Üç mesafe sensörü, 3B.">
+<div class="stage"><span class="num">09</span><a href="docs/09-mesafe-sensorleri.html">Mesafe sensörleri</a>
+<label hidden><input type="checkbox" data-done="9" aria-label="Mesafe sensörleri tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/09-mesafe-sensorleri-3b.html" data-acik="visuals/09-mesafe-sensorleri-3b.html" data-koyu="visuals/09-mesafe-sensorleri-3b.html"><img src="visuals/png/09-mesafe-sensorleri.png" loading="lazy" alt=""><span>Üç mesafe sensörü, 3B.</span></a></div></li>
+<li id="a10" data-key="Uçurum sensörü ve tampon 10 Uçurum sensörleri ve tampon switch'leri, 3B.">
+<div class="stage"><span class="num">10</span><a href="docs/10-ucurum-ve-tampon.html">Uçurum sensörü ve tampon</a>
+<label hidden><input type="checkbox" data-done="10" aria-label="Uçurum sensörü ve tampon tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/10-ucurum-ve-tampon-3b.html" data-acik="visuals/10-ucurum-ve-tampon-3b.html" data-koyu="visuals/10-ucurum-ve-tampon-3b.html"><img src="visuals/png/10-ucurum-ve-tampon.png" loading="lazy" alt=""><span>Uçurum sensörleri ve tampon switch'leri, 3B.</span></a></div></li>
+<li id="a11" data-key="Pil ölçümü 11 Pil voltaj bölücüsü, 3B.">
+<div class="stage"><span class="num">11</span><a href="docs/11-pil-olcumu.html">Pil ölçümü</a>
+<label hidden><input type="checkbox" data-done="11" aria-label="Pil ölçümü tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/11-pil-olcumu-3b.html" data-acik="visuals/11-pil-olcumu-3b.html" data-koyu="visuals/11-pil-olcumu-3b.html"><img src="visuals/png/11-pil-olcumu.png" loading="lazy" alt=""><span>Pil voltaj bölücüsü, 3B.</span></a></div></li>
+<li id="a12" data-key="Fan ve yan fırça 12 MOSFET kanalları, fan ve fırça, 3B.">
+<div class="stage"><span class="num">12</span><a href="docs/12-fan-ve-firca.html">Fan ve yan fırça</a>
+<label hidden><input type="checkbox" data-done="12" aria-label="Fan ve yan fırça tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/12-fan-ve-firca-3b.html" data-acik="visuals/12-fan-ve-firca-3b.html" data-koyu="visuals/12-fan-ve-firca-3b.html"><img src="visuals/png/12-fan-ve-firca-3b.png" loading="lazy" alt=""><span>MOSFET kanalları, fan ve fırça, 3B.</span></a></div></li></ol></section><section class="chapter" id="bolum-13"><h3>Gövdeyi üret</h3>
+<ol><li id="a13" data-key="Gövde tasarımı ve üretimi 13 Gövde parçaları, 3B.">
+<div class="stage"><span class="num">13</span><a href="docs/13-govde.html">Gövde tasarımı ve üretimi</a>
+<label hidden><input type="checkbox" data-done="13" aria-label="Gövde tasarımı ve üretimi tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/13-govde-3b.html" data-acik="visuals/13-govde-3b.html" data-koyu="visuals/13-govde-3b.html"><img src="visuals/png/13-govde-3b.png" loading="lazy" alt=""><span>Gövde parçaları, 3B.</span></a></div></li></ol></section><section class="chapter" id="bolum-14"><h3>Robotu birleştir</h3>
+<ol><li id="a14" data-key="Ana devre kartı ve montaj 14 Kartlar, kablo demetleri ve gövde montajı, 3B.">
+<div class="stage"><span class="num">14</span><a href="docs/14-ana-kart-ve-montaj.html">Ana devre kartı ve montaj</a>
+<label hidden><input type="checkbox" data-done="14" aria-label="Ana devre kartı ve montaj tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/14-ana-kart-3b.html" data-acik="visuals/14-ana-kart-3b.html" data-koyu="visuals/14-ana-kart-3b.html"><img src="visuals/png/14-ana-kart-3b.png" loading="lazy" alt=""><span>Kartlar, kablo demetleri ve gövde montajı, 3B.</span></a></div></li></ol></section><section class="chapter" id="bolum-15"><h3>Yazılımı yükle</h3>
+<ol><li id="a15" data-key="Ana yazılım (davranış) 15 Monte robot, yeni sensör ve teker yerleşimi, 3B.">
+<div class="stage"><span class="num">15</span><a href="docs/15-ana-yazilim.html">Ana yazılım (davranış)</a>
+<label hidden><input type="checkbox" data-done="15" aria-label="Ana yazılım (davranış) tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/14-ana-kart-3b.html" data-acik="visuals/14-ana-kart-3b.html" data-koyu="visuals/14-ana-kart-3b.html"><img src="visuals/png/14-ana-kart-3b.png" loading="lazy" alt=""><span>Monte robot, yeni sensör ve teker yerleşimi, 3B.</span></a></div></li>
+<li id="a16" data-key="Telefon kontrol sayfası 16 Telefondaki kontrol sayfası, koyu tema.">
+<div class="stage"><span class="num">16</span><a href="docs/16-telefon-sayfasi.html">Telefon kontrol sayfası</a>
+<label hidden><input type="checkbox" data-done="16" aria-label="Telefon kontrol sayfası tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/png/16-telefon-sayfasi.png" data-acik="visuals/png/16-telefon-sayfasi.png" data-koyu="visuals/png/16-telefon-sayfasi.png"><img src="visuals/png/16-telefon-sayfasi.png" loading="lazy" alt=""><span>Telefondaki kontrol sayfası, koyu tema.</span></a></div></li></ol></section><section class="chapter" id="bolum-17"><h3>Test et ve kullan</h3>
+<ol><li id="a17" data-key="Örümcek kabuğu ve bacaklar 17 Kabuk, bacaklar ve sensör görüş konileri, 3B. İsteğe bağlı servo bağlantısı, 3B.">
+<div class="stage"><span class="num">17</span><a href="docs/17-orumcek-kabugu.html">Örümcek kabuğu ve bacaklar</a>
+<label hidden><input type="checkbox" data-done="17" aria-label="Örümcek kabuğu ve bacaklar tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/17-orumcek-kabugu-3b.html" data-acik="visuals/17-orumcek-kabugu-3b.html" data-koyu="visuals/17-orumcek-kabugu-3b.html"><img src="visuals/png/17-orumcek-kabugu-3b.png" loading="lazy" alt=""><span>Kabuk, bacaklar ve sensör görüş konileri, 3B.</span></a><a class="figure" href="visuals/17-servo-3b.html" data-acik="visuals/17-servo-3b.html" data-koyu="visuals/17-servo-3b.html"><img src="visuals/png/17-servo-3b.png" loading="lazy" alt=""><span>İsteğe bağlı servo bağlantısı, 3B.</span></a></div></li>
+<li id="a18" data-key="Kalibrasyon, test parkuru, sorun giderme 18 Monte robot: sorun ararken parçanın yerini bul, 3B.">
+<div class="stage"><span class="num">18</span><a href="docs/18-test-ve-sorun-giderme.html">Kalibrasyon, test parkuru, sorun giderme</a>
+<label hidden><input type="checkbox" data-done="18" aria-label="Kalibrasyon, test parkuru, sorun giderme tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/14-ana-kart-3b.html" data-acik="visuals/14-ana-kart-3b.html" data-koyu="visuals/14-ana-kart-3b.html"><img src="visuals/png/14-ana-kart-3b.png" loading="lazy" alt=""><span>Monte robot: sorun ararken parçanın yerini bul, 3B.</span></a></div></li>
+<li id="a19" data-key="Bakım ve yayın 19 Bütün robot: paspas, fırça, hazne ve sensörler, 3B.">
+<div class="stage"><span class="num">19</span><a href="docs/19-bakim.html">Bakım ve yayın</a>
+<label hidden><input type="checkbox" data-done="19" aria-label="Bakım ve yayın tamamlandı">Tamam</label></div>
+<div class="figs"><a class="figure" href="visuals/01-robot-3b.html" data-acik="visuals/01-robot-3b.html" data-koyu="visuals/01-robot-3b.html"><img src="visuals/png/01-robot-3b.png" loading="lazy" alt=""><span>Bütün robot: paspas, fırça, hazne ve sensörler, 3B.</span></a></div></li></ol></section></div></div></main>
+<footer class="wrap foot"><a href="baski/rehber.html#surum">v2.0.0 · Sürüm notları</a><a href="baski/LISANS.txt">Model lisansı</a><a href="https://github.com/kaansavukduran/temizrobot">Kaynak kod</a><a href="https://github.com/kaansavukduran/temizrobot/blob/HEAD/CREDITS.md">IBM Plex · Three.js · Katkılar</a></footer>
+</body></html>

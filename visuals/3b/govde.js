@@ -45,7 +45,7 @@ export const GROUPS = [A, U, D];
 
 // Parça başına yapım kartı. q.js bunu make.js kaydının üstüne yazar.
 const BASKI = "3B baskı hizmeti veren atölyeler", KIRT = "Kırtasiye", HIRD = "Hırdavat", ELEK = "Elektronik komponent mağazaları";
-const ceyrek = (ad, n, dekota) => ({ steps: [`hardware/stl/${ad}-${n}.stl dosyasını aç ve dilimleyicide bas (%30 dolgu, 0,2 mm katman, destek yok).`, "Bindirme yüzlerindeki çapağı zımparala.", "Komşu çeyrekle masada dene: yüzeyler aynı hizada olmalı.", dekota] });
+const ceyrek = (ad, n, dekota) => ({ steps: [`hardware/stl/${ad}-${n}.stl dosyasını aç ve dilimleyicide bas (%${ad==="taban"?30:25} dolgu, 0,2 mm katman, destek yok).`, "Bindirme yüzlerindeki çapağı zımparala.", "Komşu çeyrekle masada dene: yüzeyler aynı hizada olmalı.", dekota] });
 export const MAKE = {
   DESTEK: { mode: "diy", difficulty: 1, time: "5 dk", why: "Evdeki dört eş yükseklikte kitap veya kutu yeter.", materials: ["Eş yükseklikte 4 kitap, kutu veya tahta blok (yaklaşık 55 mm)"], tools: ["Cetvel"], steps: ["Dört bloğu 20 cm aralıkla kare yap.", "Yüksekliklerini cetvelle karşılaştır.", "Taban plakasını tekerlek yuvaları bloklara değmeyecek şekilde koy."], check: "Plaka sallanmaz. Altına elin rahat girer.", joins: "Taban plakası blokların üstüne konur. Vidalanmaz.", connects: ["G1-1"] },
   "G1-1": ceyrek("taban", 1, "Dekota: şablonun G1 sayfalarını kullan; çeyreğe bölme."),

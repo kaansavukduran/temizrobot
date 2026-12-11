@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baskı dosyaları · Örümcek Temizlik Robotu</title>
+<link rel="icon" href="data:,">
+<script>try{if(localStorage.tema==="light")document.documentElement.dataset.theme="light"}catch{}</script>
+<link rel="stylesheet" href="../site/tema.css">
+<link rel="stylesheet" href="../site/rehber.css">
+<link rel="stylesheet" href="../site/atolye.css">
+<script defer src="../site/atolye.js"></script>
+</head>
+<body><a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="mast wrap"><a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path d="M5 13h7l3-6m16 6h-7l-3-6M5 23h7l3 6m16-6h-7l-3 6"/><circle cx="18" cy="18" r="4" fill="currentColor"/></svg>Örümcek</a>
+<nav aria-label="Ana menü"><a href="../index.html#rehber">Rehber</a><a href="../visuals/01-robot-3b.html">3B model</a><a href="../baski/" aria-current="page">Baskı dosyaları</a><a href="../docs/02-malzeme-listesi.html">Malzemeler</a></nav>
+<button class="tema" type="button" id="tema" hidden>Açık tema</button></header>
+<main id="icerik" tabindex="-1" class="wrap"><section class="intro"><div><h1>Baskı dosyaları</h1>
+<p>Bir robot için <b>40 parça</b>. Tüm seti indir veya aşağıdan yedek parçanı seç. Dosyalar milimetre cinsinden ve filament baskı yönünde.</p>
+<div class="actions"><a class="btn" href="paketler/tum.zip" download>Tüm seti indir ↓ ZIP</a><a href="rehber.html">İlk baskım</a></div></div>
+<aside><b>Yazıcın yok mu?</b><p>Parçaları bir atölyeye gönder veya iki plakayı kendin kes.</p><a href="rehber.html#hizmet">Sipariş ve kesim rehberi</a> · <a download href="../hardware/templates/sablonlar.pdf">A4 PDF</a></aside></section>
+<details id="paketler"><summary>Grup paketleri ve düzenlenebilir CAD dosyaları</summary><div class="packs"><a download href="paketler/plakalar.zip">Taban ve ara kat (8) ↓</a>
+<a download href="paketler/kabuk.zip">Kabuk ve bacaklar (16) ↓</a>
+<a download href="paketler/temizlik.zip">Tampon ve temizlik (5) ↓</a>
+<a download href="paketler/baglantilar.zip">Motor, sensör ve fırça bağlantıları (11) ↓</a>
+<a download href="paketler/recine.zip">Reçine adayları · deneysel (8) ↓</a>
+<a download href="paketler/dekota.zip">Dekota için PDF ve kalan parçalar (32) ↓</a>
+<a download href="paketler/cad.zip">OpenSCAD kaynakları ↓</a></div></details>
+<p class="note">Dijital olarak denetlendi. Fiziksel baskı doğrulanmadı. Ayarlar filament için öneridir. <a href="rehber.html#recine">Reçine uyarıları</a> · <a href="LISANS.txt">Kişisel ve eğitim amaçlı kullanım</a></p>
+<div class="search" hidden><label>Parça bul<input type="search" placeholder="Örn. G3, tampon, PETG"></label>
+<label>Üretim yöntemi<select><option value="">Filament · tümü</option><option value="resin">Reçine adayları</option></select></label><output aria-live="polite"></output></div>
+<nav class="jump" aria-label="Parça grupları"><a href="#G1">G1 Taban plakası</a><a href="#G2">G2 Elektronik ara katı</a><a href="#G3">G3 Kabuk ve bacaklar</a><a href="#G4">G4 Ön tampon</a><a href="#G5">G5 Hazne ve hava yolu</a><a href="#G6">G6 Motor bağlantıları</a><a href="#G7">G7 Sensör tutucuları</a><a href="#G8">G8 Fırça adaptörü</a></nav>
+<section class="family" id="G1"><h2><span>G1</span> Taban plakası</h2><ul><li id="taban-1" data-part data-key="G1 taban-1 G1-1 Taban · 1 (sol ön) PETG" >
+<div><h3>Taban · 1 (sol ön)</h3><code>taban-1.stl</code><p>139,95 × 137,49 × 4 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G1-1">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-1">Adım 13.1</a></div>
+<div><strong>PETG · %30 dolgu · 3 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="taban-1" aria-label="Taban · 1 (sol ön) 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/taban-1.stl" aria-label="Taban · 1 (sol ön) STL indir">STL indir ↓</a></div></li>
+<li id="taban-2" data-part data-key="G1 taban-2 G1-2 Taban · 2 (sol arka) PETG" >
+<div><h3>Taban · 2 (sol arka)</h3><code>taban-2.stl</code><p>155,95 × 137,49 × 4 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G1-2">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-1">Adım 13.1</a></div>
+<div><strong>PETG · %30 dolgu · 3 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="taban-2" aria-label="Taban · 2 (sol arka) 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/taban-2.stl" aria-label="Taban · 2 (sol arka) STL indir">STL indir ↓</a></div></li>
+<li id="taban-3" data-part data-key="G1 taban-3 G1-3 Taban · 3 (sağ arka) PETG" >
+<div><h3>Taban · 3 (sağ arka)</h3><code>taban-3.stl</code><p>155,95 × 153,49 × 4 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G1-3">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-1">Adım 13.1</a></div>
+<div><strong>PETG · %30 dolgu · 3 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="taban-3" aria-label="Taban · 3 (sağ arka) 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/taban-3.stl" aria-label="Taban · 3 (sağ arka) STL indir">STL indir ↓</a></div></li>
+<li id="taban-4" data-part data-key="G1 taban-4 G1-4 Taban · 4 (sağ ön) PETG" >
+<div><h3>Taban · 4 (sağ ön)</h3><code>taban-4.stl</code><p>139,95 × 153,49 × 4 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G1-4">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-1">Adım 13.1</a></div>
+<div><strong>PETG · %30 dolgu · 3 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="taban-4" aria-label="Taban · 4 (sağ ön) 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/taban-4.stl" aria-label="Taban · 4 (sağ ön) STL indir">STL indir ↓</a></div></li></ul></section>
+<section class="family" id="G2"><h2><span>G2</span> Elektronik ara katı</h2><ul><li id="ara-kat-1" data-part data-key="G2 ara-kat-1 G2-1 Ara kat · 1 (sol ön) PETG" >
+<div><h3>Ara kat · 1 (sol ön)</h3><code>ara-kat-1.stl</code><p>125,95 × 125,95 × 3 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G2-1">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-5">Adım 13.5</a></div>
+<div><strong>PETG · %25 dolgu · 3 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="ara-kat-1" aria-label="Ara kat · 1 (sol ön) 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/ara-kat-1.stl" aria-label="Ara kat · 1 (sol ön) STL indir">STL indir ↓</a></div></li>
+<li id="ara-kat-2" data-part data-key="G2 ara-kat-2 G2-2 Ara kat · 2 (sol arka) PETG" >
+<div><h3>Ara kat · 2 (sol arka)</h3><code>ara-kat-2.stl</code><p>141,95 × 125,95 × 3 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G2-2">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-5">Adım 13.5</a></div>
+<div><strong>PETG · %25 dolgu · 3 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="ara-kat-2" aria-label="Ara kat · 2 (sol arka) 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/ara-kat-2.stl" aria-label="Ara kat · 2 (sol arka) STL indir">STL indir ↓</a></div></li>
+<li id="ara-kat-3" data-part data-key="G2 ara-kat-3 G2-3 Ara kat · 3 (sağ arka) PETG" >
+<div><h3>Ara kat · 3 (sağ arka)</h3><code>ara-kat-3.stl</code><p>141,95 × 141,95 × 3 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G2-3">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-5">Adım 13.5</a></div>
+<div><strong>PETG · %25 dolgu · 3 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="ara-kat-3" aria-label="Ara kat · 3 (sağ arka) 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/ara-kat-3.stl" aria-label="Ara kat · 3 (sağ arka) STL indir">STL indir ↓</a></div></li>
+<li id="ara-kat-4" data-part data-key="G2 ara-kat-4 G2-4 Ara kat · 4 (sağ ön) PETG" >
+<div><h3>Ara kat · 4 (sağ ön)</h3><code>ara-kat-4.stl</code><p>125,95 × 141,95 × 3 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G2-4">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-5">Adım 13.5</a></div>
+<div><strong>PETG · %25 dolgu · 3 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="ara-kat-4" aria-label="Ara kat · 4 (sağ ön) 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/ara-kat-4.stl" aria-label="Ara kat · 4 (sağ ön) STL indir">STL indir ↓</a></div></li></ul></section>
+<section class="family" id="G3"><h2><span>G3</span> Kabuk ve bacaklar</h2><ul><li id="kabuk-1" data-part data-key="G3 kabuk-1 G3-1 Kabuk · 1 (sol ön) PLA" >
+<div><h3>Kabuk · 1 (sol ön)</h3><code>kabuk-1.stl</code><p>139,95 × 139,95 × 24,78 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-1">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %15 dolgu · 3 duvar</strong><p>Tablada alt kenar · Destek: Tabladan ağaç destek</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="kabuk-1" aria-label="Kabuk · 1 (sol ön) 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/kabuk-1.stl" aria-label="Kabuk · 1 (sol ön) STL indir">STL indir ↓</a></div></li>
+<li id="kabuk-2" data-part data-key="G3 kabuk-2 G3-2 Kabuk · 2 (sol arka) PLA" >
+<div><h3>Kabuk · 2 (sol arka)</h3><code>kabuk-2.stl</code><p>139,95 × 139,95 × 24,4 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-2">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %15 dolgu · 3 duvar</strong><p>Tablada alt kenar · Destek: Tabladan ağaç destek</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="kabuk-2" aria-label="Kabuk · 2 (sol arka) 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/kabuk-2.stl" aria-label="Kabuk · 2 (sol arka) STL indir">STL indir ↓</a></div></li>
+<li id="kabuk-3" data-part data-key="G3 kabuk-3 G3-3 Kabuk · 3 (sağ arka) PLA" >
+<div><h3>Kabuk · 3 (sağ arka)</h3><code>kabuk-3.stl</code><p>139,95 × 139,95 × 24,4 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-3">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %15 dolgu · 3 duvar</strong><p>Tablada alt kenar · Destek: Tabladan ağaç destek</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="kabuk-3" aria-label="Kabuk · 3 (sağ arka) 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/kabuk-3.stl" aria-label="Kabuk · 3 (sağ arka) STL indir">STL indir ↓</a></div></li>
+<li id="kabuk-4" data-part data-key="G3 kabuk-4 G3-4 Kabuk · 4 (sağ ön) PLA" >
+<div><h3>Kabuk · 4 (sağ ön)</h3><code>kabuk-4.stl</code><p>139,95 × 139,95 × 24,78 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-4">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %15 dolgu · 3 duvar</strong><p>Tablada alt kenar · Destek: Tabladan ağaç destek</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="kabuk-4" aria-label="Kabuk · 4 (sağ ön) 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/kabuk-4.stl" aria-label="Kabuk · 4 (sağ ön) STL indir">STL indir ↓</a></div></li>
+<li id="kabuk-serit-1" data-part data-key="G3 kabuk-serit-1 G3-S Kabuk ek şeridi · 1 PLA" >
+<div><h3>Kabuk ek şeridi · 1</h3><code>kabuk-serit-1.stl</code><p>83 × 16 × 8,57 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-S">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %100 dolgu</strong><p>Tablada iç yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="kabuk-serit-1" aria-label="Kabuk ek şeridi · 1 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/kabuk-serit-1.stl" aria-label="Kabuk ek şeridi · 1 STL indir">STL indir ↓</a></div></li>
+<li id="kabuk-serit-2" data-part data-key="G3 kabuk-serit-2 G3-S Kabuk ek şeridi · 2 PLA" >
+<div><h3>Kabuk ek şeridi · 2</h3><code>kabuk-serit-2.stl</code><p>16 × 83 × 8,57 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-S">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %100 dolgu</strong><p>Tablada iç yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="kabuk-serit-2" aria-label="Kabuk ek şeridi · 2 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/kabuk-serit-2.stl" aria-label="Kabuk ek şeridi · 2 STL indir">STL indir ↓</a></div></li>
+<li id="kabuk-serit-3" data-part data-key="G3 kabuk-serit-3 G3-S Kabuk ek şeridi · 3 PLA" >
+<div><h3>Kabuk ek şeridi · 3</h3><code>kabuk-serit-3.stl</code><p>83 × 16 × 8,57 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-S">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %100 dolgu</strong><p>Tablada iç yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="kabuk-serit-3" aria-label="Kabuk ek şeridi · 3 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/kabuk-serit-3.stl" aria-label="Kabuk ek şeridi · 3 STL indir">STL indir ↓</a></div></li>
+<li id="kabuk-serit-4" data-part data-key="G3 kabuk-serit-4 G3-S Kabuk ek şeridi · 4 PLA" >
+<div><h3>Kabuk ek şeridi · 4</h3><code>kabuk-serit-4.stl</code><p>16 × 83 × 8,57 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-S">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %100 dolgu</strong><p>Tablada iç yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="kabuk-serit-4" aria-label="Kabuk ek şeridi · 4 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/kabuk-serit-4.stl" aria-label="Kabuk ek şeridi · 4 STL indir">STL indir ↓</a></div></li>
+<li id="bacak-1" data-part data-key="G3 bacak-1 G3-K Süs bacağı · 1 PLA" data-resin>
+<div><h3>Süs bacağı · 1</h3><code>bacak-1.stl</code><p>31,9 × 20,11 × 2,99 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-K">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %100 dolgu</strong><p>Tablada düz yan · Destek: Yok</p>
+<a href="rehber.html#recine">Reçine adayı · deneysel</a>
+</div>
+<div class="downloads"><button type="button" hidden data-preview="bacak-1" aria-label="Süs bacağı · 1 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/bacak-1.stl" aria-label="Süs bacağı · 1 STL indir">STL indir ↓</a></div></li>
+<li id="bacak-2" data-part data-key="G3 bacak-2 G3-K Süs bacağı · 2 PLA" data-resin>
+<div><h3>Süs bacağı · 2</h3><code>bacak-2.stl</code><p>31,9 × 20,11 × 2,99 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-K">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %100 dolgu</strong><p>Tablada düz yan · Destek: Yok</p>
+<a href="rehber.html#recine">Reçine adayı · deneysel</a>
+</div>
+<div class="downloads"><button type="button" hidden data-preview="bacak-2" aria-label="Süs bacağı · 2 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/bacak-2.stl" aria-label="Süs bacağı · 2 STL indir">STL indir ↓</a></div></li>
+<li id="bacak-3" data-part data-key="G3 bacak-3 G3-B Süs bacağı · 3 PLA" data-resin>
+<div><h3>Süs bacağı · 3</h3><code>bacak-3.stl</code><p>31,58 × 19,67 × 2,79 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-B">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %100 dolgu</strong><p>Tablada düz yan · Destek: Yok</p>
+<a href="rehber.html#recine">Reçine adayı · deneysel</a>
+</div>
+<div class="downloads"><button type="button" hidden data-preview="bacak-3" aria-label="Süs bacağı · 3 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/bacak-3.stl" aria-label="Süs bacağı · 3 STL indir">STL indir ↓</a></div></li>
+<li id="bacak-4" data-part data-key="G3 bacak-4 G3-B Süs bacağı · 4 PLA" data-resin>
+<div><h3>Süs bacağı · 4</h3><code>bacak-4.stl</code><p>31,58 × 19,67 × 2,79 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-B">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %100 dolgu</strong><p>Tablada düz yan · Destek: Yok</p>
+<a href="rehber.html#recine">Reçine adayı · deneysel</a>
+</div>
+<div class="downloads"><button type="button" hidden data-preview="bacak-4" aria-label="Süs bacağı · 4 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/bacak-4.stl" aria-label="Süs bacağı · 4 STL indir">STL indir ↓</a></div></li>
+<li id="bacak-5" data-part data-key="G3 bacak-5 G3-B Süs bacağı · 5 PLA" data-resin>
+<div><h3>Süs bacağı · 5</h3><code>bacak-5.stl</code><p>31,58 × 19,67 × 2,79 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-B">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %100 dolgu</strong><p>Tablada düz yan · Destek: Yok</p>
+<a href="rehber.html#recine">Reçine adayı · deneysel</a>
+</div>
+<div class="downloads"><button type="button" hidden data-preview="bacak-5" aria-label="Süs bacağı · 5 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/bacak-5.stl" aria-label="Süs bacağı · 5 STL indir">STL indir ↓</a></div></li>
+<li id="bacak-6" data-part data-key="G3 bacak-6 G3-B Süs bacağı · 6 PLA" data-resin>
+<div><h3>Süs bacağı · 6</h3><code>bacak-6.stl</code><p>31,58 × 19,67 × 2,79 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-B">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %100 dolgu</strong><p>Tablada düz yan · Destek: Yok</p>
+<a href="rehber.html#recine">Reçine adayı · deneysel</a>
+</div>
+<div class="downloads"><button type="button" hidden data-preview="bacak-6" aria-label="Süs bacağı · 6 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/bacak-6.stl" aria-label="Süs bacağı · 6 STL indir">STL indir ↓</a></div></li>
+<li id="bacak-7" data-part data-key="G3 bacak-7 G3-B Süs bacağı · 7 PLA" data-resin>
+<div><h3>Süs bacağı · 7</h3><code>bacak-7.stl</code><p>31,58 × 19,67 × 2,79 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-B">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %100 dolgu</strong><p>Tablada düz yan · Destek: Yok</p>
+<a href="rehber.html#recine">Reçine adayı · deneysel</a>
+</div>
+<div class="downloads"><button type="button" hidden data-preview="bacak-7" aria-label="Süs bacağı · 7 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/bacak-7.stl" aria-label="Süs bacağı · 7 STL indir">STL indir ↓</a></div></li>
+<li id="bacak-8" data-part data-key="G3 bacak-8 G3-B Süs bacağı · 8 PLA" data-resin>
+<div><h3>Süs bacağı · 8</h3><code>bacak-8.stl</code><p>31,58 × 19,67 × 2,79 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G3-B">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-6">Adım 13.6</a></div>
+<div><strong>PLA · %100 dolgu</strong><p>Tablada düz yan · Destek: Yok</p>
+<a href="rehber.html#recine">Reçine adayı · deneysel</a>
+</div>
+<div class="downloads"><button type="button" hidden data-preview="bacak-8" aria-label="Süs bacağı · 8 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/bacak-8.stl" aria-label="Süs bacağı · 8 STL indir">STL indir ↓</a></div></li></ul></section>
+<section class="family" id="G4"><h2><span>G4</span> Ön tampon</h2><ul><li id="tampon-sol" data-part data-key="G4 tampon-sol G4-1 Tampon · sol PETG" >
+<div><h3>Tampon · sol</h3><code>tampon-sol.stl</code><p>97,14 × 130,25 × 30 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G4-1">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-4">Adım 13.4</a></div>
+<div><strong>PETG · %40 dolgu · 4 duvar</strong><p>Tablada kılavuz dilleri · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="tampon-sol" aria-label="Tampon · sol 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/tampon-sol.stl" aria-label="Tampon · sol STL indir">STL indir ↓</a></div></li>
+<li id="tampon-sag" data-part data-key="G4 tampon-sag G4-2 Tampon · sağ PETG" >
+<div><h3>Tampon · sağ</h3><code>tampon-sag.stl</code><p>97,14 × 142,18 × 30 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G4-2">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-4">Adım 13.4</a></div>
+<div><strong>PETG · %40 dolgu · 4 duvar</strong><p>Tablada kılavuz dilleri · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="tampon-sag" aria-label="Tampon · sağ 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/tampon-sag.stl" aria-label="Tampon · sağ STL indir">STL indir ↓</a></div></li></ul></section>
+<section class="family" id="G5"><h2><span>G5</span> Hazne ve hava yolu</h2><ul><li id="hazne" data-part data-key="G5 hazne G5 Toz haznesi PETG" >
+<div><h3>Toz haznesi</h3><code>hazne.stl</code><p>95 × 116 × 36 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G5">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-3">Adım 13.3</a></div>
+<div><strong>PETG · %25 dolgu · 3 duvar</strong><p>Tablada taban · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="hazne" aria-label="Toz haznesi 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/hazne.stl" aria-label="Toz haznesi STL indir">STL indir ↓</a></div></li>
+<li id="hazne-kapak" data-part data-key="G5 hazne-kapak G5-K Hazne kapağı PETG" >
+<div><h3>Hazne kapağı</h3><code>hazne-kapak.stl</code><p>79 × 100 × 8,6 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G5-K">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-3">Adım 13.3</a></div>
+<div><strong>PETG · %25 dolgu · 3 duvar</strong><p>Tablada üst yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="hazne-kapak" aria-label="Hazne kapağı 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/hazne-kapak.stl" aria-label="Hazne kapağı STL indir">STL indir ↓</a></div></li>
+<li id="hava-kanali" data-part data-key="G5 hava-kanali G5-H Hava kanalı PETG" >
+<div><h3>Hava kanalı</h3><code>hava-kanali.stl</code><p>126 × 89 × 13 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G5-H">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-3">Adım 13.3</a></div>
+<div><strong>PETG · %20 dolgu · 3 duvar</strong><p>Tablada üst yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="hava-kanali" aria-label="Hava kanalı 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/hava-kanali.stl" aria-label="Hava kanalı STL indir">STL indir ↓</a></div></li></ul></section>
+<section class="family" id="G6"><h2><span>G6</span> Motor bağlantıları</h2><ul><li id="yatak-sol" data-part data-key="G6 yatak-sol G6 Motor yatağı · sol PETG" >
+<div><h3>Motor yatağı · sol</h3><code>yatak-sol.stl</code><p>22 × 24 × 13,3 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G6">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-2">Adım 13.2</a></div>
+<div><strong>PETG · %50 dolgu · 4 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="yatak-sol" aria-label="Motor yatağı · sol 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/yatak-sol.stl" aria-label="Motor yatağı · sol STL indir">STL indir ↓</a></div></li>
+<li id="yatak-sag" data-part data-key="G6 yatak-sag G6 Motor yatağı · sağ PETG" >
+<div><h3>Motor yatağı · sağ</h3><code>yatak-sag.stl</code><p>22 × 24 × 13,3 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G6">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-2">Adım 13.2</a></div>
+<div><strong>PETG · %50 dolgu · 4 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="yatak-sag" aria-label="Motor yatağı · sağ 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/yatak-sag.stl" aria-label="Motor yatağı · sağ STL indir">STL indir ↓</a></div></li>
+<li id="yatak-firca" data-part data-key="G6 yatak-firca G6 Motor yatağı · fırça PETG" >
+<div><h3>Motor yatağı · fırça</h3><code>yatak-firca.stl</code><p>22 × 22 × 9,5 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G6">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-2">Adım 13.2</a></div>
+<div><strong>PETG · %50 dolgu · 4 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="yatak-firca" aria-label="Motor yatağı · fırça 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/yatak-firca.stl" aria-label="Motor yatağı · fırça STL indir">STL indir ↓</a></div></li>
+<li id="kayis-sol" data-part data-key="G6 kayis-sol G6-K Motor kayışı · sol PETG" >
+<div><h3>Motor kayışı · sol</h3><code>kayis-sol.stl</code><p>22 × 5 × 2 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G6-K">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-2">Adım 13.2</a></div>
+<div><strong>PETG · %50 dolgu · 4 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="kayis-sol" aria-label="Motor kayışı · sol 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/kayis-sol.stl" aria-label="Motor kayışı · sol STL indir">STL indir ↓</a></div></li>
+<li id="kayis-sag" data-part data-key="G6 kayis-sag G6-K Motor kayışı · sağ PETG" >
+<div><h3>Motor kayışı · sağ</h3><code>kayis-sag.stl</code><p>22 × 5 × 2 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G6-K">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-2">Adım 13.2</a></div>
+<div><strong>PETG · %50 dolgu · 4 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="kayis-sag" aria-label="Motor kayışı · sağ 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/kayis-sag.stl" aria-label="Motor kayışı · sağ STL indir">STL indir ↓</a></div></li></ul></section>
+<section class="family" id="G7"><h2><span>G7</span> Sensör tutucuları</h2><ul><li id="tof-tutucu-sag" data-part data-key="G7 tof-tutucu-sag G7-T Mesafe sensörü tutucusu · sağ PLA" >
+<div><h3>Mesafe sensörü tutucusu · sağ</h3><code>tof-tutucu-sag.stl</code><p>16,54 × 17,28 × 8 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G7-T">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-5">Adım 13.5</a></div>
+<div><strong>PLA · %50 dolgu · 3 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="tof-tutucu-sag" aria-label="Mesafe sensörü tutucusu · sağ 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/tof-tutucu-sag.stl" aria-label="Mesafe sensörü tutucusu · sağ STL indir">STL indir ↓</a></div></li>
+<li id="tof-tutucu-on" data-part data-key="G7 tof-tutucu-on G7-T Mesafe sensörü tutucusu · ön PLA" >
+<div><h3>Mesafe sensörü tutucusu · ön</h3><code>tof-tutucu-on.stl</code><p>9 × 15 × 8 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G7-T">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-5">Adım 13.5</a></div>
+<div><strong>PLA · %50 dolgu · 3 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="tof-tutucu-on" aria-label="Mesafe sensörü tutucusu · ön 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/tof-tutucu-on.stl" aria-label="Mesafe sensörü tutucusu · ön STL indir">STL indir ↓</a></div></li>
+<li id="tof-tutucu-sol" data-part data-key="G7 tof-tutucu-sol G7-T Mesafe sensörü tutucusu · sol PLA" >
+<div><h3>Mesafe sensörü tutucusu · sol</h3><code>tof-tutucu-sol.stl</code><p>16,54 × 17,28 × 8 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G7-T">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-5">Adım 13.5</a></div>
+<div><strong>PLA · %50 dolgu · 3 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="tof-tutucu-sol" aria-label="Mesafe sensörü tutucusu · sol 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/tof-tutucu-sol.stl" aria-label="Mesafe sensörü tutucusu · sol STL indir">STL indir ↓</a></div></li>
+<li id="switch-tutucu-sol" data-part data-key="G7 switch-tutucu-sol G7-S Tampon anahtarı tutucusu · sol PLA" >
+<div><h3>Tampon anahtarı tutucusu · sol</h3><code>switch-tutucu-sol.stl</code><p>19,66 × 18,03 × 10 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G7-S">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-2">Adım 13.2</a></div>
+<div><strong>PLA · %50 dolgu · 3 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="switch-tutucu-sol" aria-label="Tampon anahtarı tutucusu · sol 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/switch-tutucu-sol.stl" aria-label="Tampon anahtarı tutucusu · sol STL indir">STL indir ↓</a></div></li>
+<li id="switch-tutucu-sag" data-part data-key="G7 switch-tutucu-sag G7-S Tampon anahtarı tutucusu · sağ PLA" >
+<div><h3>Tampon anahtarı tutucusu · sağ</h3><code>switch-tutucu-sag.stl</code><p>19,66 × 18,03 × 10 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G7-S">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-2">Adım 13.2</a></div>
+<div><strong>PLA · %50 dolgu · 3 duvar</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+</div>
+<div class="downloads"><button type="button" hidden data-preview="switch-tutucu-sag" aria-label="Tampon anahtarı tutucusu · sağ 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/switch-tutucu-sag.stl" aria-label="Tampon anahtarı tutucusu · sağ STL indir">STL indir ↓</a></div></li></ul></section>
+<section class="family" id="G8"><h2><span>G8</span> Fırça adaptörü</h2><ul><li id="firca-ara-parca" data-part data-key="G8 firca-ara-parca G8 Yan fırça adaptörü PETG" >
+<div><h3>Yan fırça adaptörü</h3><code>firca-ara-parca.stl</code><p>5 × 5 × 6,4 mm · 1 adet</p>
+<a href="../visuals/13-govde-3b.html#G8">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-2">Adım 13.2</a></div>
+<div><strong>PETG · %100 dolgu</strong><p>Tablada alt yüz · Destek: Yok</p>
+
+<strong class="warn">Önce fırça göbeğini ölç. Bu model 5 mm içindir.</strong></div>
+<div class="downloads"><button type="button" hidden data-preview="firca-ara-parca" aria-label="Yan fırça adaptörü 3B önizleme">3B incele</button>
+<a class="outline" download href="../hardware/stl/firca-ara-parca.stl" aria-label="Yan fırça adaptörü STL indir">STL indir ↓</a></div></li></ul></section>
+<dialog id="preview" aria-labelledby="piece"><form method="dialog"><h2 id="piece"></h2><button>Kapat</button></form>
+<div id="viewport"></div><p id="info" role="status"></p><div class="actions"><button type="button" id="direction">Montaj yönüne geç</button><a id="save" download>STL indir ↓</a></div></dialog>
+<script type="importmap">{"imports":{"three":"../visuals/3b/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="../site/preview.js"></script></main>
+<footer class="wrap foot"><a href="../baski/rehber.html#surum">v2.0.0 · Sürüm notları</a><a href="../baski/LISANS.txt">Model lisansı</a><a href="https://github.com/kaansavukduran/temizrobot">Kaynak kod</a><a href="https://github.com/kaansavukduran/temizrobot/blob/HEAD/CREDITS.md">IBM Plex · Three.js · Katkılar</a></footer>
+</body></html>

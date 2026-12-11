@@ -1,0 +1,59 @@
+<div class="read">
+<article class="metin">
+<h1>İlk baskıdan montaja</h1>
+<p>Gövdeyi 40 plastik parçadan birleştireceksin. Elektronik kartları, motorları ve vidaları ayrı al. <a href="./">Dosyaları aç</a> · <a href="../docs/02-malzeme-listesi.html">Alışveriş listesi</a></p>
+<blockquote>Önce <a href="../docs/03-guvenlik.html">güvenlik kurallarını</a> oku. Bu sürümde ölçüler bilgisayarda denetlendi. Parçaların fiziksel uyumu ve dayanımı henüz doğrulanmadı.</blockquote>
+<h2 id="basla">Hangi yolu seçmeliyim?</h2>
+<ul>
+<li><b>Plastik tel kullanan yazıcım var.</b> Filament yoluyla tüm seti hazırlayabilirsin. 220 × 220 mm kullanılabilir tabla alanı önerilir. Küçük tablalarda her parçayı destek ve kenar payıyla kontrol et.</li>
+<li><b>Sıvı reçineli yazıcım var.</b> Önce <a href="#recine">reçine bölümünü</a> oku. Sekiz süs bacağını deneme adayı olarak ayırdık. Kalan parçalar için filament baskı hizmeti al.</li>
+<li><b>Yazıcım yok.</b> <a href="#hizmet">Atölyeye sipariş ver</a> veya tabanla ara katı şablondan kes.</li>
+</ul>
+<h2 id="filament">Filamentle ilk parçan</h2>
+<p>FDM veya FFF yazıcı plastik teli eritip katmanlar halinde dizer. PLA kolay basılan bir plastik. PETG genellikle ısıya daha dayanıklıdır. Malzeme üreticisinin sıcaklık ve tabla önerilerini kullan.</p>
+<ol>
+<li>Yazıcıyı sağlam bir yüzeye yerleştir. Ortamı havalandır. Sıcak memeye, tablaya ve hareketli parçalara dokunma.</li>
+<li><a download href="../hardware/stl/tof-tutucu-on.stl">Ön sensör tutucusunu indir</a>. Bilgisayarda PrusaSlicer veya Cura gibi bir dilimleyici aç. Kendi yazıcını, meme çapını ve filamentini seç.</li>
+<li>STL'yi içe aktar. Ölçek %100 ve birim mm olsun. Ön tutucu 9 × 15 × 8 mm görünmeli. İnç dönüşümünü ve otomatik küçültmeyi reddet.</li>
+<li>Dosyayı tablanın ortasına yerleştir. Başlangıç için 0,4 mm meme, 0,2 mm katman, PLA, %50 dolgu ve üç duvar dene. Bu parçada destek önerilmiyor.</li>
+<li>Dilimle. Katmanları alttan üste gez. Havada başlayan yüzey, kapanmış delik veya tabla dışına taşan çizgi varsa baskıya geçme.</li>
+<li>Makineye özel çıktıyı yazıcının kılavuzuna göre aktar. İlk katmanı izle. Parça kalkarsa baskıyı durdur. Tabla soğuyunca parçayı çıkar.</li>
+<li>Kumpasla ölç. Sensörün oturuşunu güç kapalıyken dene. Kartı sıkıştırma. Uyum sağlanınca kalan parçaları <a href="./#G1">katalog ayarlarıyla</a> hazırla.</li>
+</ol>
+<p>Her STL'den bir tane gerekir. İlk denemen uygunsa o parçayı ikinci kez basma. Taban, ara kat ve kabuk dörder çeyrektir. Çeyrekleri ayna görüntüsüne çevirme. Destek izlerini dikişlerden ve vida yuvalarından temizle. Önce yapıştırıcısız dene.</p>
+<h2 id="recine">Sıvı reçineyle baskı</h2>
+<p>SLA, MSLA ve DLP yazıcılarda ışık sıvı reçineyi sertleştirir. Ayrıntı iyi çıkabilir ama ince pimler kırılabilir. <a href="paketler/recine.zip" download>Sekiz dekoratif bacak</a> yalnızca deneme adayıdır. Tampon, motor bağlantıları, fırça adaptörü ve yük taşıyan kısımlar için bu sürümde reçine önerilmez.</p>
+<blockquote><b>Sıvı reçine cilde ve göze zarar verebilir.</b> Reçinenin ve temizleyicinin güvenlik bilgi formlarını oku. Üreticinin belirttiği kimyasala dayanıklı eldiveni ve sıçrama gözlüğünü kullan. Etkin havalandırma ve uygun atık imkânı yoksa atölye seç.</blockquote>
+<ol>
+<li>Reçine üreticisinin yazıcın için verdiği profili seç. Pimler için darbe dayanımı ve boyutsal çekme verilerini incele. Malzeme verisi yoksa filament seç.</li>
+<li>Önce bir bacak aç. Milimetre ve %100 ölçeği koru. Katalogdaki doluluk, duvar ve tabla yönü filament içindir. Reçine dilimleyicisinde yönü ve destekleri yeniden belirle. Destekleri bağlantı piminden uzak tut.</li>
+<li>Her katmanda desteksiz ada ve sıvı hapseden boşluk olup olmadığına bak. Küçük bacakları içi boşaltmadan dene. Tabla sınırına destekler de sığmalı.</li>
+<li>Yıkama, destek sökme, kurutma ve son UV kürünü malzeme talimatındaki sıra ve sürelerle uygula. Yanıcı temizleyicileri ısıdan uzak tut. Tam kürlenmeden parçayı robota takma.</li>
+<li>Pim ve kabuk uyumunu kontrol et. Çatlak, eğrilik veya yapışkan yüzey varsa parçayı kullanma. Diğer bacaklara ancak denemeden sonra geç.</li>
+</ol>
+<p>Atık reçineyi, kirli yıkama sıvısını ve bulaşmış sarfları uygun kaplarda ayrı tut. Lavaboya dökme. Su ile yıkanan reçinenin atık suyunu da yerel tehlikeli atık kurallarına göre teslim et.</p>
+<h2 id="hizmet">Yazıcısız üretim</h2>
+<p><a href="paketler/tum.zip" download>Tam seti</a> ve şu sipariş metnini atölyeye gönder. Önce yan fırçanın göbek çapını doğrula.</p>
+<blockquote>Her STL'den bir adet, mm biriminde, %100 ölçekte filament baskı istiyorum. OKU.txt içindeki malzemeleri ve baskı yönlerini kontrol eder misiniz? Delik ve geçme yüzeylerini koruyun. Ölçek değişikliği veya dosya onarımı gerekirse baskıdan önce bilgi verin. Dosyalar yalnız bu sipariş içindir.</blockquote>
+<p><b>İki plakayı kendin kesmek için</b> <a href="paketler/dekota.zip" download>PDF ve 32 parçayı indir</a>. PDF'yi A4 gerçek boyutta bas. Sayfaya sığdırmayı kapat. İlk sayfadaki kare iki yönde de 50 mm, her sayfadaki çizgi 20 mm olmalı. Doğru değilse kesme.</p>
+<p>Tabanda 4 mm, ara katta 3 mm levha CAD kalınlığıyla eşleşir. Şablondaki 5 mm taban seçeneği yükseklik ve geçme paylarını değiştirir. Ayrıca denemeden kullanma. İşaretleri çakıştırıp 10 mm bindirmeyle sayfaları birleştir. Levhayı sabitle. Bıçağı kendinden uzağa sür ve delme sırasında gözlük tak. <a href="../docs/13-govde.html">Montajı izle</a>.</p>
+<h2 id="vida">Vida ve bağlantılar</h2>
+<p>M2 ve M3 yaklaşık 2 ve 3 mm diş çapını belirtir. İkinci sayı uzunluktur. Somun vidayı tutar, pul yükü dağıtır. Aralık parçası kartın altını ve katları ayırır. Aşama 13'teki her adım için vidaları ayrı kutuya koy. M3 aralık parçalarının dördü de 48 mm olmalı. Uzun vida kart veya pile değiyorsa güç verme.</p>
+<h2 id="hata">Baskı hataları</h2>
+<table><thead><tr><th>Belirti</th><th>Önce dene</th></tr></thead><tbody>
+<tr><td>Köşeler kalkıyor</td><td>Tabla temizliğini, ilk katmanı ve malzeme profilini kontrol et. Gerekirse kenar desteği ekle.</td></tr>
+<tr><td>Delik dar</td><td>Desteği temizle. Ölçeği ve ilk katman taşmasını incele. Tüm modeli büyütme.</td></tr>
+<tr><td>Pim kırılıyor</td><td>Zorlamayı bırak. Katman yönü ve malzeme dayanımını kontrol et. Çatlak parçayı değiştir.</td></tr>
+<tr><td>Destek izi var</td><td>Temas yüzünü incele. Dikişleri hafifçe düzelt. Reçinede tam kür ve toz güvenliği kurallarını izle.</td></tr>
+<tr><td>Fırça oturmuyor</td><td>G8 için göbeği ölç. 5 mm değilse <a href="../docs/13-govde.html#montaj-2">adaptörü uyarla</a>.</td></tr>
+</tbody></table>
+<h2 id="yedek">Yedek parça ve sık sorular</h2>
+<details><summary>Tek parçayı nasıl değiştiririm?</summary><p>Robotu kapat ve gücü ayır. <a href="../visuals/13-govde-3b.html">Modelden</a> parçayı seç. Adını, yönünü ve sürümünü eski parçayla karşılaştır. İlgili STL'yi indir. Montajı yapıştırmadan dene, ardından ilgili aşamadaki başarı kontrolünü uygula.</p></details>
+<details><summary>Hepsini aynı anda mı basmalıyım?</summary><p>Hayır. Önce geçmeleri dene. Başarılı parçaları işaretle. Süre ve gram bilgisi için dilimleyicinin kendi hesabına bak.</p></details>
+<details><summary>Elektronik parçaları da basabilir miyim?</summary><p>Hayır. P kodları satın alınan parçaları, G kodları gövde gruplarını gösterir. Servo seçeneği masa deneyi içindir. Kabukta servo yuvası yoktur.</p></details>
+<h2 id="sozluk">Terimler</h2>
+<p><b>CAD</b> düzenlenebilir tasarım. <b>STL</b> yüzeyi üçgenlerle tarif eden dosya. <b>Dilimleyici</b> modeli yazıcı katmanlarına ayıran program. <b>Dolgu</b> iç yapının yoğunluğu. <b>Duvar</b> dış çizgiyi izleyen kat sırası. <b>Destek</b> boşluğa uzanan yüzeylerin geçici taşıyıcısı. <b>Kürleme</b> reçinenin ışıkla sertleşmesi.</p>
+<h2 id="surum">v2.0.0 · Sürüm notları</h2>
+<p>Bu sürüm 40 STL'yi tek katalogda toplar. Kabuk 1 ve 3'te sıfır alanlı yüzler yeniden üçgenlendi. Dış ölçüler değişmedi. Eski baskıları sırf bu düzeltme için yenileme. Daha önce basılmış taban ve ara katın kablo ve bağlantı deliklerini Aşama 14 ile karşılaştır.</p>
+<p>Ölçü tablosu, tekli ve toplu indirme, reçine adayları, ilerleme işaretleri ve bağlantı kaybını bildiren yeni telefon kumandası eklendi. Kumanda değişikliği için <a href="../docs/16-telefon-sayfasi.html">yazılımı güncelle</a>. <a href="LISANS.txt">Model kullanım koşulları</a>.</p>
+</article><nav id="icindekiler" aria-label="Bu sayfada"></nav></div>

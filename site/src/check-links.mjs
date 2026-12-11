@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const files = [
   ...readdirSync(join(ROOT, "docs")).filter((f) => f.endsWith(".md")).map((f) => join(ROOT, "docs", f)),
-  ...["README.md", "CREDITS.md", "index.html", "_layouts/default.html"].map((f) => join(ROOT, f)).filter(existsSync),
+  ...["README.md", "CREDITS.md", "index.html", "baski/index.html", "baski/rehber.html", "_layouts/default.html"].map((f) => join(ROOT, f)).filter(existsSync),
   ...readdirSync(join(ROOT, "visuals")).filter((f) => f.endsWith(".html")).map((f) => join(ROOT, "visuals", f)),
 ];
 

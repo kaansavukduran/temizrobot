@@ -1,3 +1,4 @@
+import { prints } from "./baski.js";
 // Parça balonu: modelde bir parça seçilince parçanın yanında kısa bilgi kartı açılır.
 // Kullanıcı sayfayı aşağı kaydırmadan öğrenir: hazır al mı, kendin yap mı, nasıl, neye bağlanır.
 // Motor (exploded-3d-q starter) değişmez. Bu modül window.__exploded kancasını okur ve seçimi her karede izler.
@@ -11,7 +12,24 @@ const MODES = {
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const cut = (s, n) => { s = String(s ?? ""); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; };
 
+// Anatomide G kodları birer gruptur, üretim görünümünde ayrı çeyreklerdir.
+function downloads(id) {
+  const page=location.pathname.split("/").pop();
+  const group=page==="01-robot-3b.html" || (page==="14-ana-kart-3b.html" && ["G1","G2","G4","G6"].includes(id));
+  const files=prints.filter(p=>{
+    if(page==="14-ana-kart-3b.html" && id==="G3-B")return p.id.startsWith("bacak-");
+    if(page==="14-ana-kart-3b.html" && id==="G3")return p.id.startsWith("kabuk-");
+    return group?p.group===id:p.model===id;
+  });
+  if(!files.length)return "";
+  const links=files.map(p=>`<a download href="../hardware/stl/${p.id}.stl">${esc(p.name)} · STL ↓</a>`).join("");
+  return `<div class="indir"><a href="../baski/#${files.length===1?files[0].id:files[0].group}">Baskı ayarları ve ölçüler →</a>${files.length===1?links:`<details><summary>STL indir (${files.length} dosya)</summary>${links}</details>`}</div>`;
+}
+
 const CSS = `
+#balon .indir{border-block:1px solid #464950;padding:5px 0;margin:8px 0}
+#balon .indir a{display:block;color:#ffaf83;padding:5px 0;text-underline-offset:3px}
+
 #balon { position:absolute; z-index:5; width:340px; max-width:calc(100% - 16px); background:rgba(28,31,35,.97); color:var(--fg,#e8e6e1);
   border:1px solid var(--line,#33373d); border-top:3px solid var(--bc,#f2b84b); border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.45);
   padding:10px 12px 10px; font-size:14px; line-height:1.45; display:none; overflow:auto; overscroll-behavior:contain; }
@@ -68,6 +86,12 @@ function start(E) {
   const { S, P, PARTS, ORDER, THREE } = E;
   const ids = PARTS.map((d) => d.id);
   let shownId = null, shownStep = null;
+  function selectHash(){
+    const code=location.hash.slice(1);
+    if(P.has(code)) E.select(code,true);
+  }
+  window.addEventListener("hashchange",selectHash);
+  selectHash();
 
   function html(d) {
     const m = d.make || {}, mode = m.mode || "buy", M = MODES[mode];
@@ -75,7 +99,7 @@ function start(E) {
     const n = ORDER.indexOf(d.id);
     let h = `<div class="ust"><h3>${esc(d.name)}</h3><button class="kapat" data-k="kapat" aria-label="Kapat">×</button></div>
       <div class="karar"><span class="yol ${mode}">${M.t}</span><span class="kucuk">${[m.qty ? "Adet " + esc(m.qty) : "", m.difficulty ? "Zorluk " + m.difficulty + "/5" : "", m.time && m.time !== "—" ? esc(m.time) : ""].filter(Boolean).join(" · ")}</span></div>
-      <p>${esc(cut(d.plain, 150))}</p>
+      <p>${esc(cut(d.plain, 150))}</p>${downloads(d.id)}
       <p class="kucuk">${esc(cut(m.why || M.d, 120))}</p>`;
     if (mode === "buy" || mode === "mod") {
       if (s.names?.length) h += `<div class="etiket">Satıcıda bu adla ara</div><div class="cips">${(s.search?.length ? s.search : s.names).slice(0, 3).map((q) => `<button class="cip" data-copy="${esc(q)}" title="Kopyala">${esc(q)}</button>`).join("")}</div>`;
