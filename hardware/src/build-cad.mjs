@@ -53,7 +53,53 @@ export function readStl(file) {
   for (let i = 0; i < n; i++) for (let k = 0; k < 9; k++) out[i * 9 + k] = buf.readFloatLE(84 + i * 50 + 12 + k * 4);
   return out;
 }
+// STL hassasiyeti yüzünden bir köşe karşı kenarın tam üzerine düşebilir.
+// Uzun kenarı paylaşan komşuyu o köşeden ikiye böl. Koordinatları koru.
+function splitCollinear(tri) {
+  const same = (a, b) => a.every((x, k) => x === b[k]);
+  const point = (i, k) => tri.subarray(i + 3 * (k % 3), i + 3 * (k % 3) + 3);
+  let pending;
+  do {
+    pending = false;
+    let changed = false;
+    for (let i = 0; i < tri.length; i += 9) {
+      const pts = [0, 1, 2].map((k) => point(i, k));
+      const [a, b, c] = pts;
+      const u = Array.from(b, (x, k) => x - a[k]),
+        v = Array.from(c, (x, k) => x - a[k]);
+      if (u.some((x, k) => x * v[(k + 1) % 3] !== v[k] * u[(k + 1) % 3])) continue;
+      const m = pts.findIndex((p) => p.every((x, k) => x === pts.map((q) => q[k]).sort((a, b) => a - b)[1]));
+      const left = pts[(m + 1) % 3],
+        right = pts[(m + 2) % 3];
+      let found = false;
+      for (let j = 0; j < tri.length && !found; j += 9)
+        for (let k = 0; k < 3; k++) {
+          if (j === i || !same(point(j, k), right) || !same(point(j, k + 1), left)) continue;
+          const other = Array.from(point(j, k + 2));
+          // Yan yüz de aynı doğru üzerindeyse dıştaki üçgeni önce işle.
+          const axis = [0, 1, 2].find((k) => left[k] !== right[k]);
+          if (
+            left.every(
+              (x, t) =>
+                (other[t] - x) * (right[axis] - left[axis]) === (right[t] - x) * (other[axis] - left[axis]),
+            )
+          )
+            continue;
+          const first = [...right, ...pts[m], ...other],
+            second = [...pts[m], ...left, ...other];
+          tri.set(first, i);
+          tri.set(second, j);
+          found = true;
+          break;
+        }
+      if (found) changed = true;
+      else pending = true;
+    }
+    if (pending && !changed) throw new Error("Eşleşmeyen STL kenarı");
+  } while (pending);
+}
 function writeBinStl(file, tri, name) {
+  splitCollinear(tri);
   const n = tri.length / 9, buf = Buffer.alloc(84 + n * 50);
   buf.write(`temizrobot ${name}`.padEnd(80, " "), 0, "ascii");
   buf.writeUInt32LE(n, 80);
