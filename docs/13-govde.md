@@ -44,7 +44,7 @@ Bu kararlar B kararlarını değiştirmez. Çap 280 mm ve yükseklik 90 mm sın�
 | Hazne taban plakasının açıklığına alttan girer ve iki kelebek vidayla tutulur. | Kabuğu ve kartları sökmeden boşaltılır. | `hazne.scad`, `taban.scad` |
 | Hava yolu: emiş yarıkları → hazne → filtre (P32) → kanal → fan. | Toz fana girmeden filtrede kalır. DOĞRULANMADI: emiş gücünün yeterli olması (AŞAMA 18). | `hazne.scad` |
 | Kabuk yüksekliği 20,4 mm. Tepe 89,4 mm, göz tepesi 89,8 mm. | B1 en çok 90 mm der. | `olculer.scad` |
-| Bacaklar ayrı basılır ve pimle kabuğa yapışır. Ön iki bacak (±50°) yan fırça kolunu temsil eder. | Bacaklı kubbe tek parça basılamaz. | `bacak.scad` |
+| Bacaklar ayrı basılır ve pimle kabuğa yapışır. Ön iki bacak (±27°) yan fırça kolunu temsil eder. | Bacaklı kubbe tek parça basılamaz. | `bacak.scad` |
 | Mesafe sensörü pencereleri, anahtar penceresi ve şarj soketi deliği kabukta açılır. | Sensörün görüşü ve anahtar erişimi açık kalır. | `kabuk.scad` |
 | Tampon iki yarıdır. Kılavuz dilleri tabandaki yarıklarda 3–6 mm kayar. | Çarpınca tampon geri kayar ve switch'e basar. | `tampon.scad`, `taban.scad` |
 | Yeni gövde kodları: G7 (sensör ve switch tutucuları), G8 (yan fırça ara parçası, S8). | P01–P33 kodları değişmez. Gövde parçaları G ile başlar. | `visuals/3b/make.js`, `visuals/3b/govde.js` |

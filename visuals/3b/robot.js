@@ -77,11 +77,12 @@ export function buildRobot(api) {
 
   // P05 sarhoş teker.
   {
-    const cx = 116;
+    const cx = 66;   // AŞAMA 15: uçurum sensörlerinin arkasında (olculer.scad SARHOS)
     add("P05", group(sphere([cx, 0, 4.6], 4.6, M.steel), cylZ(cx, 0, 5.2, 7, 2.8, M.black, 32), boxC(cx, 0, 8, 9, 32, 2, M.black, 0.8), cylZ(cx, -12.5, 7.4, 1.4, 0.6, M.steel, 12), cylZ(cx, 12.5, 7.4, 1.4, 0.6, M.steel, 12)), { layer: "A", ex: [15, 0, -15] });
   }
 
-  // P07 uçurum sensörleri (TCRT5000), sol-ön ve sağ-ön.
+  // P07 uçurum sensörleri (TCRT5000), sol ve sağ tekerleğin önünde. Göz (80, ±98): olculer.scad UCURUM.
+  // Kart aşağıda x 113 gözüyle çizilir, sonra grup (−33, ±64) kaydırılır.
   for (const side of [1, -1]) {
     const y = side * 34;
     const g = group(
@@ -95,12 +96,13 @@ export function buildRobot(api) {
       box(103.5, y - 2.5, 7.2, 4, 5, 1.2, M.chip),
       headerRow(92.8, y - 2.54, 5.9, 3, { axis: "y", pin: 6, down: -3.5 }),
     );
+    g.position.set(-33, side * 64, 0);
     add("P07", g, { layer: "A", ex: [10, side * 10, -20] });
   }
 
   // P19 yan fırça, sol-ön köşe: göbek + üç tutam kıl. Çalışınca döner.
   {
-    const [bx, by] = [70, 92];
+    const [bx, by] = [103, 52];   // olculer.scad FIRCA_MIL
     const brush = new THREE.Group();
     brush.position.set(bx, by, 0);
     brush.add(cylZ(0, 0, 3, 7.5, 5.2, M.plastic(0x2a2c30), 36));
@@ -130,7 +132,7 @@ export function buildRobot(api) {
     const botRight = ring.filter(([x, y]) => y < 0 && x >= nx);
     const plate = [...top, [nx, yEdge], [nx, ny], [-nx, ny], [-nx, yEdge], ...leftTop, ...leftBot, [-nx, -yEdge], [-nx, -ny], [nx, -ny], [nx, -yEdge], ...botRight];
     const slot = (y) => [...circlePts(-21, y + 3, 3, 12, 90, 270), ...circlePts(43, y + 3, 3, 12, -90, 90)];
-    const holes = [slot(-40), slot(-10), slot(20), ...[[40, 62], [40, -62], [-75, 70], [-75, -70]].map(([x, y]) => circlePts(x, y, 1.7, 16).reverse()), circlePts(70, 92, 2.4, 16).reverse()];
+    const holes = [slot(-40), slot(-10), slot(20), ...[[40, 62], [40, -62], [-75, 70], [-75, -70]].map(([x, y]) => circlePts(x, y, 1.7, 16).reverse()), circlePts(103, 52, 2.4, 16).reverse()];
     add("G1", extrude(plate, PLATE_Z, 4, C.plate, { holes }), { layer: "B" });
   }
 
@@ -252,16 +254,16 @@ export function buildRobot(api) {
       add("P10", cell, { layer: "B", ex: [0, 0, 55 + i * 18] });
     });
     // P27 denge fişi (JST-XH 4 pin) ve P28 pil kabloları.
-    add("P27", group(box(64, 44, PLATE_TOP, 12, 6, 5.5, C.jst, 0.4), ...[0, 1, 2, 3].map((i) => boxC(65.5 + i * 3, 47, PLATE_TOP + 5.4, 1, 1, 0.3, M.chip))), { layer: "B", ex: [0, 20, 30] });
+    add("P27", group(box(64, 44, PLATE_TOP, 12, 6, 5.5, C.jst, 0.4), ...[0, 1, 2, 3].map((i) => boxC(65.5 + i * 3, 47, PLATE_TOP + 5.4, 1, 1, 0.3, M.chip))), { layer: "B", ex: [0, 0, 100] });
     const cols = [C.wireBlack, C.wireYel, C.wireBlu, C.wireRed];
     const balCol = [{ type: "floor", z: PLATE_TOP }, boxCol(58, 35.5, PLATE_TOP, 61, 3.5, 20), boxCol(64, 44, PLATE_TOP, 12, 6, 5.5), boxCol(58, -39, PLATE_TOP, 61, 78, 2.5)];
     const bal = cableSet(cols.map((m, i) => [`denge ${i + 1}`, { a: [66 + i * 14, 37.2, PLATE_TOP + 20.6], aDir: [0, 0, 1], b: [65.5 + i * 3, 47, PLATE_TOP + 5.5], bDir: [0, 0, 1], length: 40 + i * 8, radius: 0.6, colliders: balCol, material: m }]));
-    add("P28", group(...bal.map((r) => r.mesh)), { layer: "B", ex: [0, 20, 30] });
+    add("P28", group(...bal.map((r) => r.mesh)), { layer: "B", ex: [0, 0, 100] });
   }
 
   // P18 yan fırça motoru (dikey) ve P23 kondansatör.
   {
-    const [mx, my] = [70, 92];
+    const [mx, my] = [103, 52];
     add("P18", group(
       boxC(mx, my, PLATE_TOP, 16, 16, 2.5, M.plastic(0x5c6068), 1),
       boxC(mx, my, 16.5, 12, 10, 9, C.gear, 0.8),
@@ -274,9 +276,9 @@ export function buildRobot(api) {
     add("P23", boxC(mx, my + 1.4, 42.1, 4, 1.5, 3.8, mat(0xd88b2a, { rough: 0.5 }), 0.6), { layer: "B", ex: [0, 0, 50] });
   }
 
-  // P08 tampon mikro switchleri, ±28°.
+  // P08 tampon mikro switchleri, ±50° (olculer.scad SWITCH_A).
   for (const s of [1, -1]) {
-    const a = s * 28;
+    const a = s * 50;
     const [cx, cy] = polar(116, a);
     const sw = new THREE.Group();
     sw.position.set(cx, cy, 0);
@@ -505,8 +507,8 @@ export function buildRobot(api) {
     // Gözler.
     for (const [x, y, r, m] of [[62, 6, 3.4, C.eye], [62, -6, 3.4, C.eye], [57, 15, 2.4, C.eye], [57, -15, 2.4, C.eye], [68, 13, 2, C.eyeRed], [68, -13, 2, C.eyeRed], [52, 4, 1.8, C.eye], [52, -4, 1.8, C.eye]]) shell.add(sphere([x, y, zOn(Math.hypot(x, y)) + 4.8 + r * 0.2], r, m, 20));
     // 8 bacak: üç parça (kalça, diz, ayak). Ön iki bacak yan fırça kolunu temsil eder.
-    for (const a of [50, -50, 82, -82, 116, -116, 150, -150]) {
-      const front = Math.abs(a) === 50;
+    for (const a of [27, -27, 82, -82, 116, -116, 150, -150]) {
+      const front = Math.abs(a) === 27;
       const w = front ? 2.6 : 2.0;
       const base = [...polar(66, a), zOn(66) + w];
       const knee = [...polar(104, a), zOn(104) + 11];

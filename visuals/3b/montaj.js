@@ -110,7 +110,7 @@ export function buildMontaj(api) {
   add("G8", mesh("firca-ara-parca", C.yatak), { layer: "A", ex: [10, 25, -30] });
   {
     // P18 fırça motoru: dişli kutusu yatağın duvarları arasında, mil aşağıda.
-    const [mx, my] = [70, 92];
+    const [mx, my] = [103, 52];   // olculer.scad FIRCA_MIL
     add("P18", group(
       box(mx - 6, my - 5, 16.55, 12, 10, 9, C.gear, 0.8),
       cylZ(mx, my, 25.55, 5.8, 15, C.motor, 32),
@@ -136,17 +136,17 @@ export function buildMontaj(api) {
     add(s > 0 ? "H2" : "H2-R", bundle([[3.8, s * 75.3, 30.5], [5, s * 72, 36], [12, s * 62, 48], [15, s * 58, 60], [15, s * 58, 66], [20, s * 46, 68], [30, s * 30, 68.4], [40, s * 16, 69.8]],
       [[-1.3, 0, 0.6, C.red], [0, 0, 0.6, C.black], [1.3, 0, 0.6, C.white]]), { layer: "C", ex: [0, 0, 0] });
   }
-  // H3 uçurum + tampon: taban deliğinden (76, ±45) ön deliğe (88, ±50), kartın ön kenarının altına.
+  // H3 uçurum + tampon: taban deliğinden (52, ±86) ön deliğe (88, ±50), kartın ön kenarının altına.
   for (const s of [1, -1]) {
     add(s > 0 ? "H3" : "H3-R", group(
-      bundle([[76, s * 45, 14.7], [77, s * 46, 24], [86, s * 49.5, 52], [88, s * 50, 62], [88, s * 50, 66], [78, s * 42, 68], [66, s * 28, 68.4], [52, s * 22, 69.8]], [[-1.3, 0, 0.6, C.orange], [0, 0, 0.6, C.black], [1.3, 0, 0.6, C.pink]]),
-      bundle([[101, s * 47.5, 24.7], [96, s * 48, 32], [89.5, s * 50, 52]], [[0, -0.8, 0.6, C.black], [0, 0.8, 0.6, C.brown]], 32),
+      bundle([[52, s * 86, 14.7], [51, s * 84, 24], [62, s * 70, 40], [82, s * 55, 52], [88, s * 50, 62], [88, s * 50, 66], [78, s * 42, 68], [66, s * 28, 68.4], [52, s * 22, 69.8]], [[-1.3, 0, 0.6, C.orange], [0, 0, 0.6, C.black], [1.3, 0, 0.6, C.pink]]),
+      bundle([[72.5, s * 86.4, 24.7], [70, s * 80, 32], [63.5, s * 70.5, 40]], [[0, -0.8, 0.6, C.black], [0, 0.8, 0.6, C.brown]], 32),
     ), { layer: "C", ex: [0, 0, 0] });
   }
   // H5 fan: fanın kablo çıkışından arka sağ deliğe, güç kartının altına.
   add("H5", bundle([[-110, -60.4, 30], [-86, -60.6, 30], [-66, -61, 34], [-60.5, -62, 44], [-60.5, -62, 66], [-62, -50, 68], [-66, -32, 69.8]], [[0, -0.8, 0.6, C.red], [0, 0.8, 0.6, C.black]]), { layer: "C", ex: [0, 0, 0] });
   // H6 fırça: motorun üstünden arka sol deliğe (−56, 62), güç kartının altına.
-  add("H6", bundle([[66.5, 92, 42.7], [60, 85, 47], [40, 71, 50], [0, 68, 50], [-40, 64, 51], [-56, 62, 56], [-56, 62, 66], [-60, 50, 68], [-62, 32, 69.8]], [[0, -0.8, 0.6, C.red], [0, 0.8, 0.6, C.black]]), { layer: "C", ex: [0, 0, 0] });
+  add("H6", bundle([[99.5, 52, 42.7], [92, 58, 47], [70, 68, 50], [40, 71, 50], [0, 68, 50], [-40, 64, 51], [-56, 62, 56], [-56, 62, 66], [-60, 50, 68], [-62, 32, 69.8]], [[0, -0.8, 0.6, C.red], [0, 0.8, 0.6, C.black]]), { layer: "C", ex: [0, 0, 0] });
 
   return model;
 }

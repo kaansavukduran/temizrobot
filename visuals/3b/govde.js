@@ -94,7 +94,7 @@ export function buildGovde(api) {
   add("G6-K", group(mesh("kayis-sol", C.yatak), mesh("kayis-sag", C.yatak)), { ex: [0, 0, 30], stage: 4, step: 2 });
   add("G7-S", group(mesh("switch-tutucu-sol", C.tut), mesh("switch-tutucu-sag", C.tut)), { ex: [0, 0, 22], stage: 5, step: 2 });
   // Fırça motoru (P18): yatağın üstünde durur, mili plakanın altına iner. Ara parça (G8) mile geçer.
-  const [mx, my] = [70, 92];
+  const [mx, my] = [103, 52];   // olculer.scad FIRCA_MIL
   add("P18", group(up(box(mx - 6, my - 5, 16.55, 12, 10, 9, C.yatak, 0.8)), up(cylZ(mx, my, 25.55, 5.8, 15, C.motor, 32)), up(cylZ(mx, my, 6.5, 1.5, 10.05, M.steel, 16))), { ex: [0, 0, 40], stage: 4, step: 2 });
   add("G8", mesh("firca-ara-parca", C.yatak), { ex: [0, 0, -14], stage: 0, step: 2 });
   add("P17", up(box(-128, -48.5, TOP, 97, 97, 33, C.fan, 8)), { ex: [-70, 0, 0], stage: 5, step: 3 });

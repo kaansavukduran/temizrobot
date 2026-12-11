@@ -64,7 +64,7 @@ Figürler ve 3B modeller GitHub Pages sitesindedir: <https://kaansavukduran.gith
 | 12 | Fan ve yan fırça | [docs/12-fan-ve-firca.md](docs/12-fan-ve-firca.md), `firmware/tests/cleaning` | Bitti |
 | 13 | Gövde tasarımı ve üretimi | [docs/13-govde.md](docs/13-govde.md), `hardware/cad/`, `hardware/stl/`, `hardware/templates/` | Bitti |
 | 14 | Ana devre kartı ve montaj | [docs/14-ana-kart-ve-montaj.md](docs/14-ana-kart-ve-montaj.md), `hardware/wiring.md`, `firmware/tests/montaj/` | Bitti |
-| 15 | Ana yazılım (davranış) | `firmware/robot` | Bekliyor |
+| 15 | Ana yazılım (davranış) | [docs/15-ana-yazilim.md](docs/15-ana-yazilim.md), `firmware/robot`, `firmware/robot/sim` | Bitti |
 | 16 | Telefon kontrol sayfası | `firmware/robot` içinde `webui` | Bekliyor |
 | 17 | Örümcek kabuğu ve bacaklar | `docs/17-orumcek-kabugu.md` | Bekliyor |
 | 18 | Kalibrasyon, test parkuru, sorun giderme | `docs/18-test-ve-sorun-giderme.md` | Bekliyor |

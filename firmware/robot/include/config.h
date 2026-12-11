@@ -123,3 +123,30 @@
 #define CLEAN_RAMP_PCT_S  100      // güç en çok saniyede bu kadar yüzde değişir. Ani akımı ve resetlenmeyi önler.
 #define FAN_DEFAULT_PCT   80       // temizlikte fan gücü, %. Web sayfası değiştirir (AŞAMA 16).
 #define BRUSH_DEFAULT_PCT 60       // temizlikte fırça gücü, %
+
+// Davranış (AŞAMA 15). Hız birimi: %, mesafe: mm, süre: ms.
+#define CRUISE_SPEED      45       // engel yokken ileri hız, %
+#define SLOW_SPEED        25       // engele yaklaşınca en düşük hız, %
+#define TOF_SLOW_MM       350      // ön sensör bu değerin altını görünce yavaşlamaya başla, mm
+#define TURN_SPEED        35       // yerinde dönüş hızı, %
+#define BACK_SPEED        30       // geri gitme hızı, %
+#define RANDOM_MIN_MS     20000    // rastgele dolaşmanın en kısa süresi; sonra duvar aranır, ms
+#define RANDOM_MAX_MS     40000    // rastgele dolaşmanın en uzun süresi, ms
+#define WALL_TIME_MS      20000    // duvar takibi bu kadar sürer, sonra rastgele dolaşmaya döner, ms
+#define WALL_LOST_MS      2500     // duvar bu süre görünmezse duvar takibi biter, ms
+#define WALL_KP           0.15f    // duvar takibi düzeltme katsayısı: hedeften mm sapma başına hız farkı, %
+#define WALL_STEER_MAX    15       // duvar takibinde en büyük hız farkı, %
+#define STUCK_MS          1500     // tekerlek bu süre ilerlemezse sıkışma sayılır, ms
+#define STUCK_MM          10       // bu süre içinde gereken en az yol (iki tekerlek toplamı), mm
+#define MANEUVER_TIMEOUT_MS 4000   // geri gitme veya dönüş bu sürede bitmezse sıkışma sayılır, ms
+#define ESCAPE_LIMIT      10       // ESCAPE_WINDOW_MS içinde bu kadar kurtulma denemesi olursa robot durur
+#define ESCAPE_WINDOW_MS  30000    // sıkışma penceresi, ms
+#define CLIFF_RETRY_LIMIT 4        // uçurumdan bu kadar denemede çıkamazsa robot durur
+#define BUTTON_DEBOUNCE_MS 40      // BOOT düğmesi sıçrama süresi, ms
+#define STATUS_PERIOD_MS  1000     // seri ekrana durum satırı yazma aralığı, ms
+#define CLIFF_EYE_X_MM    80       // uçurum sensörü gözü: robot merkezinin önünde, mm (olculer.scad UCURUM). DEĞİŞTİRME.
+#define CLIFF_EYE_Y_MM    98       // uçurum sensörü gözü: merkezin solunda/sağında, mm. DEĞİŞTİRME.
+#define CLIFF_MEMORY_MS   120000   // uçurum kenarı bu süre hatırlanır, ms. Odometri zamanla kayar; uzatma.
+#define CLIFF_CLEAR_MM    145      // yerinde dönmeden önce merkezin kenara en az uzaklığı, mm (tekerlek 111 mm yanda)
+#define CLIFF_VIRTUAL_MM  150      // sürüşte merkez hatırlanan kenara bu kadar yaklaşırsa sanal uçurum, mm
+#define CLIFF_EDGE_HALF_MM 400     // hatırlanan kenarın yarı boyu, mm

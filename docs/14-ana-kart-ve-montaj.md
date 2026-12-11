@@ -36,7 +36,7 @@ Bu kararlar B kararlarını değiştirmez. Pinler, voltajlar ve güç sırası a
 |---|---|---|
 | Pil yuvası (P09) taban plakasının önünde durur: x 58–119 mm, y ±39 mm. Cırt bantla ve bir kablo bağıyla tutulur. | En ağır parça sarhoş teker ile tekerlekler arasında kalır. Ağırlık merkezi ortada durur. | `olculer.scad` (`PIL`), `taban.scad` |
 | Taban plakasına iki kablo bağı deliği (4 mm) eklendi. | Kablo bağı yuvayı plakaya sabitler. | `taban.scad` |
-| TCRT5000 kablo deliği pil yuvasının dışına taşındı: (76, ±45). | Eski delik yuvanın altında kalıyordu. | `olculer.scad` (`UCURUM_KABLO`), `taban.scad` |
+| TCRT5000 kablo deliği pil yuvasının dışına taşındı: (76, ±45). AŞAMA 15 deliği (52, ±86) noktasına taşıdı. | Eski delik yuvanın altında kalıyordu. | `olculer.scad` (`UCURUM_KABLO`), `taban.scad` |
 | Sarhoş teker ve TCRT5000 vidaları havşalı oldu. | Vida başı plakanın üstüne taşmaz. Yuva düz yatar. | `taban.scad` (`HAVSA`) |
 | Ara kata dört yeni kablo deliği eklendi: orta (15, ±58) motor ve enkoder için, ön (88, ±50) uçurum ve tampon için. Arka iki delik 14 mm oldu. | Her kablo kendi kartına en kısa yoldan gider. Arka sağ delikten iki demet (pil ve fan) geçer. | `olculer.scad` (`KABLO_DELIK`), `ara-kat.scad` |
 | Kablolar kartların altında, ara kat ile pertinaks arasındaki 6 mm boşlukta yürür. | Kartın üst yüzü açık kalır. Kablo fırçaya ve tekerleğe yaklaşmaz. | Şekil 14.1 |

@@ -30,8 +30,8 @@ module taban2d() {
     // sarhoş teker (P05)
     for (s = [1, -1]) translate([SARHOS[0], s * 12.5]) circle(d = M3, $fn = 20);
     // uçurum sensörleri (P07): vida ve kablo deliği
-    // kablo deliği pil yuvasının dışında kalır (AŞAMA 14); kablo plakanın altında 15 mm yürür
-    for (s = [1, -1]) { translate([95.5, s * UCURUM_Y]) circle(d = M3, $fn = 20); translate(UCURUM_KABLO * [[1, 0], [0, s]]) circle(r = 3, $fn = 20); }
+    // göz tekerleğin önünde (AŞAMA 15); kablo deliği switch tutucusunun dışında kalır
+    for (s = [1, -1]) { translate([UCURUM[0] - UCURUM_VIDA, s * UCURUM[1]]) circle(d = M3, $fn = 20); translate(UCURUM_KABLO * [[1, 0], [0, s]]) circle(r = 3, $fn = 20); }
     // pil yuvası (P09) kablo bağı delikleri: bağ yuvanın üstünden y yönünde geçer
     for (s = [1, -1]) translate([PIL[0] + PIL[2] / 2, s * (PIL[3] / 2 + 4)]) circle(d = 4, $fn = 16);
     // tampon switch tutucuları
@@ -48,7 +48,7 @@ module taban2d() {
 DIKIS_VIDA = [[8, 62], [8, -62], [125, 8], [-134, 8]];
 
 // Havşa: vida başı plakanın üst yüzüyle aynı düzlemde kalır (pil yuvası üstüne oturur).
-HAVSA = [[95.5, UCURUM_Y], [95.5, -UCURUM_Y], [SARHOS[0], 12.5], [SARHOS[0], -12.5]];
+HAVSA = [[UCURUM[0] - UCURUM_VIDA, UCURUM[1]], [UCURUM[0] - UCURUM_VIDA, -UCURUM[1]], [SARHOS[0], 12.5], [SARHOS[0], -12.5]];
 
 module taban3d() {
   ceyrek_kes(parca, BINDIRME, TABAN_Z, TABAN_T)

@@ -1,5 +1,5 @@
 // G7 · Sensör ve switch tutucuları.
-// 1–3 = mesafe sensörü (P06) tutucusu (açı TOF_A sırası), 4–5 = tampon switch (P08) tutucusu (+28°, −28°).
+// 1–3 = mesafe sensörü (P06) tutucusu (açı TOF_A sırası), 4–5 = tampon switch (P08) tutucusu (+SWITCH_A, −SWITCH_A).
 include <ortak.scad>
 
 parca = 1;
