@@ -21,7 +21,7 @@ Kurallar:
 
 1. Her 3B model, her döndürülebilir görsel ve her "parçaları göster" işi `exploded-3d-q` skill'i ile yapılır. Skill depodadır: `.claude/skills/exploded-3d-q/`.
 2. Her parçada `make` alanı olur: yol (kendin yap / hazırı uyarla / hazır al), malzeme, araç, adımlar, "doğru oldu mu" testi, piyasadaki adı, satıcı türü, nasıl bağlanır ve güvenlik. Kaynak: `visuals/3b/make.js`. Kurallar: `.claude/skills/exploded-3d-q/references/making.md`.
-3. Sayfada üç sekme olur: Parça, Malzeme listesi, Montaj sırası.
+3. Sayfada üç sekme olur: Parça, Malzeme listesi, Montaj sırası. Parçaya tıklanınca parçanın yanında kısa bilgi balonu açılır (kullanıcı isteği 2026-12-11, `visuals/3b/balon.js`).
 4. Montaj sırası sekmesi rehberdeki montaj adımlarıyla aynı sıradadır (adım N.1, N.2 …). Kurucudaki `step` değeri bu sırayı verir.
 5. Mağaza adı, fiyat ve bağlantı uydurulmaz. Satıcı türü yazılır. Model kodu "Örnek:" ile verilir.
 6. `anatomy` skill'i sadece düz, sabit açılı SVG figür için kalır. 3B istenen yerde `anatomy` kullanılmaz.

@@ -202,6 +202,7 @@ Bu maddeler Bölüm B'yi değiştirmez. İlgili aşamadan önce kullanıcıya so
 - Kullanıcı isteği (2026-12-10): her 3B model, döndürülebilir görsel ve "parçaları göster" işi `exploded-3d-q` skill'i ile yapılır (`.claude/skills/exploded-3d-q/`). Tam kural: PLAN.md "3B STANDARDI".
 - Her parçada `make` alanı olur: yol (kendin yap / hazırı uyarla / hazır al), malzeme, araç, adımlar, doğru oldu mu testi, piyasadaki adı, satıcı türü, nasıl bağlanır, güvenlik. Kaynak: `visuals/3b/make.js`. Mağaza adı, fiyat ve bağlantı uydurma.
 - Sayfada üç sekme olur: Parça, Malzeme listesi, Montaj sırası. Montaj sırası rehberin adım sırasıyla aynıdır.
+- Kullanıcı isteği (2026-12-11): parçaya tıklanınca parçanın yanında bilgi balonu açılır (`visuals/3b/balon.js`). Balon yolu (hazır al, kendin yap, uyarla), görevi, yapımı veya teminini ve bağlantısını kısa verir. Sayfa kendiliğinden kaymaz. Araç çubuğundaki "Montaj sırası" düğmesi adımları balonda gezdirir. Telefonda balon alttan açılan penceredir.
 - `anatomy` skill'i sadece düz, sabit açılı SVG figür içindir. AŞAMA 1–5 için üretilmiş izometrik figürler yerinde kalır. 3B istenen yerde anatomy kullanma.
 - Sayfa üretici: `node visuals/src/build-3b.mjs` (içinde `visuals/src/build-q.mjs`). Kurucu modüller: `visuals/3b/*.js`. Köprü: `visuals/3b/q.js`. Dosya adı: `visuals/NN-kisa-ad-3b.html`.
 - 3B denetimi: `node .claude/skills/exploded-3d-q/scripts/check.mjs <sayfa> <klasör>`. Kabul: audit hatası 0, içerik hatası 0, konsol hatası 0, 7 görüntü denetlendi.

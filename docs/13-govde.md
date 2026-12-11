@@ -10,7 +10,7 @@ Robotun neresindesin: AŞAMA 7–12'de her modülü masada test ettin. Bu aşama
 
 | Figür | Adres | Ne gösterir |
 |---|---|---|
-| Şekil 13.1 · 3B | [13-govde-3b.html](../visuals/13-govde-3b.html) | Bütün gövde parçaları gerçek CAD (bilgisayarla tasarım) ölçüsüyle. Montaj sırası 13.1–13.6 adımlarıyla aynıdır. Döndür, yakınlaş, <b>Ayır</b> ile parçala. Bir parçaya tıkla: alttaki <b>Parça</b> sekmesi baskı veya dekota yolunu, malzemeyi, aleti ve adımları gösterir. <b>Malzeme listesi</b> ve <b>Montaj sırası</b> sekmeleri de vardır. |
+| Şekil 13.1 · 3B | [13-govde-3b.html](../visuals/13-govde-3b.html) | Bütün gövde parçaları gerçek CAD (bilgisayarla tasarım) ölçüsüyle. Montaj sırası 13.1–13.6 adımlarıyla aynıdır. Döndür, yakınlaş, <b>Ayır</b> ile parçala. Bir parçaya tıkla: parçanın yanında bilgi balonu açılır. Balon baskı veya dekota yolunu, malzemeyi ve adımları gösterir. <b>Montaj sırası</b> düğmesi adımları balonda tek tek gösterir. |
 
 ![Şekil 13.1 · Gövde 3B](../visuals/png/13-govde-3b.png)
 

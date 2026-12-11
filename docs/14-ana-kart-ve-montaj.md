@@ -10,7 +10,7 @@ Robotun neresindesin: AŞAMA 6–12'de kartları parça parça lehimledin ve her
 
 | Figür | Adres | Ne gösterir |
 |---|---|---|
-| Şekil 14.1 · 3B | [14-ana-kart-3b.html](../visuals/14-ana-kart-3b.html) | Bütün robot: gövde, kartların üst yüzü, kartların altındaki kablo demetleri (H1–H6) ve kabuk. Montaj sırası 14.3–14.7 adımlarıyla aynıdır. Döndür, yakınlaş, <b>Ayır</b> ile parçala. Bir kablo demetine tıkla: alttaki <b>Parça</b> sekmesi yolu, deliği ve kablo numaralarını gösterir. <b>Malzeme listesi</b> ve <b>Montaj sırası</b> sekmeleri de vardır. |
+| Şekil 14.1 · 3B | [14-ana-kart-3b.html](../visuals/14-ana-kart-3b.html) | Bütün robot: gövde, kartların üst yüzü, kartların altındaki kablo demetleri (H1–H6) ve kabuk. Montaj sırası 14.3–14.7 adımlarıyla aynıdır. Döndür, yakınlaş, <b>Ayır</b> ile parçala. Bir kablo demetine tıkla: demetin yanında bilgi balonu açılır. Balon yolu, deliği ve kablo numaralarını gösterir. <b>Montaj sırası</b> düğmesi adımları balonda tek tek gösterir. |
 | Kablo tablosu | [hardware/wiring.md · Montaj (AŞAMA 14)](../hardware/wiring.md#montaj-aşama-14) | Her demetin kabloları, deliği, boyu ve ESP32 pin listesinin tamamı. |
 
 ![Şekil 14.1 · Ana kart ve montaj 3B](../visuals/png/14-ana-kart-3b.png)

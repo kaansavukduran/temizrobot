@@ -12,14 +12,14 @@ Robotun neresindesin: güç kartı robotun "kalbi"dir. AŞAMA 7'den başlayarak 
 
 | Figür | Adres | Ne gösterir |
 |---|---|---|
-| Şekil 6.1 · 3B | [06-guc-sistemi-3b.html](../visuals/06-guc-sistemi-3b.html) | Güç kartı. Montaj sırası 6.1–6.5 adımlarıyla aynıdır. exploded-3d-q modeli. Döndür, yakınlaş, <b>Ayır</b> ile parçala. Bir parçaya tıkla: alttaki <b>Parça</b> sekmesi ne işe yaradığını, kendin yapılıp yapılamayacağını, nasıl yapılacağını veya nereden alınacağını ve nasıl bağlandığını gösterir. <b>Malzeme listesi</b> ve <b>Montaj sırası</b> sekmeleri de vardır. |
+| Şekil 6.1 · 3B | [06-guc-sistemi-3b.html](../visuals/06-guc-sistemi-3b.html) | Güç kartı. Montaj sırası 6.1–6.5 adımlarıyla aynıdır. exploded-3d-q modeli. Döndür, yakınlaş, <b>Ayır</b> ile parçala. Bir parçaya tıkla: parçanın yanında bilgi balonu açılır. Balon hazır al mı kendin yap mı, ne işe yaradığını, nasıl yapılacağını veya nereden alınacağını ve neye bağlandığını gösterir. <b>Montaj sırası</b> düğmesi adımları balonda tek tek gösterir. Uzun açıklama sayfanın altındadır. |
 
 ![Şekil 6.1 · Güç sistemi 3B](../visuals/png/06-guc-sistemi.png)
 
 Figürü kullan:
 
 1. Bir adım düğmesine bas (6.1–6.5). Sadece o adıma kadar olan parçalar görünür.
-2. Bir parçaya tıkla. Kartta parçanın adı, neye benzediği ve yoksa ne olacağı görünür.
+2. Bir parçaya tıkla. Parçanın yanında bilgi balonu açılır.
 3. "Parçala" düğmesine bas veya E tuşuna bas. Parçalar sökme sırasıyla ayrılır.
 4. "Renk kodu" düğmesine bas veya C tuşuna bas. Her parça tek bir renk alır.
 5. I tuşu sadece seçili parçayı gösterir. R tuşu görünümü sıfırlar.

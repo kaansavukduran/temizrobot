@@ -40,6 +40,9 @@ const MOTIONS = Q.MOTIONS;`;
   h = h.slice(0, a) + content + h.slice(b + bMark.length);
   // Rehbere geri dönüş bağlantısı (başlığın altında).
   h = h.replace(/(<header><h1 id="title"><\/h1><p>[^<]*)<\/p>/, `$1 · <a href="../docs/${spec.doc}" style="color:inherit">Rehber: docs/${spec.doc}</a></p>`);
+  // Parça balonu (visuals/3b/balon.js): tıklanan parçanın yanında kısa bilgi. Sayfa kaydırılmaz.
+  h = h.replace("Tıkla: parçayı aç (açıklama aşağıda)", "Parçaya tıkla: bilgi balonu açılır");
+  h = h.replace("</body>", `<script type="module" src="./3b/balon.js"></script>\n</body>`);
   return h;
 }
 

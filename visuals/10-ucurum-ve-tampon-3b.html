@@ -109,7 +109,7 @@
 <body>
 <div id="stage">
   <canvas id="c" aria-label="Döndürülebilir 3B model. Parçaları aşağıdaki listeden de seçebilirsin."></canvas>
-  <header><h1 id="title"></h1><p>Sürükle: döndür · Tekerlek/iki parmak: yakınlaştır · Tıkla: parçayı aç (açıklama aşağıda) · <a href="../docs/10-ucurum-ve-tampon.md" style="color:inherit">Rehber: docs/10-ucurum-ve-tampon.md</a></p></header>
+  <header><h1 id="title"></h1><p>Sürükle: döndür · Tekerlek/iki parmak: yakınlaştır · Parçaya tıkla: bilgi balonu açılır · <a href="../docs/10-ucurum-ve-tampon.md" style="color:inherit">Rehber: docs/10-ucurum-ve-tampon.md</a></p></header>
   <div id="stepBadge"></div>
   <button id="toCard">Açıklamaya in</button>
   <div id="bar" role="toolbar" aria-label="Görünüm">
@@ -521,5 +521,6 @@ function frame(now) {
 requestAnimationFrame(frame);
 window.__exploded = { S, P, PARTS, ORDER, select, setStep, showTab, camera, controls, root, base, ctx, applyExplode, MOTIONS, THREE }; // test and audit hook
 </script>
+<script type="module" src="./3b/balon.js"></script>
 </body>
 </html>

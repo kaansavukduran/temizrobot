@@ -10,7 +10,7 @@ Robotun neresindesin: AŞAMA 10'da uçurum ve tampon sensörlerini bağladın. B
 
 | Figür | Adres | Ne gösterir |
 |---|---|---|
-| Şekil 11.1 · 3B | [11-pil-olcumu-3b.html](../visuals/11-pil-olcumu-3b.html) | AŞAMA 7–10 kartı hazır durur. Montaj sırası 11.1–11.5 adımlarıyla aynıdır. exploded-3d-q modeli. Döndür, yakınlaş, <b>Ayır</b> ile parçala. Bir parçaya tıkla: alttaki <b>Parça</b> sekmesi ne işe yaradığını, kendin yapılıp yapılamayacağını, nasıl yapılacağını veya nereden alınacağını ve nasıl bağlandığını gösterir. <b>Malzeme listesi</b> ve <b>Montaj sırası</b> sekmeleri de vardır. |
+| Şekil 11.1 · 3B | [11-pil-olcumu-3b.html](../visuals/11-pil-olcumu-3b.html) | AŞAMA 7–10 kartı hazır durur. Montaj sırası 11.1–11.5 adımlarıyla aynıdır. exploded-3d-q modeli. Döndür, yakınlaş, <b>Ayır</b> ile parçala. Bir parçaya tıkla: parçanın yanında bilgi balonu açılır. Balon hazır al mı kendin yap mı, ne işe yaradığını, nasıl yapılacağını veya nereden alınacağını ve neye bağlandığını gösterir. <b>Montaj sırası</b> düğmesi adımları balonda tek tek gösterir. Uzun açıklama sayfanın altındadır. |
 
 ![Şekil 11.1 · Pil ölçümü 3B](../visuals/png/11-pil-olcumu.png)
 
