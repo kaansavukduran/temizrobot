@@ -66,7 +66,7 @@ export const BOM = {
     note: "Ön destek",
     store: "R K P",
     search: "ball caster sarhoş teker küçük metal bilye",
-    check: "Bir yuva içinde serbest dönen bir bilye olmalı. Toplam yükseklik yaklaşık 10 mm olmalı. DOĞRULANMADI: kesin yükseklik AŞAMA 13'te tekerlek çapına göre belirlenir.",
+    check: "Bir yuva içinde serbest dönen bir bilye olmalı. Toplam yükseklik yaklaşık 10 mm olmalı. DOĞRULANMADI: seçtiğin tekerleklerle tabanın yere paralel kaldığını ölç.",
     alt: [
       { name: "Plastik bilyeli sarhoş teker", status: "UYUMLU", why: "Daha hafiftir. Parkede iz bırakmaz." },
       { name: "Mobilya tekerleği (döner)", status: "UYUMSUZ", why: "Çok yüksektir. Robot öne eğilir." },
@@ -312,7 +312,7 @@ export const BOM = {
     note: "",
     store: "H R K",
     search: "M3 vida somun pirinç aralık parçası seti",
-    check: "Vida çapı 3 mm (M3) olmalı. Sette farklı boyda vida, somun ve dişli aralık parçası olmalı. DOĞRULANMADI: kat arası aralık uzunluğu AŞAMA 13'te kesinleşir (yaklaşık 48 mm).",
+    check: "Vida çapı 3 mm (M3) olmalı. Sette farklı boyda vida, somun ve dişli aralık parçası olmalı. Katlar arasında dört adet 48 mm aralık parçası kullan.",
     alt: [
       { name: "Naylon M3 aralık parçası seti", status: "UYUMLU", why: "Elektriği iletmez. Daha hafiftir." },
     ],
@@ -373,5 +373,5 @@ export const TOOLS = [
   { name: "Kablo soyucu, yan keski, cımbız", check: "Kablo soyucuda 18–26 AWG delikleri olmalı.", alt: "Maket bıçağıyla soymak: UYUMSUZ. Teli çizer ve koparır." },
   { name: "Isı tabancası", check: "Sıcak hava üfleyen el aleti olmalı. Makaronu daraltır.", alt: "Saç kurutma makinesi: UYUMSUZ. Yeterince ısınmaz. Çakmak: UYUMSUZ (B3). Makaronu yakar ve kablo kılıfını eritir." },
   { name: "Koruyucu gözlük, havalandırma veya duman fanı", check: "Gözlük yanlardan da korumalı. Duman fanı veya açık pencere olmalı.", alt: "Yok. Gözlük şarttır." },
-  { name: "3B yazıcı (yoksa: 3B baskı hizmeti veya 5 mm dekota + maket bıçağı)", check: "Baskı alanı en az 22×22 cm olmalı. DOĞRULANMADI: taban 28 cm olduğu için parçalara bölünecek (AŞAMA 13).", alt: "3B baskı hizmeti: UYUMLU. Dekota: UYUMLU. AŞAMA 13 kesim şablonu verir." },
+  { name: "3B yazıcı (yoksa: 3B baskı hizmeti veya G1 için 4 mm ve G2 için 3 mm dekota + kesim aletleri)", check: "Önerilen tabla 22 × 22 cm. Taban, ara kat ve kabuk dörder parçaya ayrıldı. Destek payını dilimleyicide kontrol et.", alt: "3B baskı hizmeti: UYUMLU. Dekota: UYUMLU. AŞAMA 13 kesim şablonu verir." },
 ];

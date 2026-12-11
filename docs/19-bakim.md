@@ -2,7 +2,7 @@
 
 Bu aşamada robotun düzenli bakımını öğrenirsin. Paspası takarsın, hazneyi boşaltırsın, fırçadaki saçı temizlersin ve pili doğru saklarsın. Son bölüm rehberin internet sitesini anlatır.
 
-Sonuç: robot uzun süre aynı gücle temizler. Pil güvenle saklanır. Rehberin tamamı GitHub Pages sitesinde açılır.
+Sonuç: robot uzun süre aynı güçle temizler. Pil güvenle saklanır. Rehberin tamamı GitHub Pages sitesinde açılır.
 
 Robotun neresindesin: robot AŞAMA 18'de kalibre edildi ve parkurda denendi. Bu aşamada lehim yoktur.
 
@@ -298,12 +298,12 @@ Robot sürekli titrer. Vidalar gevşer ve fişler yerinden çıkabilir. Erken bu
 
 Rehberin tamamı internette açılır: <https://kaansavukduran.github.io/temizrobot/>.
 
-- Açılış sayfası her aşamanın resmini ve rehber bağlantısını gösterir. Bir resme tıkla: 3B model açılır.
+- Açılış sayfasında 20 aşama altı gruba ayrılır. Görsel olan aşamalarda resme tıkla. [Baskı kataloğundan](../baski/) yedek parça indir.
 - Her rehber sayfası (`docs/NN-ad.md`) sitede `docs/NN-ad.html` olarak açılır.
 - Her rehber sayfasının altında önceki ve sonraki aşamanın bağlantısı vardır.
 - Varsayılan tema koyudur. Sağ üstteki "Açık tema" düğmesi açık temayı seçer. Tarayıcı seçimi saklar.
 - Depoya her push sonrası GitHub Pages siteyi kendiliğinden yeniler. Yenileme birkaç dakika sürebilir.
-- Site içeriği değişince açılış sayfasını yeniden üret: `node site/src/build-index.mjs`.
+- Baskı paketi ve açılış sayfasını sırasıyla `node site/src/build-print.mjs` ve `node site/src/build-index.mjs` komutlarıyla üret.
 - Bağlantıları denetle: `node site/src/check-links.mjs`.
 
 ## Bu aşamanın sonu
@@ -313,20 +313,20 @@ Kabul ölçütü (PLAN.md AŞAMA 19):
 - [x] Bakım rehberi: hazne boşaltma (19.2), fırça temizliği ve saç sarılması (19.3), paspas yıkama (19.4), pil saklama (19.6). Ek: paspas takma (19.1), sensör temizliği (19.5), aylık kontrol (19.7).
 - [x] Tüm göreli bağlantılar çalışıyor ve tüm görseller dosyada var: `check-links.mjs` GEÇTİ.
 - [x] Tüm test programları derleniyor: ana program ve 10 test programı `pio run` SUCCESS.
-- [x] Her 3B sayfa exploded-3d-q denetiminden 0 hatayla geçiyor: 16 sayfa.
-- [x] Rehber sayfaları sırayla bağlı: yerel Jekyll derlemesinde 20 sayfanın her biri önceki ve sonraki aşamaya bağlanır.
-- [x] GitHub Pages adresi açılıyor: açılış sayfası ve örnek rehber sayfaları HTTP 200 döndü (2026-12-11).
+- [x] Önceki sürümde her 3B sayfa exploded-3d-q denetiminden 0 hatayla geçiyor: 16 sayfa.
+- [x] Önceki sürümde rehber sayfaları sırayla bağlı: yerel Jekyll derlemesinde 20 sayfanın her biri önceki ve sonraki aşamaya bağlanır.
+- [x] Önceki sürümde GitHub Pages adresi açılıyor: açılış sayfası ve örnek rehber sayfaları HTTP 200 döndü (2026-12-11).
 - [ ] Rehber baştan sona gezilebiliyor. Bunu sen dener ve onaylarsın: açılış sayfasından 00'dan 19'a kadar her rehberi aç.
 - [ ] Paspas takılıyken düz gitme testi 2000 mm ± 40 mm. Bunu sen ölçersin (19.1).
 
-Bu son aşamadır. Robot ve rehber tamamdır.
+Bu son aşamadır. Fiziksel kontrollerini tamamlayıp ölçümlerini kaydet.
 
 ## Açık noktalar
 
 - DOĞRULANMADI: lityum hücrenin saklama voltajı aralığı. Genel öneri hücre başına 3,7–3,8 V'tur. Hücre modelinin veri sayfası esastır.
 - DOĞRULANMADI: paspasın tekerlek tutuşuna etkisi. Düz gitme testi bunu ölçer.
 - Paspas Şekil 1.1'de hilal biçiminde çizilmiştir. Bu rehber 25 × 65 mm düz şerit paspas önerir. İkisi de tabanın arka bölümüne, iki delik arasına takılır.
-- PLAN.md AŞAMA 15 notu: Şekil 1.1 ve AŞAMA 1 düz figürü bacak açılarını eski değerle (±50°) gösterir. Doğru değer ±27°'dir (`olculer.scad`).
+- Ön bacakların açısı ±27°'dir (`olculer.scad`).
 
 ## Kaynaklar
 

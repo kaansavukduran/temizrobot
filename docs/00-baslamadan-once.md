@@ -6,6 +6,14 @@ Bu sayfa rehberin nasıl kullanılacağını anlatır. Bu sayfada lehim ve elekt
 
 Bu rehber, elektronik, lehim ve kodlama bilgisi olmayan bir yetişkin için yazıldı. Rehber her terimi ilk kullanımda açıklar. Robotun yazılımı hazır gelir. Sen kod yazmazsın.
 
+## İlk kez yapıyorum
+
+Başlangıçta rehberi telefonundan okuyabilirsin. Yazılımı yüklemek için bir bilgisayar ve veri taşıyan USB kablosu gerekir. Aydınlık, havalandırılan bir masa hazırla. İlk alışverişten önce [malzemeleri](02-malzeme-listesi.md), [güvenliği](03-guvenlik.md) ve [üretim seçeneklerini](../baski/rehber.html) incele.
+
+Robot sert zemin içindir. Merdiven önünü kapat. Cihazı gözetimsiz kullanma. Önce masada modülleri dene, sonra gövdeye tak. Hazır kodu Aşama 15'te yükleyeceksin.
+
+[Tüm aşamalar](../index.html#rehber) sayfasındaki kutulardan bitirdiklerini işaretle. İlerleme sadece bu tarayıcıda tutulur. Site verilerini silersen işaretler de silinir.
+
 ## Bir adım nasıl okunur
 
 Her adım beş bölümden oluşur:
@@ -28,7 +36,7 @@ GEREKENLER
 - Not defteri ve kalem (ölçüm sonuçlarını yazmak için).
 - Süre: 10 dakika.
 
-1. `README.md` dosyasını oku.
+1. [Robotun özelliklerini ve sınırlarını](https://github.com/kaansavukduran/temizrobot#readme) oku.
 2. "Robot ne yapar" ve "Robot ne yapmaz" listelerini oku.
 3. Evindeki zemin türünü kontrol et.
 4. Robotun gireceği en alçak mobilyanın altını ölç.

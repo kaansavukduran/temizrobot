@@ -6,6 +6,8 @@ Sonuç: seri ekranda üç ayrı mm değeri görünür. Sensörün önüne karton
 
 Robotun neresindesin: AŞAMA 8'de enkoderleri bağladın. Bu aşama aynı karta 15 delik, alt yüz kabloları ve üç sensör ekler. Sensörler şimdilik karton bir tutucuda durur. AŞAMA 14'te gövdeye taşınır.
 
+Bu aşamadaki geçici tutucuyu kalıcı parçalarla karıştırma. [Üç sensör tutucusu](../baski/#G7) ara kata takılır.
+
 ## Figür
 
 | Figür | Adres | Ne gösterir |

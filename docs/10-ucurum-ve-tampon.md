@@ -1,10 +1,12 @@
 # 10 · Uçurum sensörü ve tampon
 
-Bu aşamada robotun iki güvenlik duyusunu bağlarsın. Uçurum sensörü merdiven ve masa kenarını görür. Tampon switch'i çarpmayı hisseder. Bu iki duyu robotun en yüksek önceliğidir: uçurum > tampon > düşük pil > engel > temizlik (B6).
+Bu aşamada robotun iki güvenlik duyusunu bağlarsın. Uçurum sensörü zemin kaybını algılamaya çalışır. Her yüzeyde başarılı olmayabilir. Testte robotu sabitle, gerçek merdivene yaklaştırma. Tampon switch'i çarpmayı hisseder. Bu iki duyu robotun en yüksek önceliğidir: uçurum > tampon > düşük pil > engel > temizlik (B6).
 
 Sonuç: sensör masa kenarına gelince seri ekran "UCURUM" yazar. Switch'e basınca "CARPMA" yazar.
 
 Robotun neresindesin: AŞAMA 9'da mesafe sensörlerini bağladın. Bu aşama aynı karta 10 delik, iki TCRT5000 modülü ve iki mikro switch ekler. Modüller şimdilik karton bloklarda durur. AŞAMA 14'te gövdeye taşınır.
+
+Gövdeye geçerken [iki tampon yarısını](../baski/#G4) ve [iki anahtar tutucusunu](../baski/#G7) hazırla.
 
 ## Figür
 

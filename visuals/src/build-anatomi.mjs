@@ -515,9 +515,9 @@ const DT = DECK + 3;
   const eyes = [[62, 6, 3.4], [62, -6, 3.4], [57, 15, 2.4], [57, -15, 2.4], [68, 13, 2], [68, -13, 2], [52, 4, 1.8], [52, -4, 1.8]];
   eyes.sort((a, b) => depth([a[0], a[1], 0]) - depth([b[0], b[1], 0])).forEach(([x, y, r]) => put("D", "G3", -8e5 + depth([x, y, 0]), S(G.sphereOf([x, y, zOn(Math.hypot(x, y)) + r * 0.45], r, P), { tone: "hi" })));
   // Bacaklar.
-  const legAngles = [50, -50, 82, -82, 116, -116, 150, -150];
+  const legAngles = [27, -27, 82, -82, 116, -116, 150, -150];
   for (const a of legAngles) {
-    const front = Math.abs(a) === 50;
+    const front = Math.abs(a) === 27;
     const code = "G3";
     const w = front ? 4.6 : 3.6;
     const base = [...polar(66, a), 0];

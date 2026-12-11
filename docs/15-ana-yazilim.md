@@ -6,6 +6,8 @@ Sonuç: BOOT düğmesine basınca robot 15 dakika boyunca düşmeden dolaşır. 
 
 Robotun neresindesin: AŞAMA 14'te robotu birleştirdin ve her modülü monte robotta test ettin. Bu aşama modülleri tek programda birleştirir. Lehim yoktur.
 
+[Telefon kumandası](16-telefon-sayfasi.md) da ana programla yüklenir. İlk kullanımdan önce Adım 16.1’deki Wi-Fi şifresi ayarını yap.
+
 ## Figür
 
 | Figür | Adres | Ne gösterir |

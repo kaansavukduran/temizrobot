@@ -6,6 +6,8 @@ Sonuç: robot tek parçadır. Pil içeride, kartlar ara katta, kablolar delikler
 
 Robotun neresindesin: AŞAMA 6–12'de kartları parça parça lehimledin ve her modülü masada test ettin. AŞAMA 13'te gövdeyi yaptın. Bu aşama ikisini birleştirir. Yeni lehim sadece kablo eklerindedir.
 
+[Üretim listesinden](../baski/) gövdeyi, [bağlantı rehberinden](../baski/rehber.html#vida) vida ve aralık parçalarını kontrol et.
+
 ## Figür
 
 | Figür | Adres | Ne gösterir |

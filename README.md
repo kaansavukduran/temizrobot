@@ -2,6 +2,10 @@
 
 Bu depo, evde kendi temizlik robotunu yapman için adım adım bir rehberdir. Rehber elektronik, lehim ve kodlama bilgisi olmayan bir yetişkin için yazıldı. Robotun tüm yazılımı bu depoda hazır gelir. Sen kod yazmazsın. Sen parçaları alırsın, lehimlersin, birleştirirsin ve kodu yüklersin.
 
+[Yapım rehberi](https://kaansavukduran.github.io/temizrobot/) · [40 baskı dosyası](https://kaansavukduran.github.io/temizrobot/baski/) · [Tüm STL seti](baski/paketler/tum.zip) · [Kullanım koşulları](baski/LISANS.txt)
+
+**v2.0.0** · [Filament, reçine ve yazıcısız üretim](https://kaansavukduran.github.io/temizrobot/baski/rehber.html). Fiziksel baskı ve robot testleri tamamlanmış kabul edilmemelidir. Aşağıdaki özellikler tasarım hedefleridir.
+
 ## Robot ne yapar
 
 - Sert zeminde dolaşır ve toz, saç ve küçük kiri toplar.
@@ -10,15 +14,15 @@ Bu depo, evde kendi temizlik robotunu yapman için adım adım bir rehberdir. Re
 - Arkadaki mikrofiber bez ile zemini siler. Bu bez kuru veya hafif nemli kullanılır.
 - Engeli üç mesafe sensörü ile görür ve yavaşlar.
 - Çarpınca ön tampon ile durur, geri gider ve döner.
-- Merdiven kenarını iki uçurum sensörü ile görür ve düşmez.
+- İki sensörle zemin kaybını algılamaya çalışır. Düşebilir. Merdiven önünü fiziksel bir engelle kapat ve robotu gözetim altında kullan.
 - Pil azalınca durur ve uyarır.
 - Telefondan Wi-Fi ile başlatılır ve durdurulur. Telefonda pil ve sensör değerleri görünür.
-- Üstünde örümcek görünümlü bir kabuk taşır. Ön iki bacak yan fırçayı taşır.
+- Üstünde örümcek görünümlü bir kabuk taşır. Ön iki bacak dekoratiftir. Yan fırçayı tabandaki motor döndürür.
 
 ## Robot ne yapmaz
 
 - Halıda çalışmaz. Hedef zemin: fayans, parke, laminat.
-- Bacakla yürümez. Robot tekerlekle gider. Bacaklar süstür. İstersen servo motor ile bacakları sallayabilirsin (isteğe bağlı aşama).
+- Bacakla yürümez. Robot tekerlekle gider. Bacaklar süstür. İsteğe bağlı servo deneyi masada yapılır. Kabukta servo yuvası bulunmaz.
 - Şarj istasyonuna kendisi dönmez. Pil azalınca durur. Sen pili şarj edersin.
 - Oda haritası çıkarmaz. Rastgele dolaşır ve duvar takip eder. Bazı alanları iki kez, bazı alanları hiç geçmeyebilir.
 - Islak paspas yapmaz. Su deposu yoktur.
@@ -43,32 +47,32 @@ Bu depo, evde kendi temizlik robotunu yapman için adım adım bir rehberdir. Re
 
 ## Resimli rehber
 
-Figürler ve 3B modeller GitHub Pages sitesindedir: <https://kaansavukduran.github.io/temizrobot/>. Açılış sayfası her aşamanın resmini gösterir. Bir resme tıkla: 3B model açılır.
+Figürler ve 3B modeller GitHub Pages sitesindedir: <https://kaansavukduran.github.io/temizrobot/>. Rehberdeki görsellere dokunarak çizimleri ve etkileşimli modelleri açabilirsin.
 
 ## Aşamalar
 
 | No | Aşama | Çıktı | Durum |
 |---|---|---|---|
-| 0 | Depo kurulumu | klasörler, `CLAUDE.md`, `README.md` | Bitti |
-| 1 | Robotun anatomisi | [docs/01-robot-anatomisi.md](docs/01-robot-anatomisi.md), patlatılmış figür, blok şema | Bitti |
-| 2 | Malzeme ve alet listesi (alışveriş listesi) | `hardware/bom.csv`, [docs/02-malzeme-listesi.md](docs/02-malzeme-listesi.md) | Bitti |
-| 3 | Güvenlik ve çalışma alanı | [docs/03-guvenlik.md](docs/03-guvenlik.md) | Bitti |
-| 4 | Lehim dersi (pratik) | [docs/04-lehim-dersi.md](docs/04-lehim-dersi.md) | Bitti |
-| 5 | Multimetre ve ilk program | [docs/05-multimetre-ve-ilk-program.md](docs/05-multimetre-ve-ilk-program.md), `firmware/tests/blink` | Bitti |
-| 6 | Güç sistemi | [docs/06-guc-sistemi.md](docs/06-guc-sistemi.md), `hardware/wiring.md` | Bitti |
-| 7 | Tekerlek motorları | [docs/07-motorlar.md](docs/07-motorlar.md), `firmware/tests/motors` | Bitti |
-| 8 | Enkoder ve düz gitme | [docs/08-enkoder.md](docs/08-enkoder.md), `firmware/tests/encoders` | Bitti |
-| 9 | Mesafe sensörleri | [docs/09-mesafe-sensorleri.md](docs/09-mesafe-sensorleri.md), `firmware/tests/tof` | Bitti |
-| 10 | Uçurum sensörü ve tampon | [docs/10-ucurum-ve-tampon.md](docs/10-ucurum-ve-tampon.md), `firmware/tests/safety` | Bitti |
-| 11 | Pil ölçümü | [docs/11-pil-olcumu.md](docs/11-pil-olcumu.md), `firmware/tests/battery` | Bitti |
-| 12 | Fan ve yan fırça | [docs/12-fan-ve-firca.md](docs/12-fan-ve-firca.md), `firmware/tests/cleaning` | Bitti |
-| 13 | Gövde tasarımı ve üretimi | [docs/13-govde.md](docs/13-govde.md), `hardware/cad/`, `hardware/stl/`, `hardware/templates/` | Bitti |
-| 14 | Ana devre kartı ve montaj | [docs/14-ana-kart-ve-montaj.md](docs/14-ana-kart-ve-montaj.md), `hardware/wiring.md`, `firmware/tests/montaj/` | Bitti |
-| 15 | Ana yazılım (davranış) | [docs/15-ana-yazilim.md](docs/15-ana-yazilim.md), `firmware/robot`, `firmware/robot/sim` | Bitti |
-| 16 | Telefon kontrol sayfası | [docs/16-telefon-sayfasi.md](docs/16-telefon-sayfasi.md), `firmware/robot/lib/webui`, `firmware/tests/webui` | Bitti |
-| 17 | Örümcek kabuğu ve bacaklar | [docs/17-orumcek-kabugu.md](docs/17-orumcek-kabugu.md) | Bitti |
-| 18 | Kalibrasyon, test parkuru, sorun giderme | [docs/18-test-ve-sorun-giderme.md](docs/18-test-ve-sorun-giderme.md) | Bitti |
-| 19 | Bakım ve yayın | [docs/19-bakim.md](docs/19-bakim.md), GitHub Pages sitesi | Bitti |
+| 0 | Başlamadan önce | [İlk adımlar](docs/00-baslamadan-once.md) | Rehber hazır |
+| 1 | Robotun anatomisi | [docs/01-robot-anatomisi.md](docs/01-robot-anatomisi.md), patlatılmış figür, blok şema | Rehber hazır |
+| 2 | Malzeme ve alet listesi (alışveriş listesi) | `hardware/bom.csv`, [docs/02-malzeme-listesi.md](docs/02-malzeme-listesi.md) | Rehber hazır |
+| 3 | Güvenlik ve çalışma alanı | [docs/03-guvenlik.md](docs/03-guvenlik.md) | Rehber hazır |
+| 4 | Lehim dersi (pratik) | [docs/04-lehim-dersi.md](docs/04-lehim-dersi.md) | Rehber hazır |
+| 5 | Multimetre ve ilk program | [docs/05-multimetre-ve-ilk-program.md](docs/05-multimetre-ve-ilk-program.md), `firmware/tests/blink` | Rehber hazır |
+| 6 | Güç sistemi | [docs/06-guc-sistemi.md](docs/06-guc-sistemi.md), `hardware/wiring.md` | Rehber hazır |
+| 7 | Tekerlek motorları | [docs/07-motorlar.md](docs/07-motorlar.md), `firmware/tests/motors` | Rehber hazır |
+| 8 | Enkoder ve düz gitme | [docs/08-enkoder.md](docs/08-enkoder.md), `firmware/tests/encoders` | Rehber hazır |
+| 9 | Mesafe sensörleri | [docs/09-mesafe-sensorleri.md](docs/09-mesafe-sensorleri.md), `firmware/tests/tof` | Rehber hazır |
+| 10 | Uçurum sensörü ve tampon | [docs/10-ucurum-ve-tampon.md](docs/10-ucurum-ve-tampon.md), `firmware/tests/safety` | Rehber hazır |
+| 11 | Pil ölçümü | [docs/11-pil-olcumu.md](docs/11-pil-olcumu.md), `firmware/tests/battery` | Rehber hazır |
+| 12 | Fan ve yan fırça | [docs/12-fan-ve-firca.md](docs/12-fan-ve-firca.md), `firmware/tests/cleaning` | Rehber hazır |
+| 13 | Gövde tasarımı ve üretimi | [docs/13-govde.md](docs/13-govde.md), `hardware/cad/`, `hardware/stl/`, `hardware/templates/` | Rehber hazır |
+| 14 | Ana devre kartı ve montaj | [docs/14-ana-kart-ve-montaj.md](docs/14-ana-kart-ve-montaj.md), `hardware/wiring.md`, `firmware/tests/montaj/` | Rehber hazır |
+| 15 | Ana yazılım (davranış) | [docs/15-ana-yazilim.md](docs/15-ana-yazilim.md), `firmware/robot`, `firmware/robot/sim` | Rehber hazır |
+| 16 | Telefon kontrol sayfası | [docs/16-telefon-sayfasi.md](docs/16-telefon-sayfasi.md), `firmware/robot/lib/webui`, `firmware/tests/webui` | Rehber hazır |
+| 17 | Örümcek kabuğu ve bacaklar | [docs/17-orumcek-kabugu.md](docs/17-orumcek-kabugu.md) | Rehber hazır |
+| 18 | Kalibrasyon, test parkuru, sorun giderme | [docs/18-test-ve-sorun-giderme.md](docs/18-test-ve-sorun-giderme.md) | Rehber hazır |
+| 19 | Bakım ve yayın | [docs/19-bakim.md](docs/19-bakim.md), GitHub Pages sitesi | Rehber hazır |
 
 ## Depo yapısı
 

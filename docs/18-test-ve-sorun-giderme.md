@@ -2,7 +2,9 @@
 
 Bu aşamada robotun ayar sayılarını kendi parçalarına göre düzeltirsin. Sonra robotu güvenli bir test parkurunda denersin. Bir sorun çıkarsa sorun tablosunu kullanırsın.
 
-Sonuç: `config.h` sayıları senin robotuna göre ayarlıdır. Robot parkurda 15 dakika düşmeden ve sıkışıp kalmadan temizler. Bir sorun çıkınca nedenini tablodan bulursun.
+[Baskı hataları](../baski/rehber.html#hata) · [Yedek parça bul](../baski/rehber.html#yedek)
+
+Kabul hedefi: `config.h` sayıları senin robotuna göre ayarlıdır. Robot parkurda 15 dakika düşmeden ve sıkışıp kalmadan temizler. Bir sorun çıkınca nedenini tablodan bulursun.
 
 Robotun neresindesin: robot AŞAMA 17'de bitti. Bu aşamada lehim yoktur. Sadece `config.h` sayılarını değiştirirsin ve programı yeniden yüklersin.
 
@@ -249,7 +251,7 @@ Durum satırı örneği: `CLEAN_RANDOM | pil 11.84 V | on 640 sol 310 sag 1200 m
 | 16 | Robot `sikisti` nedeniyle `STOP` durumuna geçiyor. | Tekerlek kayıyor veya robot bir şeyin altına sıkıştı. | Robot nerede durdu? Tekerlekte toz veya saç var mı? | Tekerleği silerek temizle. Robotun altına giremeyeceği yerleri kapat. |
 | 17 | Tampon basılı değilken çarpma görünüyor. | Switch kablosu GND'ye değiyor veya switch kolu sıkışık. | `tests/safety` programında `CARPMA` sürekli mi? | Kablo yalıtımını kontrol et. Switch kolunun serbest döndüğünü kontrol et. |
 | 18 | Fan dönmüyor. | `FAN_MIN_PCT` yüksek veya MOSFET bağlantısı. | `tests/cleaning` ile `f100` gönder. Fan dönüyor mu? Fan uçlarında 11–12 V var mı? | Dönmüyorsa MOSFET ve diyot bağlantısını kontrol et (AŞAMA 12). Düşük güçte dönmüyorsa `FAN_MIN_PCT` değerini artır. |
-| 19 | Fan veya MOSFET çok ısınıyor. | IRLZ44N 3,3 V kapı voltajında tam açılmıyor (S5). | 5 dakika sonra MOSFET'e kısa dokun. Elini tutamayacak kadar sıcak mı? | `FAN_DEFAULT_PCT` değerini 60 yap. MOSFET'e küçük bir soğutucu yapıştır. |
+| 19 | Fan veya MOSFET çok ısınıyor. | IRLZ44N 3,3 V ile tam açılmıyor olabilir (S5). | Gücü kes. Sıcak parçaya dokunma. | Yeniden çalıştırmadan önce Adım 12.4 ve sürücü uygunluğunu uzmanla kontrol et. |
 | 20 | Yan fırça dönmüyor veya zorlanıyor. | Saç sarılması veya ara parça kaydı. | Fırçayı elle çevir. Serbest dönüyor mu? | Saçı makasla kes. Ara parçayı mile yeniden oturt (AŞAMA 13). |
 | 21 | Robot süpürmüyor, toz kalıyor. | Hazne dolu, filtre tıkalı veya kanal açık. | Hazneyi aç. Filtre toz kaplı mı? | Hazneyi boşalt ve filtreyi silkele (AŞAMA 19). Kanal ekini bantla kapat. |
 | 22 | Pil yüzdesi gerçekten farklı görünüyor. | `BATTERY_CAL_GAIN` ayarlı değil (S3). | Multimetre ile pili ölç. Durum satırındaki `pil` değeriyle karşılaştır. | Adım 18.1 sıra 7'yi yinele. |

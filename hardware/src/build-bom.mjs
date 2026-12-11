@@ -217,6 +217,12 @@ ${quick}
 
 ${partSection}
 
+## Üretim malzemeleri
+
+[STL dosyaları ve baskı listesi](../baski/) · [A4 kesim şablonu](../hardware/templates/sablonlar.pdf) · [Alışveriş listesi CSV](../hardware/bom.csv)
+
+Filament yolunda PETG ve PLA gerekir. Miktarı dilimleyicide kontrol et. Montaj için kumpas, M2 ve M3 bağlantılar, epoksi, hızlı yapıştırıcı ve köpük conta bandını [Aşama 13](13-govde.md) ile karşılaştır. Yazıcısız üretimde iki plakayı kesersen kalan 32 parçayı atölyeye gönder.
+
 ## Alet listesi
 
 Aletler B3 listesinden gelir. Her aletin kodu A ile başlar.

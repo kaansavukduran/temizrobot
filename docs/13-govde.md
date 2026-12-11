@@ -6,6 +6,8 @@ Sonuç: elektroniği taşıyacak boş gövde hazırdır. Taban, motor yatakları
 
 Robotun neresindesin: AŞAMA 7–12'de her modülü masada test ettin. Bu aşamada lehim yoktur. Bu aşama modüllerin gireceği kutuyu yapar.
 
+[Baskı dosyalarını aç](../baski/) · [İlk kez mi basıyorsun?](../baski/rehber.html)
+
 ## Figür
 
 | Figür | Adres | Ne gösterir |
@@ -18,7 +20,7 @@ Robotun neresindesin: AŞAMA 7–12'de her modülü masada test ettin. Bu aşama
 
 | Terim | Anlamı |
 |---|---|
-| 3B yazıcı | Eritilmiş plastik teli kat kat dizerek parça yapan makine. |
+| 3B yazıcı | Katmanlar halinde parça üreten makine. Bu projede filament, bazı süslerde deneysel olarak sıvı reçine kullanılır. |
 | Filament | 3B yazıcının kullandığı plastik tel. Burada PLA veya PETG. |
 | PLA | Kolay basılan, sert plastik. Yaklaşık 55 °C üstünde yumuşar. |
 | PETG | Biraz daha zor basılan, daha dayanıklı ve ısıya daha dirençli plastik. |
@@ -75,35 +77,64 @@ python3 hardware/src/build-sablon.py
 
 ## Baskı ayarları
 
-ÖNERİ: 0,4 mm meme, 0,2 mm katman yüksekliği. Dosyalar baskı yönünde kaydedilmiştir. Dilimleyicide parçayı döndürme.
+[40 parçayı indir](../baski/) · [Filament ve reçine rehberi](../baski/rehber.html)
 
-| Dosya | Malzeme | Doluluk | Duvar | Destek | Tabladaki yüz | Ölçü (mm) | Süre (yaklaşık) |
-|---|---|---|---|---|---|---|---|
-| `taban-1` … `4` | PETG (PLA olur) | %30 | 3 | Yok | Alt yüz | 156 × 153 × 4 | 4 × 1,5 saat |
-| `ara-kat-1` … `4` | PETG veya PLA | %25 | 3 | Yok | Alt yüz | 142 × 142 × 3 | 4 × 1 saat |
-| `kabuk-1` … `4` | PLA | %15 | 3 | Ağaç destek, sadece tabla üstünden | Kenar (alt yüz) | 140 × 140 × 25 | 4 × 3 saat |
-| `kabuk-serit-1` … `4` | PLA | %100 | — | Yok | İç yüz | 83 × 16 × 9 | 4 × 15 dakika |
-| `bacak-1` … `8` | PLA | %100 | — | Yok | Düz yan yüz | 32 × 20 × 3 | 8 × 10 dakika |
-| `tampon-sol`, `tampon-sag` | PETG | %40 | 4 | Yok | Kılavuz dilleri | Yarı yay | 2 × 1,5 saat |
-| `hazne` | PETG | %25 | 3 | Yok | Taban | 95 × 116 × 36 | 2 saat |
-| `hazne-kapak` | PETG | %25 | 3 | Yok | Üst yüz | 79 × 100 × 9 | 40 dakika |
-| `hava-kanali` | PETG | %20 | 3 | Yok | Üst yüz | 126 × 89 × 13 | 1 saat |
-| `yatak-*`, `kayis-*` | PETG | %50 | 4 | Yok | Alt yüz | 22 × 24 × 13 | 40 dakika (hepsi) |
-| `tof-tutucu-*`, `switch-tutucu-*` | PLA | %50 | 3 | Yok | Alt yüz | 17 × 21 × 10 | 30 dakika (hepsi) |
-| `firca-ara-parca` | PETG | %100 | — | Yok | Alt yüz | 5 × 5 × 6 | 10 dakika |
+Filament için başlangıç önerisi 0,4 mm meme ve 0,2 mm katmandır. Her dosyadan bir adet bas. Ölçek %100 olsun. Baskı süresi ve malzeme miktarını kendi dilimleyicinde kontrol et. Fiziksel baskı doğrulanmadı.
 
-Neden PETG: tabandaki motorlar ve fan ısınır. PETG, PLA'dan daha geç yumuşar. Kabuk motorlardan uzaktır; PLA yeterlidir.
+<!-- node site/src/build-print.mjs -->
+| Dosya | Öneri | Tabladaki yüz | Destek | Ölçü |
+|---|---|---|---|---|
+| [taban-1](../baski/#taban-1) | PETG · %30 dolgu · 3 duvar | Alt yüz | Yok | 139,95 × 137,49 × 4 mm |
+| [taban-2](../baski/#taban-2) | PETG · %30 dolgu · 3 duvar | Alt yüz | Yok | 155,95 × 137,49 × 4 mm |
+| [taban-3](../baski/#taban-3) | PETG · %30 dolgu · 3 duvar | Alt yüz | Yok | 155,95 × 153,49 × 4 mm |
+| [taban-4](../baski/#taban-4) | PETG · %30 dolgu · 3 duvar | Alt yüz | Yok | 139,95 × 153,49 × 4 mm |
+| [ara-kat-1](../baski/#ara-kat-1) | PETG · %25 dolgu · 3 duvar | Alt yüz | Yok | 125,95 × 125,95 × 3 mm |
+| [ara-kat-2](../baski/#ara-kat-2) | PETG · %25 dolgu · 3 duvar | Alt yüz | Yok | 141,95 × 125,95 × 3 mm |
+| [ara-kat-3](../baski/#ara-kat-3) | PETG · %25 dolgu · 3 duvar | Alt yüz | Yok | 141,95 × 141,95 × 3 mm |
+| [ara-kat-4](../baski/#ara-kat-4) | PETG · %25 dolgu · 3 duvar | Alt yüz | Yok | 125,95 × 141,95 × 3 mm |
+| [kabuk-1](../baski/#kabuk-1) | PLA · %15 dolgu · 3 duvar | Alt kenar | Tabladan ağaç destek | 139,95 × 139,95 × 24,78 mm |
+| [kabuk-2](../baski/#kabuk-2) | PLA · %15 dolgu · 3 duvar | Alt kenar | Tabladan ağaç destek | 139,95 × 139,95 × 24,4 mm |
+| [kabuk-3](../baski/#kabuk-3) | PLA · %15 dolgu · 3 duvar | Alt kenar | Tabladan ağaç destek | 139,95 × 139,95 × 24,4 mm |
+| [kabuk-4](../baski/#kabuk-4) | PLA · %15 dolgu · 3 duvar | Alt kenar | Tabladan ağaç destek | 139,95 × 139,95 × 24,78 mm |
+| [kabuk-serit-1](../baski/#kabuk-serit-1) | PLA · %100 dolgu | İç yüz | Yok | 83 × 16 × 8,57 mm |
+| [kabuk-serit-2](../baski/#kabuk-serit-2) | PLA · %100 dolgu | İç yüz | Yok | 16 × 83 × 8,57 mm |
+| [kabuk-serit-3](../baski/#kabuk-serit-3) | PLA · %100 dolgu | İç yüz | Yok | 83 × 16 × 8,57 mm |
+| [kabuk-serit-4](../baski/#kabuk-serit-4) | PLA · %100 dolgu | İç yüz | Yok | 16 × 83 × 8,57 mm |
+| [bacak-1](../baski/#bacak-1) | PLA · %100 dolgu | Düz yan | Yok | 31,9 × 20,11 × 2,99 mm |
+| [bacak-2](../baski/#bacak-2) | PLA · %100 dolgu | Düz yan | Yok | 31,9 × 20,11 × 2,99 mm |
+| [bacak-3](../baski/#bacak-3) | PLA · %100 dolgu | Düz yan | Yok | 31,58 × 19,67 × 2,79 mm |
+| [bacak-4](../baski/#bacak-4) | PLA · %100 dolgu | Düz yan | Yok | 31,58 × 19,67 × 2,79 mm |
+| [bacak-5](../baski/#bacak-5) | PLA · %100 dolgu | Düz yan | Yok | 31,58 × 19,67 × 2,79 mm |
+| [bacak-6](../baski/#bacak-6) | PLA · %100 dolgu | Düz yan | Yok | 31,58 × 19,67 × 2,79 mm |
+| [bacak-7](../baski/#bacak-7) | PLA · %100 dolgu | Düz yan | Yok | 31,58 × 19,67 × 2,79 mm |
+| [bacak-8](../baski/#bacak-8) | PLA · %100 dolgu | Düz yan | Yok | 31,58 × 19,67 × 2,79 mm |
+| [tampon-sol](../baski/#tampon-sol) | PETG · %40 dolgu · 4 duvar | Kılavuz dilleri | Yok | 97,14 × 130,25 × 30 mm |
+| [tampon-sag](../baski/#tampon-sag) | PETG · %40 dolgu · 4 duvar | Kılavuz dilleri | Yok | 97,14 × 142,18 × 30 mm |
+| [hazne](../baski/#hazne) | PETG · %25 dolgu · 3 duvar | Taban | Yok | 95 × 116 × 36 mm |
+| [hazne-kapak](../baski/#hazne-kapak) | PETG · %25 dolgu · 3 duvar | Üst yüz | Yok | 79 × 100 × 8,6 mm |
+| [hava-kanali](../baski/#hava-kanali) | PETG · %20 dolgu · 3 duvar | Üst yüz | Yok | 126 × 89 × 13 mm |
+| [yatak-sol](../baski/#yatak-sol) | PETG · %50 dolgu · 4 duvar | Alt yüz | Yok | 22 × 24 × 13,3 mm |
+| [yatak-sag](../baski/#yatak-sag) | PETG · %50 dolgu · 4 duvar | Alt yüz | Yok | 22 × 24 × 13,3 mm |
+| [yatak-firca](../baski/#yatak-firca) | PETG · %50 dolgu · 4 duvar | Alt yüz | Yok | 22 × 22 × 9,5 mm |
+| [kayis-sol](../baski/#kayis-sol) | PETG · %50 dolgu · 4 duvar | Alt yüz | Yok | 22 × 5 × 2 mm |
+| [kayis-sag](../baski/#kayis-sag) | PETG · %50 dolgu · 4 duvar | Alt yüz | Yok | 22 × 5 × 2 mm |
+| [tof-tutucu-sag](../baski/#tof-tutucu-sag) | PLA · %50 dolgu · 3 duvar | Alt yüz | Yok | 16,54 × 17,28 × 8 mm |
+| [tof-tutucu-on](../baski/#tof-tutucu-on) | PLA · %50 dolgu · 3 duvar | Alt yüz | Yok | 9 × 15 × 8 mm |
+| [tof-tutucu-sol](../baski/#tof-tutucu-sol) | PLA · %50 dolgu · 3 duvar | Alt yüz | Yok | 16,54 × 17,28 × 8 mm |
+| [switch-tutucu-sol](../baski/#switch-tutucu-sol) | PLA · %50 dolgu · 3 duvar | Alt yüz | Yok | 19,66 × 18,03 × 10 mm |
+| [switch-tutucu-sag](../baski/#switch-tutucu-sag) | PLA · %50 dolgu · 3 duvar | Alt yüz | Yok | 19,66 × 18,03 × 10 mm |
+| [firca-ara-parca](../baski/#firca-ara-parca) | PETG · %100 dolgu | Alt yüz | Yok | 5 × 5 × 6,4 mm |
 
-DOĞRULANMADI: süreler yazıcıya göre değişir. Filament miktarı: toplam yaklaşık 700 g. Bir makara (1 kg) yeter.
+G8 dosyasını basmadan önce fırça göbeğini ölç. Çap 5 mm değilse Adım 13.2'yi oku.
 
 ## Yazıcı yoksa
 
 İki yol vardır. İkisini birlikte de kullanabilirsin.
 
-1. Baskı hizmeti: `hardware/stl/` klasöründeki dosyaları (`-tam` hariç) ve yukarıdaki tabloyu bir 3B baskı hizmetine gönder. Fiyat ve teslim süresini satın alırken kontrol et.
-2. Dekota: taban (G1) ve ara katı (G2) dekotadan kes. Şablon: `hardware/templates/sablonlar.pdf` (1:1, A4 sayfalara bölünmüş). Kabuk, tampon, hazne ve küçük parçalar eğri veya küçük olduğu için baskı hizmetine gider.
+1. Baskı hizmeti: [Tam baskı paketini](../baski/paketler/tum.zip) ve [sipariş metnini](../baski/rehber.html#hizmet) bir 3B baskı hizmetine gönder. Fiyat ve teslim süresini satın alırken kontrol et.
+2. Dekota: taban (G1) ve ara katı (G2) dekotadan kes. [Şablonu indir](../hardware/templates/sablonlar.pdf) (1:1, A4 sayfalara bölünmüş). Kabuk, tampon, hazne ve küçük parçalar eğri veya küçük olduğu için baskı hizmetine gider.
 
-Dekota yolunda çeyrek yoktur. Plakayı tek parça kesersin (30 × 30 cm levha yeter).
+Dekota yolunda G1 için 4 mm, G2 için 3 mm levha CAD kalınlığını korur. [Kalan 32 parçayı ve PDF’yi indir](../baski/paketler/dekota.zip). Çeyrek yoktur. Plakayı tek parça kesersin (30 × 30 cm levha yeter).
 
 ## Hazırlık
 
@@ -125,7 +156,7 @@ GEREKENLER
 
 BAŞARI KONTROLÜ
 
-- 4 taban, 4 ara kat, 4 kabuk çeyreği, 4 ek şeridi, 8 bacak, 2 tampon yarısı, hazne, kapak, kanal, 5 yatak parçası, 5 tutucu ve 1 ara parça hazır (toplam 43 parça).
+- 4 taban, 4 ara kat, 4 kabuk çeyreği, 4 ek şeridi, 8 bacak, 2 tampon yarısı, hazne, kapak, kanal, 5 yatak parçası, 5 tutucu ve 1 ara parça hazır (toplam 40 parça).
 
 OLMAZSA
 
@@ -135,6 +166,8 @@ OLMAZSA
 NEDEN
 
 Eksik parçayı montajın ortasında fark etmek epoksi kurumuş parçaları söktürür.
+
+<a id="montaj-1"></a>
 
 ## Adım 13.1 · Destekler ve taban plakası
 
@@ -173,6 +206,8 @@ NEDEN
 
 Taban bütün alt kat parçalarını taşır. Bloklar, alttaki hazne ve motorlar takılırken plakayı masadan yukarıda tutar.
 
+<a id="montaj-2"></a>
+
 ## Adım 13.2 · Motor yatakları, switch tutucuları ve fırça
 
 GEREKENLER
@@ -191,7 +226,7 @@ GEREKENLER
 7. Fırça yatağını sol ön köşeye iki M3 vidayla vidala.
 8. Fırça motorunu yatağa koy. Mil aşağı baksın. Kablo bağıyla sık.
 9. Fırça göbeğinin deliğini kumpasla ölç.
-10. Ölçü 5,0 mm değilse `hardware/cad/firca-ara-parca.scad` içinde `GOBEK_D` değerini değiştir ve G8'i yeniden bas.
+10. Ölçü 5,0 mm değilse `hardware/cad/firca-ara-parca.scad` içinde `GOBEK_D` değerini değiştir ve `node hardware/src/build-cad.mjs --only firca-ara-parca` komutuyla STL üret. Yeni adaptörün et kalınlığını ve geçmesini kontrol et. Ancak bundan sonra G8’i yeniden bas.
 11. G8 ara parçayı fırça miline it. Yan fırçayı ara parçaya geçir.
 12. Switch tutucularını ön kenara birer M3 vidayla tuttur.
 13. Switch'leri tutucunun yan yüzüne ikişer M2 vidayla vidala. Kol dışarı baksın.
@@ -211,6 +246,8 @@ OLMAZSA
 NEDEN
 
 Yataklar motor milini doğru eksende tutar. Mil eğik olursa robot düz gitmez (AŞAMA 8). Fırça göbeği N20 miline doğrudan oturmaz (S8). G8 bu boşluğu doldurur.
+
+<a id="montaj-3"></a>
 
 ## Adım 13.3 · Fan, hazne ve hava kanalı
 
@@ -245,6 +282,8 @@ NEDEN
 
 Hazne kabuğu açmadan boşaltılır. Robotu ters çevir, iki vidayı sök, hazneyi çek. Filtre tozun fana girmesini önler. Emiş gücünü AŞAMA 18'de ölçersin (DOĞRULANMADI).
 
+<a id="montaj-4"></a>
+
 ## Adım 13.4 · Tampon
 
 GEREKENLER
@@ -274,6 +313,8 @@ NEDEN
 
 Tampon çarpmayı switch'e iletir (AŞAMA 10). Kontra somun gevşemeyi önler ve tamponun kaymasına izin verir.
 
+<a id="montaj-5"></a>
+
 ## Adım 13.5 · Ara kat
 
 GEREKENLER
@@ -301,6 +342,8 @@ OLMAZSA
 NEDEN
 
 Ara kat iki pertinaks kartı (AŞAMA 14) ve mesafe sensörlerini taşır. Kartlar motor ve fan kablolarından uzak durur.
+
+<a id="montaj-6"></a>
 
 ## Adım 13.6 · Kabuk ve bacaklar
 

@@ -4,7 +4,9 @@ Bu aşamada kabuğu ve bacakları bitirirsin. Kabuğun yüzeyini düzlersin, boy
 
 Sonuç: robot örümcek görünüşündedir. Kabuk takılıyken üç mesafe sensörü doğru ölçer. Robotun yüksekliği 90 mm'den azdır.
 
-Robotun neresindesin: AŞAMA 13.6'da kabuğu ve bacakları bastın ve birleştirdin. AŞAMA 14–16'da kabuğu kartlar için söktün ve taktın. Bu aşama son kat işidir. Servo ile sallanan bacak isteğe bağlıdır.
+Robotun neresindesin: AŞAMA 13.6'da kabuğu ve bacakları bastın ve birleştirdin. AŞAMA 14–16'da kabuğu kartlar için söktün ve taktın. Bu aşama son kat işidir. İsteğe bağlı servo deneyi masada yapılır. Kabukta servo yuvası yoktur.
+
+[Kabuk ve sekiz bacak paketini indir](../baski/paketler/kabuk.zip) · [Reçineyle deneme](../baski/rehber.html#recine)
 
 ## Figür
 

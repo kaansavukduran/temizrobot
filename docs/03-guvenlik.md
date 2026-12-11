@@ -77,6 +77,8 @@ Bu kuralların nedeni:
 - Kırmızı-siyah kuralı, ters bağlantıyı önler. Ters bağlantı parçaları bozar (KD-09).
 - İlk güç ölçümünü AŞAMA 6 adım adım anlatır (KD-10).
 
+3B yazıcı kullanacaksan [filament güvenliğini](../baski/rehber.html#filament) ve [sıvı reçine önlemlerini](../baski/rehber.html#recine) işe başlamadan oku.
+
 ## 3. Havya ve sıcak aletler
 
 Havyanın (A01) ucu yaklaşık 300–400 °C olur. Isı tabancası (A08) da yüzlerce derece sıcak hava üfler. İkisi de kapattıktan sonra birkaç dakika sıcak kalır. DOĞRULANMADI: soğuma süresi havya modeline göre değişir.

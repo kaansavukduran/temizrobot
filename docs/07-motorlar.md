@@ -6,6 +6,8 @@ Sonuç: BOOT düğmesine basınca iki tekerlek sırayla ileri, geri, sola ve sa�
 
 Robotun neresindesin: AŞAMA 6'da güç kartını kurdun. Bu kart robotun "beyin" kartıdır. AŞAMA 8–12 bu karta yeni parçalar ekler. AŞAMA 14'te iki kart gövdeye vidalanır.
 
+Motorlar masada denenir. Gövdeye takmadan önce [motor yataklarını ve kayışları](../baski/#G6) kontrol et.
+
 ## Figür
 
 | Figür | Adres | Ne gösterir |

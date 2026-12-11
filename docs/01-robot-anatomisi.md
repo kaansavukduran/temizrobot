@@ -98,7 +98,11 @@ Bu parçalar B2 tablosunda yoktur. Onları AŞAMA 13'te 3B yazıcı veya dekota 
 | G3 | Örümcek kabuğu ve 8 bacak | 1 | 5 Kabuk | Üst kapak. İçi korur. Ön iki bacak yan fırça kolunu temsil eder. |
 | G4 | Ön tampon | 1 | 3 Tampon | Çarpmada geriye kayar ve mikro switchlere basar. |
 | G5 | Toz haznesi | 1 | 2 Taban | Emilen tozu ve saçı toplar. Elle çıkarılıp boşaltılır. |
-| G6 | Motor yatağı | 3 | 2 Taban | Motorları tabana sabitler. |
+| G6 | Motor yatağı | 3 | 2 Taban | Motorları tabana sabitler. İki kayışı da bas. |
+| G7 | Sensör ve anahtar tutucuları | 5 | 2 Taban ve 4 Ara kat | Üç mesafe sensörünü ve iki tampon anahtarını tutar. |
+| G8 | Yan fırça adaptörü | 1 | 2 Taban | Motor milini fırça göbeğine bağlar. |
+
+Şekil 1, G1–G6 gruplarını özetler. [G7 tutucularını](../baski/#G7) ve [G8 adaptörünü](../visuals/13-govde-3b.html#G8) üretim modelinde incele. Tüm gruplar için [baskı dosyalarını aç](../baski/).
 
 ## Güç akışı
 
@@ -177,7 +181,7 @@ Lehim ve bağlantı adımları parça kodlarını kullanır. Kodları ve görevl
 
 ## Notlar
 
-- Şekil 1'deki yerleşim bir ÖNERİ'dir. Kesin yerleşim ve ölçüler AŞAMA 13'te (gövde tasarımı) belirlenir.
+- Şekil 1'deki yerleşim bir ÖNERİ'dir. Kesin yerleşim ve ölçüler [Aşama 13](13-govde.md) içinde verilmiştir.
 - Şekil 1'deki parça biçimleri temsilidir. Senin aldığın parça biraz farklı görünebilir. Parçanın doğru olup olmadığını AŞAMA 2'deki "doğru parçayı nasıl tanırım" satırıyla kontrol et.
 - DOĞRULANMADI: ESP32 DevKit V1 kartındaki iki pin sırası arasındaki mesafe. Bazı kartlar farklıdır. AŞAMA 14'te kartını ölç.
 - Açık soru S1 (`CLAUDE.md` bölüm 8): B4'e göre uçurum sensörleri (P07) 5,0 V ile beslenir. Bu durumda sensör çıkışı ESP32'ye 5 V verebilir. ESP32 girişleri en çok 3,6 V kabul eder. ÖNERİ: sensörleri 3,3 V ile besle. Bu karar AŞAMA 10'dan önce kullanıcıya sorulur. Şekil 2 şimdilik B4'ü olduğu gibi gösterir.

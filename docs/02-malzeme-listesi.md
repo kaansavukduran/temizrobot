@@ -239,7 +239,7 @@ Kodlu poşetler, lehim adımlarında doğru parçayı hızlı bulmanı sağlar. 
 - **Adet:** 1
 - **Görev:** Önde üçüncü destek noktasıdır. Her yöne serbest döner.
 - **Arama anahtar kelimesi:** ball caster sarhoş teker küçük metal bilye
-- **Doğru parçayı nasıl tanırım:** Bir yuva içinde serbest dönen bir bilye olmalı. Toplam yükseklik yaklaşık 10 mm olmalı. DOĞRULANMADI: kesin yükseklik AŞAMA 13'te tekerlek çapına göre belirlenir.
+- **Doğru parçayı nasıl tanırım:** Bir yuva içinde serbest dönen bir bilye olmalı. Toplam yükseklik yaklaşık 10 mm olmalı. DOĞRULANMADI: seçtiğin tekerleklerle tabanın yere paralel kaldığını ölç.
 - **Mağaza türü:** R (Robotik ve maker mağazası), K (Elektronik komponent mağazası), P (Genel pazaryeri)
 - **Alternatifler:**
   - Plastik bilyeli sarhoş teker · **UYUMLU**. Daha hafiftir. Parkede iz bırakmaz.
@@ -510,7 +510,7 @@ Kodlu poşetler, lehim adımlarında doğru parçayı hızlı bulmanı sağlar. 
 - **Adet:** 1
 - **Görev:** Katları ve kartları gövdeye sabitler. Aralık parçası katlar arasında boşluk bırakır.
 - **Arama anahtar kelimesi:** M3 vida somun pirinç aralık parçası seti
-- **Doğru parçayı nasıl tanırım:** Vida çapı 3 mm (M3) olmalı. Sette farklı boyda vida, somun ve dişli aralık parçası olmalı. DOĞRULANMADI: kat arası aralık uzunluğu AŞAMA 13'te kesinleşir (yaklaşık 48 mm).
+- **Doğru parçayı nasıl tanırım:** Vida çapı 3 mm (M3) olmalı. Sette farklı boyda vida, somun ve dişli aralık parçası olmalı. Katlar arasında dört adet 48 mm aralık parçası kullan.
 - **Mağaza türü:** H (Hırdavat veya tuhafiye), R (Robotik ve maker mağazası), K (Elektronik komponent mağazası)
 - **Alternatifler:**
   - Naylon M3 aralık parçası seti · **UYUMLU**. Elektriği iletmez. Daha hafiftir.
@@ -558,6 +558,12 @@ Kodlu poşetler, lehim adımlarında doğru parçayı hızlı bulmanı sağlar. 
   - MG90S metal dişli servo · **UYUMLU**. Daha dayanıklıdır. Biraz daha fazla akım çeker.
   - Servoyu ESP32'nin 5 V hattından beslemek · **UYUMSUZ**. PLAN.md AŞAMA 17 bunu yasaklar. Servo akımı ESP32'yi resetler.
 
+## Üretim malzemeleri
+
+[STL dosyaları ve baskı listesi](../baski/) · [A4 kesim şablonu](../hardware/templates/sablonlar.pdf) · [Alışveriş listesi CSV](../hardware/bom.csv)
+
+Filament yolunda PETG ve PLA gerekir. Miktarı dilimleyicide kontrol et. Montaj için kumpas, M2 ve M3 bağlantılar, epoksi, hızlı yapıştırıcı ve köpük conta bandını [Aşama 13](13-govde.md) ile karşılaştır. Yazıcısız üretimde iki plakayı kesersen kalan 32 parçayı atölyeye gönder.
+
 ## Alet listesi
 
 Aletler B3 listesinden gelir. Her aletin kodu A ile başlar.
@@ -573,7 +579,7 @@ Aletler B3 listesinden gelir. Her aletin kodu A ile başlar.
 | A07 | Kablo soyucu, yan keski, cımbız | Kablo soyucuda 18–26 AWG delikleri olmalı. | Maket bıçağıyla soymak: UYUMSUZ. Teli çizer ve koparır. |
 | A08 | Isı tabancası | Sıcak hava üfleyen el aleti olmalı. Makaronu daraltır. | Saç kurutma makinesi: UYUMSUZ. Yeterince ısınmaz. Çakmak: UYUMSUZ (B3). Makaronu yakar ve kablo kılıfını eritir. |
 | A09 | Koruyucu gözlük, havalandırma veya duman fanı | Gözlük yanlardan da korumalı. Duman fanı veya açık pencere olmalı. | Yok. Gözlük şarttır. |
-| A10 | 3B yazıcı (yoksa: 3B baskı hizmeti veya 5 mm dekota + maket bıçağı) | Baskı alanı en az 22×22 cm olmalı. DOĞRULANMADI: taban 28 cm olduğu için parçalara bölünecek (AŞAMA 13). | 3B baskı hizmeti: UYUMLU. Dekota: UYUMLU. AŞAMA 13 kesim şablonu verir. |
+| A10 | 3B yazıcı (yoksa: 3B baskı hizmeti veya G1 için 4 mm ve G2 için 3 mm dekota + kesim aletleri) | Önerilen tabla 22 × 22 cm. Taban, ara kat ve kabuk dörder parçaya ayrıldı. Destek payını dilimleyicide kontrol et. | 3B baskı hizmeti: UYUMLU. Dekota: UYUMLU. AŞAMA 13 kesim şablonu verir. |
 
 ## Açık sorular
 

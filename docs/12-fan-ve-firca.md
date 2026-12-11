@@ -6,6 +6,8 @@ Sonuç: fan ve fırça PWM ile yavaşlar ve hızlanır. ESP32 bu sırada resetle
 
 Robotun neresindesin: AŞAMA 11'de pil ölçümünü bitirdin. Bu aşama güç kartına iki MOSFET kanalı ekler. Kontrol kartına sadece üç kablo lehimlenir.
 
+[Hazne ve hava yolu](../baski/#G5) ile [fırça adaptörünü](../baski/#G8) incele. Adaptörü basmadan önce fırça göbeğini ölç.
+
 ## Figür
 
 | Figür | Adres | Ne gösterir |
@@ -57,8 +59,7 @@ S4 · Açılış pini GPIO5. GPIO5 bir açılış ayar (strapping) pinidir. Kap�
 
 S5 · Kapı voltajı. IRLZ44N değerleri 4 V ve 5 V kapı voltajı için verilir. ESP32 3,3 V verir (DOĞRULANMADI).
 
-- ÖNERİ: Adım 12.4'te fanı %100 güçte 2 dakika çalıştır. Sonra MOSFET'e parmağının ucuyla kısa dokun.
-- Elle tutulabilecek kadar ılıksa sorun yok. Çok sıcaksa OLMAZSA bölümüne bak.
+> Sıcaklığı elle kontrol etme. Sıcak yüzey yanığa yol açabilir. Temassız sıcaklık ölçer kullan. Uygun ölçüm yapamıyorsan tam güç testine geçmeden teknik destek al.
 
 ## Hazırlık
 
@@ -234,21 +235,21 @@ GEREKENLER
 8. Fan dönmeye başlayınca Enter'a bas. Ekran bir `FAN_MIN_PCT` değeri yazar.
 9. Bu değeri `config.h` içine yaz.
 10. `f40`, `f70`, `f100` komutlarını sırayla gönder. Her birinde 5 saniye bekle.
-11. `f100` ile fanı 2 dakika çalıştır.
+11. `f100` ile fanı en fazla 2 dakika çalıştır. MOSFET sıcaklığını temassız izle. Hızlı artışta veya yanık kokusunda hemen gücü kes.
 12. `x` gönder ve fanı durdur.
-13. MOSFET gövdesine parmağının ucuyla kısa dokun (S5).
+13. Gücü ayır. MOSFET yüzey sıcaklığı ölçümünü kaydet ve soğumasını bekle (S5).
 
 BAŞARI KONTROLÜ
 
 - Fan hızı %40, %70 ve %100'de duyulur şekilde değişir.
 - Seri ekranda "Acilis #1" satırı tekrar etmez: ESP32 resetlenmez.
-- MOSFET 2 dakika sonra elle tutulabilecek kadar ılıktır.
+- Aşırı ısınma belirtisi yoktur. Yüzey ölçümü tek başına iç sıcaklığın güvenli olduğunu kanıtlamaz.
 
 OLMAZSA
 
 1. Fan hiç dönmüyorsa: M17/M18 lehimini ve diyot yönünü kontrol et.
 2. Fan sadece %100'de dönüyorsa: `FAN_PWM_FREQ` değerini 250'den 100'e indir ve yeniden dene (ÖNERİ, DOĞRULANMADI).
-3. MOSFET çok sıcaksa: fanı en çok %80 ile kullan (`FAN_DEFAULT_PCT`). Sorun sürerse 5 V kapı sürücü (seviye çevirici) gerekir. Bunu AŞAMA 18 sorun gidermede yaz.
+3. Aşırı ısınma varsa kullanmayı bırak. Kapı sürme gerilimini, yük akımını ve soğutmayı bir elektronik uzmanına kontrol ettir.
 
 NEDEN
 

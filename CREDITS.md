@@ -12,3 +12,9 @@ Kontrol tarihi: 2026-12-10. Bu liste yasal güvence değildir.
 Fontlar woff2 dosyası olarak sitede barındırılır. Dış font sunucusuna istek gitmez.
 
 Sitedeki görünür atıf: `index.html` alt bandı.
+
+## Üretim dosyaları ve görseller · v2.0.0
+
+- [Model kullanım koşulları](baski/LISANS.txt) özgün OpenSCAD, STL ve kesim şablonları içindir.
+- `site/robot.webp` projenin Three.js robot modelinden saydam zeminde oluşturuldu.
+- Telefon kumandası görüntüleri tarayıcıda örnek sensör verileriyle alındı.
