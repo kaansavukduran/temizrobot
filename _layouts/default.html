@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}Örümcek Temizlik Robotu</title>
+<link rel="icon" href="data:,">
+<script>try { if (localStorage.getItem("tema") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+<link rel="stylesheet" href="{{ '/site/tema.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/site/rehber.css' | relative_url }}">
+</head>
+<body>
+<nav class="ust">
+  <a href="{{ '/' | relative_url }}">Örümcek Temizlik Robotu · tüm aşamalar</a>
+  <button type="button" id="tema" class="tema" aria-pressed="false">Açık tema</button>
+</nav>
+<main class="metin">
+{{ content }}
+</main>
+<footer class="alt">
+  <p>Yazı tipi: IBM Plex, SIL OFL 1.1. Ayrıntı: <a href="https://github.com/kaansavukduran/temizrobot/blob/HEAD/CREDITS.md">CREDITS.md</a>.</p>
+</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), r = document.documentElement;
+  const yaz = () => { const acik = r.dataset.theme === "light"; b.textContent = acik ? "Koyu tema" : "Açık tema"; b.setAttribute("aria-pressed", String(acik)); };
+  b.addEventListener("click", () => {
+    if (r.dataset.theme === "light") delete r.dataset.theme; else r.dataset.theme = "light";
+    try { localStorage.setItem("tema", r.dataset.theme === "light" ? "light" : "dark"); } catch (e) {}
+    yaz();
+  });
+  yaz();
+})();
+</script>
+</body>
+</html>

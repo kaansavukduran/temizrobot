@@ -44,6 +44,7 @@ Kullanıcı isteği (2026-12-10): kullanıcı teknik kararı kendisi vermek iste
 - Robot parça parça, parçalanabilir 3B modellerle anlatılır (lego yapar gibi sırayla).
 - Alışveriş listesi rehberin başındadır. Her parça için en az bir alternatif yazılır.
 - Alternatif B4 veya B5'i bozuyorsa "UYUMSUZ: neden" notu alır.
+- Kullanıcı isteği (2026-12-11): site ve arayüzlerde varsayılan tema koyudur. Açık tema sayfadaki "Açık tema" düğmesiyle seçilir ve tarayıcıda saklanır (`localStorage` anahtarı `tema`). Tokenlar: `site/tema.css`. Rehber sayfa düzeni: `_layouts/default.html` + `site/rehber.css`.
 - Tüm kodu Claude Code yazar. Okuyucu sadece kodu yükler ve `config.h` sayılarını değiştirir.
 
 ## 5. Sabit kararlar özeti (Bölüm B)

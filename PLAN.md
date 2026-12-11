@@ -402,3 +402,4 @@ Bu bölüm, ilk konuşmadaki ek istekleri kayda alır. Bölüm B kararlarını d
 - E4. Her parça için en az bir alternatif yazılır. Alternatif, Bölüm B'deki pin haritasını ve güç mimarisini bozmamalıdır. Bozan alternatif "UYUMSUZ: neden" notuyla yazılır.
 - E5. Robotun tüm kodunu Claude Code yazar. Okuyucu kod yazmaz. Okuyucu sadece kodu yükler ve gerekirse `config.h` içindeki sayıları değiştirir.
 - E6. Rehber kronolojiktir: her adım bir öncekinin üstüne kurulur. Her adım "şunu şöyle yap" biçiminde, sıfır bilgili kişiye göre yazılır.
+- E7. (2026-12-11) Site ve arayüzlerde varsayılan tema koyudur. Açık tema "Açık tema" düğmesiyle seçilir ve tarayıcıda saklanır. AŞAMA 16 telefon sayfası ve AŞAMA 19 sitesi de bu kurala uyar. Tasarım tokenları: `site/tema.css`.

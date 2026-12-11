@@ -33,6 +33,9 @@ const STAGES = [
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+// Düz figürün koyu sürümü varsa varsayılan bağlantı odur. Açık temada betik data-acik adresine geçer.
+const koyu = (h) => { const k = h.replace(/\.html$/, "-koyu.html"); return !h.includes("-3b") && existsSync(join(ROOT, k)) ? k : h; };
+
 const card = (s) => {
   const hasDoc = existsSync(join(ROOT, "docs", `${s.doc}.md`));
   const figs = s.figs.filter((f) => existsSync(join(ROOT, f.png)) && existsSync(join(ROOT, f.html)));
@@ -42,7 +45,7 @@ const card = (s) => {
   <div class="no">${String(s.n).padStart(2, "0")}</div>
   <div class="body">
     <h2>${title}</h2>
-    ${figs.length ? `<div class="figs">${figs.map((f) => `<a class="fig${f.html.includes("-3b") ? " q" : ""}" href="${f.html}"><span class="im"><img loading="lazy" src="${f.png}" alt="${esc(f.cap)}"></span><span class="cap">${esc(f.cap)}</span></a>`).join("")}</div>` : ""}
+    ${figs.length ? `<div class="figs">${figs.map((f) => `<a class="fig${f.html.includes("-3b") ? " q" : ""}" href="${koyu(f.html)}"${koyu(f.html) !== f.html ? ` data-acik="${f.html}" data-koyu="${koyu(f.html)}"` : ""}><span class="im"><img loading="lazy" src="${f.png}" alt="${esc(f.cap)}"></span><span class="cap">${esc(f.cap)}</span></a>`).join("")}</div>` : ""}
   </div>
 </li>`;
 };
@@ -55,6 +58,7 @@ const html = `<!DOCTYPE html>
 <title>Örümcek Temizlik Robotu · Rehber</title>
 <link rel="icon" href="data:,">
 <link rel="preload" href="site/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { if (localStorage.getItem("tema") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
 <link rel="stylesheet" href="site/tema.css">
 <style>
 * { box-sizing: border-box; }
@@ -83,6 +87,10 @@ ol.stages { list-style: none; margin: 0; padding: 0; }
 .fig:hover .im { border-color: var(--color-accent); }
 .fig .cap { display: block; font-size: var(--fs-0); color: var(--color-muted); padding-top: var(--space-2); }
 .fig:hover .cap { color: var(--color-text); }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); }
+.tema { font: inherit; font-size: var(--fs-0); color: var(--color-text); background: none; border: var(--line-1) solid var(--color-line); border-radius: var(--radius-2); padding: var(--space-2) var(--space-3); min-height: 44px; cursor: pointer; white-space: nowrap; }
+.tema:hover { border-color: var(--color-accent); }
+.tema:focus-visible, a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 footer { color: var(--color-muted); font-size: var(--fs-0); margin-top: var(--space-8); max-width: var(--measure); }
 footer code { font-family: var(--font-mono); }
 @media (max-width: 560px) { .st { grid-template-columns: 1fr; gap: var(--space-2); } h1 { font-size: var(--fs-3); } }
@@ -91,7 +99,7 @@ footer code { font-family: var(--font-mono); }
 <body>
 <main>
 <header>
-<h1>Örümcek Temizlik Robotu</h1>
+<div class="top"><h1>Örümcek Temizlik Robotu</h1><button type="button" id="tema" class="tema" aria-pressed="false">Açık tema</button></div>
 <p class="lead">Evde kendi temizlik robotunu yapman için adım adım rehber. Her aşamada bir rehber ve bir 3B model var. Bir resme dokun: 3B model açılır. Modeli parmağınla döndür. <b>Ayır</b> düğmesi parçaları ayırır. Bir parçaya dokun: alttaki kart ne işe yaradığını ve nasıl yapıldığını gösterir.</p>
 <div class="acts">
   <a class="btn" href="docs/00-baslamadan-once.html">AŞAMA 0'dan başla</a>
@@ -108,6 +116,19 @@ ${STAGES.map(card).filter(Boolean).join("\n")}
 <p>Bu sayfa <code>node site/src/build-index.mjs</code> komutuyla üretilir. Elle düzenleme.</p>
 </footer>
 </main>
+<script>
+(() => {
+  const b = document.getElementById("tema"), r = document.documentElement;
+  const yaz = () => { const acik = r.dataset.theme === "light"; b.textContent = acik ? "Koyu tema" : "Açık tema"; b.setAttribute("aria-pressed", String(acik));
+    document.querySelectorAll("a[data-acik]").forEach((a) => { a.href = acik ? a.dataset.acik : a.dataset.koyu; }); };
+  b.addEventListener("click", () => {
+    if (r.dataset.theme === "light") delete r.dataset.theme; else r.dataset.theme = "light";
+    try { localStorage.setItem("tema", r.dataset.theme === "light" ? "light" : "dark"); } catch (e) {}
+    yaz();
+  });
+  yaz();
+})();
+</script>
 </body>
 </html>
 `;
