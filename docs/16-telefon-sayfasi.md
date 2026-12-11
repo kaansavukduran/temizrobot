@@ -2,7 +2,7 @@
 
 Bu aşamada robotu telefondan yönetirsin. Robot kendi Wi-Fi ağını açar. Telefon bu ağa bağlanır ve bir sayfa açar. Sayfada başlat, durdur, fan gücü, pil ve sensör değerleri vardır.
 
-Sonuç: telefondaki Başlat düğmesine basınca robot 1 saniye içinde harekete geçer. Durdur düğmesi robotu 1 saniye içinde durdurur.
+Kabul hedefi: telefondaki Başlat düğmesine basınca robot 1 saniye içinde harekete geçer. Durdur düğmesi robotu 1 saniye içinde durdurur.
 
 Robotun neresindesin: AŞAMA 15'te robot BOOT düğmesiyle çalıştı. Bu aşama aynı programa Wi-Fi ve sayfa ekler. Lehim ve yeni parça yoktur.
 
@@ -15,15 +15,19 @@ Robotun neresindesin: AŞAMA 15'te robot BOOT düğmesiyle çalıştı. Bu aşam
 
 ![Şekil 16.1 · Telefon kontrol sayfası, koyu tema](../visuals/png/16-telefon-sayfasi.png)
 
+Görseller benzetim verisiyle hazırlandı. Ekrandaki tepki süresi gerçek robot ölçümü değildir.
+
 Sayfanın bölümleri, yukarıdan aşağıya:
 
-1. Bağlantı işareti. Yeşil "Bağlı": sayfa robottan veri alır. Kırmızı "Bağlantı yok": telefon robotun ağından çıktı.
+1. Bağlantı işareti. Yeşil "Bağlı": sayfa robottan veri alır. Kırmızı "Bağlantı yok": iki saniyedir geçerli veri alınmadı. Robot hâlâ çalışabilir. Durduğunu varsayma. Başlatma ve fan ayarı bağlantı dönünce açılır.
 2. Durum. Robotun o anki görevi Türkçe yazılır (örnek: "Temizliyor"). Altında kısa açıklama vardır.
 3. Ana düğme. Robot beklerken "Başlat", çalışırken "Durdur" yazar. Pil düşükse veya robot kalıcı durduysa düğme kapalıdır.
 4. Tepki süresi. Komuttan sonra robotun durum değiştirmesine kadar geçen süre, ms.
-5. Fan gücü. Temizlikte fanın gücü, %. 0 fanı kapatır.
-6. Pil. Voltaj ve durum (Normal, Düşük, Kesme). Çubuk 9,0–12,6 V aralığını gösterir.
-7. Sensörler. Üç mesafe sensörü, iki uçurum sensörü, iki tampon, motor hızları ve sayaçlar.
+5. Pil. Voltaj ve durum (Normal, Düşük, Kesme). Çubuk 9,0–12,6 V aralığını gösterir.
+6. Fan gücü. Temizlikte fanın gücü, %. 0 fanı kapatır.
+7. Sensörler ve teknik bilgiler. Başlığına dokunarak aç. Üç mesafe sensörü, iki uçurum sensörü, iki tampon, motor hızları ve sayaçlar.
+
+Komut doğrulanamadıysa ekrandaki eski değerlere güvenme. Robotun hareketini kontrol et. Gerekirse fiziksel anahtarla kapat. Sayfa kendiliğinden komut tekrarlamaz. Başlat ve Durdur için bir saniye hedefi fiziksel deneme gerektirir.
 
 ## Terimler
 
@@ -177,7 +181,7 @@ GEREKENLER
 5. Telefonu robotun ağına bağla ve sayfayı aç.
 6. Başlat düğmesine bas.
 7. Robot çalışırken fan gücünü %50'ye indir.
-8. Sensör tablosunu izle. Elini ön sensörün önüne tut.
+8. “Sensörler ve teknik bilgiler” bölümünü aç. Elini ön sensörün önüne tut.
 9. Durdur düğmesine bas.
 
 BAŞARI KONTROLÜ
@@ -202,9 +206,9 @@ Ana program sayfayı, düğmeyi ve seri ekranı birlikte dinler. Üçü de aynı
 
 Kabul ölçütü (PLAN.md AŞAMA 16):
 
-- [x] Robot Wi-Fi erişim noktası açar. Sayfa: başlat, durdur, fan gücü, pil, sensörler. `pio run` başarılı (ana program RAM %16,3, Flash %80,7; test programı da derlenir).
+- [x] Erişim noktası ve kumanda kodu derlendi. `pio run` başarılı (ana program RAM %16,3, Flash %80,9, test programı da derlendi).
 - [x] Wi-Fi şifresi `config.h` içinde. Değiştirme talimatı Adım 16.1'de.
-- [x] Sayfa bilgisayarda sahte sunucuyla denendi: komut sonrası durum 88–214 ms içinde değişti. Konsol hatası 0. 320 px genişlikte yatay taşma yok.
+- [x] Benzetimde komutlar, fan, bağlantı kaybı, tekrar bağlanma, düşük pil ve kalıcı durma denendi. Konsol hatası 0. 320 px genişlikte yatay taşma yok.
 - [ ] Telefondan başlat/durdur 1 saniyede tepki veriyor. Bunu sen ölçersin (16.3, 16.4).
 
 Tamamsa AŞAMA 17'ye geç. AŞAMA 17 örümcek kabuğunu ve bacakları tamamlar.
@@ -225,6 +229,6 @@ Tamamsa AŞAMA 17'ye geç. AŞAMA 17 örümcek kabuğunu ve bacakları tamamlar.
 | GPIO32 ADC1 kanalıdır (ADC1_CH4) | Veri sayfası | Espressif, ESP32 Series Datasheet | Birincil kaynak |
 | WPA2 kişisel şifresi en az 8 karakterdir | Standart | IEEE 802.11i; Wi-Fi Alliance WPA2 | Birincil kaynak |
 | `WebServer`, `DNSServer`, `WiFi.softAP` | Resmî belge | Espressif, Arduino-ESP32 belgeleri | Birincil kaynak |
-| Tepki süresi 88–214 ms | Kendi testim | Bu proje, sahte sunucu ile tarayıcı testi | Gerçek robotta ölç |
+| Önceki sürümde benzetim süresi 88–214 ms | Kendi testim | Bu proje, sahte sunucu ile tarayıcı testi | Gerçek robotta ölç |
 
 Erişim tarihi: 2026-12-11.

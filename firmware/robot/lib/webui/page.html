@@ -14,12 +14,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 var(--sans)}
 main{max-width:480px;margin:0 auto;padding:16px 16px 32px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+header{flex-wrap:wrap;display:flex;align-items:center;gap:12px;margin-bottom:16px}
 h1{font-size:1.25rem;margin:0;flex:1;line-height:1.2}
 .conn{font-size:.8125rem;color:var(--muted);display:flex;align-items:center;gap:6px}
 .conn i{width:8px;height:8px;border-radius:50%;background:var(--error);display:inline-block}
 .conn.on i{background:var(--ok)}
-button{font:inherit;color:inherit;cursor:pointer}
+button{min-height:44px;font:inherit;color:inherit;cursor:pointer}
 .ghost{background:none;border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;font-size:.8125rem;color:var(--muted)}
 .ghost:hover{border-color:var(--text);color:var(--text)}
 section{border-top:1px solid var(--line);padding:16px 0}
@@ -34,7 +34,7 @@ section{border-top:1px solid var(--line);padding:16px 0}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .label{font-weight:600}
 .val{font-family:var(--mono);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;margin:12px 0 0;accent-color:var(--accent);height:32px}
+input[type=range]{width:100%;margin:12px 0 0;accent-color:var(--accent);height:44px}
 .bar{position:relative;height:10px;border:1px solid var(--line);border-radius:2px;margin-top:10px;background:var(--surface)}
 .bar b{position:absolute;left:0;top:0;bottom:0;background:var(--ok);transition:width var(--dur)}
 .bar b.low{background:var(--warn)}.bar b.cut{background:var(--error)}
@@ -45,6 +45,13 @@ td{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;pa
 tr+tr th,tr+tr td{border-top:1px solid var(--line)}
 td.on{color:var(--warn);font-weight:600}
 footer{color:var(--muted);font-size:.8125rem;border-top:1px solid var(--line);padding-top:16px}
+summary{cursor:pointer;font-weight:600;padding:14px 0}
+summary:focus-visible{outline:2px solid var(--accent)}
+#controls{background:var(--bg);z-index:1}
+@media(min-height:620px){#controls{position:sticky;top:0}}
+#go.stop{background:var(--error);color:var(--bg)}
+input:disabled{opacity:.45}
+main{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -55,17 +62,11 @@ footer{color:var(--muted);font-size:.8125rem;border-top:1px solid var(--line);pa
   <button class="ghost" id="tema" type="button">Açık tema</button>
 </header>
 
-<section aria-labelledby="st">
-  <p class="state" id="st">—</p>
+<section id="controls" aria-labelledby="st">
+  <p role="status" class="state" id="st">—</p>
   <p class="hint" id="hint">Robotun durumu okunuyor.</p>
   <button id="go" type="button" disabled>Başlat</button>
   <div class="lat" id="lat" aria-live="polite"></div>
-</section>
-
-<section>
-  <div class="row"><label class="label" for="fan">Fan gücü</label><span class="val" id="fanv">—</span></div>
-  <input type="range" id="fan" min="0" max="100" step="5" value="80" aria-describedby="fanh">
-  <p class="hint" id="fanh">Temizlik sırasında geçerlidir. 0 fanı kapatır.</p>
 </section>
 
 <section>
@@ -75,6 +76,12 @@ footer{color:var(--muted);font-size:.8125rem;border-top:1px solid var(--line);pa
 </section>
 
 <section>
+  <div class="row"><label class="label" for="fan">Fan gücü</label><span class="val" id="fanv">—</span></div>
+  <input type="range" id="fan" disabled min="0" max="100" step="5" value="80" aria-describedby="fanh">
+  <p class="hint" id="fanh">Temizlik sırasında geçerlidir. 0 fanı kapatır.</p>
+</section>
+
+<details><summary>Sensörler ve teknik bilgiler</summary>
   <table>
     <tr><th>Ön mesafe</th><td id="tf">—</td></tr>
     <tr><th>Sol mesafe</th><td id="tl">—</td></tr>
@@ -86,9 +93,9 @@ footer{color:var(--muted);font-size:.8125rem;border-top:1px solid var(--line);pa
     <tr><th>Kurtulma / uçurum sayısı</th><td id="sc">—</td></tr>
     <tr><th>Açık kalma süresi</th><td id="up">—</td></tr>
   </table>
-</section>
+</details>
 
-<footer>Wi-Fi ağı: <span id="ssid">—</span> · Adres: 192.168.4.1 · Rehber: docs/16-telefon-sayfasi.md</footer>
+<footer>Wi-Fi ağı: <span id="ssid">—</span> · Adres: 192.168.4.1 · Rehberde Aşama 16</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -105,10 +112,10 @@ function render(x){
   st.textContent=n[0];st.className="state"+(x.state==="STOP"?" err":x.state==="LOW_BATTERY"?" warn":"");
   $("hint").textContent=x.state==="STOP"&&x.reason?WHY[x.reason]+" "+n[1]:n[1];
   const act=ACTIVE.includes(x.state),go=$("go");
-  go.disabled=x.state==="STOP"||x.state==="LOW_BATTERY";
+
   go.textContent=act?"Durdur":"Başlat";go.classList.toggle("stop",act);
-  if(pend&&act===pend.want){$("lat").textContent="Son komutun tepkisi: "+(Date.now()-pend.t0)+" ms";pend=null}
-  if(!fanBusy&&document.activeElement!==$("fan"))$("fan").value=x.fanSet;
+  if(pend && (pend.want ? act : x.state==="IDLE")){$("lat").textContent="Son komutun tepkisi: "+(Date.now()-pend.t0)+" ms";pend=null}
+  if(!fanBusy&&!dragging)$("fan").value=x.fanSet;
   fanLabel(+$("fan").value,x.fanMin);
   const b=$("batb"),p=Math.max(0,Math.min(100,(x.volts-9.0)/(12.6-9.0)*100));
   b.style.width=p+"%";b.className=x.battery===2?"cut":x.battery===1?"low":"";
@@ -122,17 +129,67 @@ function render(x){
   const s=Math.floor(x.ms/1000);$("up").textContent=Math.floor(s/60)+" dk "+(s%60)+" s";
 }
 function fanLabel(v,min){$("fanv").textContent=v===0?"Kapalı":v<min?v+" % (fan dönmez)":v+" %"}
+let dragging=false;
+const fresh=()=>d && Date.now()-last<2000;
+function sync(){
+  const ok=!!fresh(), active=d&&ACTIVE.includes(d.state);
+  const c=$("conn");
+  c.classList.toggle("on",ok);
+  const label=ok?"Bağlı":"Bağlantı yok";
+  if(c.lastChild.textContent!==label)c.lastChild.textContent=label;
+  $("go").disabled=!ok || (!active && (d.state!=="IDLE" || !!pend));
+  $("fan").disabled=!ok || fanBusy>0 || d.state==="STOP" || d.state==="LOW_BATTERY";
+  if(!ok){
+    dragging=false;
+    $("st").textContent="Durum bilinmiyor";
+    $("hint").textContent="Wi-Fi bağlantısını kontrol et. Değerler eski olabilir. Robot hâlâ hareket ediyor olabilir.";
+  }
+  if(pend && Date.now()-pend.t0>=2000){
+    $("lat").textContent="Komut doğrulanamadı. Robotun durumunu kontrol et.";
+    pend=null;
+  }
+}
+async function request(path,method="GET"){
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),1800);
+  try{
+    const r=await fetch(path,{method,signal:controller.signal,cache:"no-store"});
+    if(!r.ok)throw Error("HTTP "+r.status);
+    return await r.json();
+  }finally{clearTimeout(timer)}
+}
 async function poll(){
-  try{const r=await fetch("/durum",{cache:"no-store"});if(r.ok){render(await r.json());last=Date.now()}}catch(e){}
+  try{
+    const x=await request("/durum");
+    if(!Object.prototype.hasOwnProperty.call(NAME,x.state)||!Number.isFinite(x.volts)||!Number.isFinite(x.fanSet))throw Error();
+    render(x);last=Date.now();sync();
+  }catch{if(!fresh())sync()}
   setTimeout(poll,pend?150:400);
 }
-setInterval(()=>{const c=$("conn"),ok=Date.now()-last<2000;c.classList.toggle("on",ok);c.lastChild.textContent=ok?"Bağlı":"Bağlantı yok";if(!ok)$("go").disabled=true},500);
+setInterval(sync,250);
 $("go").onclick=async()=>{
-  if(!d)return;const act=ACTIVE.includes(d.state);pend={want:!act,t0:Date.now()};$("lat").textContent="Komut gönderildi…";
-  try{await fetch("/komut?c="+(act?"durdur":"baslat"),{method:"POST"})}catch(e){$("lat").textContent="Komut gitmedi. Wi-Fi bağlantısını kontrol et.";pend=null}
+  if(!fresh())return sync();
+  const act=ACTIVE.includes(d.state);
+  if(!act && (pend||d.state!=="IDLE"))return;
+  const cmd={want:!act,t0:Date.now()};
+  pend=cmd;sync();$("lat").textContent="Komut gönderiliyor…";
+  try{
+    if(!(await request("/komut?c="+(act?"durdur":"baslat"),"POST")).ok)throw Error();
+  }catch{
+    if(pend===cmd){$("lat").textContent="Komut doğrulanamadı. Robotu kontrol et.";pend=null;sync()}
+  }
 };
-$("fan").oninput=e=>fanLabel(+e.target.value,d?d.fanMin:0);
-$("fan").onchange=async e=>{fanBusy++;try{await fetch("/fan?p="+e.target.value,{method:"POST"})}catch(err){}fanBusy--};
+$("fan").oninput=e=>{dragging=true;fanLabel(+e.target.value,d.fanMin)};
+$("fan").onblur=$("fan").onpointercancel=()=>{dragging=false};
+$("fan").onchange=async e=>{
+  dragging=false;
+  if(!fresh()||e.target.disabled)return sync();
+  const value=e.target.value;
+  fanBusy++;sync();
+  try{
+    if(!(await request("/fan?p="+value,"POST")).ok)throw Error();
+  }catch{$("lat").textContent="Fan ayarı doğrulanamadı. Bağlantıyı kontrol et."}
+  finally{fanBusy--;sync()}
+};
 const tb=$("tema"),setT=()=>{tb.textContent=document.documentElement.dataset.theme==="light"?"Koyu tema":"Açık tema"};setT();
 tb.onclick=()=>{const l=document.documentElement.dataset.theme!=="light";if(l)document.documentElement.dataset.theme="light";else delete document.documentElement.dataset.theme;try{localStorage.setItem("tema",l?"light":"dark")}catch(e){}setT()};
 poll();
