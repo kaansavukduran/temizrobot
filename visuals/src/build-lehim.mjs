@@ -10,6 +10,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { geriHtml } from "./geri.mjs";
 import * as k from "../kit/iso-kit.mjs";
 import * as G from "../kit/lathe.mjs";
 
@@ -205,7 +206,7 @@ function stepperHtml(phases) {
 
 function writePage(file, title, body, script, width = 820) {
   const page = k
-    .pageHtml({ title, theme, body, script, width })
+    .pageHtml({ title, theme, body: geriHtml({ doc: "04-lehim-dersi" }) + body, script, width })
     .replace('<html lang="en">', '<html lang="tr">')
     .replace("</style>", CSS_COMMON + "</style>");
   writeFileSync(join(OUT, file), page);

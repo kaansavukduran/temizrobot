@@ -7,6 +7,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { geriHtml } from "./geri.mjs";
 import * as k from "../kit/iso-kit.mjs";
 import * as G from "../kit/lathe.mjs";
 import { byCode } from "./parts.mjs";
@@ -314,7 +315,7 @@ document.querySelectorAll(".bk-btn").forEach((b) => b.addEventListener("click", 
 `;
 
 const page = k
-  .pageHtml({ title: "Şekil 2 · Güç ve sinyal akışı", theme, body, script: live, width: 820 })
+  .pageHtml({ title: "Şekil 2 · Güç ve sinyal akışı", theme, body: geriHtml({ doc: "01-robot-anatomisi" }) + body, script: live, width: 820 })
   .replace('<html lang="en">', '<html lang="tr">')
   .replace("</style>", css + "</style>");
 const name = theme === "dark" ? "01-blok-sema-koyu.html" : "01-blok-sema.html";

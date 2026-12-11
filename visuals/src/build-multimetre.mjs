@@ -8,6 +8,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { geriHtml } from "./geri.mjs";
 import * as k from "../kit/iso-kit.mjs";
 import * as G from "../kit/lathe.mjs";
 import { tubePieces, tubeSvg } from "../kit/tube.mjs";
@@ -343,7 +344,7 @@ setMode(0);
 `;
 
 const page = k
-  .pageHtml({ title: "Şekil 5.1 · Multimetre ile ölçüm", theme, body, script: live, width: 820 })
+  .pageHtml({ title: "Şekil 5.1 · Multimetre ile ölçüm", theme, body: geriHtml({ doc: "05-multimetre-ve-ilk-program" }) + body, script: live, width: 820 })
   .replace('<html lang="en">', '<html lang="tr">')
   .replace("</style>", css + "</style>");
 const name = theme === "dark" ? "05-multimetre-koyu.html" : "05-multimetre.html";

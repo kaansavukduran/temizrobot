@@ -109,7 +109,17 @@
 <body>
 <div id="stage">
   <canvas id="c" aria-label="Döndürülebilir 3B model. Parçaları aşağıdaki listeden de seçebilirsin."></canvas>
-  <header><h1 id="title"></h1><p>Sürükle: döndür · Tekerlek/iki parmak: yakınlaştır · Parçaya tıkla: bilgi balonu açılır · <a href="../docs/01-robot-anatomisi.md" style="color:inherit">Rehber: docs/01-robot-anatomisi.md</a></p></header>
+  <header><style>
+.geri{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px;font:13px/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:auto}
+.geri a{display:inline-flex;align-items:center;min-height:34px;padding:6px 12px;border-radius:8px;text-decoration:none;color:#e6e6e6;background:#1d1f24;border:1px solid #3a3d45}
+.geri a:hover,.geri a:focus-visible{border-color:#8ab4ff;color:#fff;outline:none}
+.geri a.g-geri{font-weight:600}
+[data-theme="light"] .geri a{color:#18181a;background:#ffffff;border-color:#c9c9cf}
+[data-theme="light"] .geri a:hover,[data-theme="light"] .geri a:focus-visible{border-color:#3e63dd;color:#000}
+@media print{.geri{display:none}}
+/* Telefonda uzun ipucu satırı kartın dışına taşmasın. */
+@media (max-width:520px){.iso-plate-corner[data-corner="hint"]{white-space:normal;right:0;line-height:1.3}}
+</style><nav class="geri" aria-label="Gezinti"><a class="g-geri" href="../" onclick='var r=document.referrer;if(r&&r.indexOf(location.origin)===0&&history.length>1){history.back();return false}'>← Geri</a><a href="../">Tüm aşamalar</a><a href="../docs/01-robot-anatomisi.html">Rehber: AŞAMA 1</a></nav><h1 id="title"></h1><p>Sürükle: döndür · Tekerlek/iki parmak: yakınlaştır · Parçaya tıkla: bilgi balonu açılır</p></header>
   <div id="stepBadge"></div>
   <button id="toCard">Açıklamaya in</button>
   <div id="bar" role="toolbar" aria-label="Görünüm">

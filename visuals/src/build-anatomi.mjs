@@ -7,6 +7,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { geriHtml } from "./geri.mjs";
 import * as k from "../kit/iso-kit.mjs";
 import * as G from "../kit/lathe.mjs";
 import { ALL, byCode } from "./parts.mjs";
@@ -704,7 +705,7 @@ place();
 `;
 
 const page = k
-  .pageHtml({ title: "Şekil 1 · Robotun anatomisi", theme, body: bodyHtml, script: live, width: 760 })
+  .pageHtml({ title: "Şekil 1 · Robotun anatomisi", theme, body: geriHtml({ doc: "01-robot-anatomisi" }) + bodyHtml, script: live, width: 760 })
   .replace('<html lang="en">', '<html lang="tr">')
   .replace("</style>", css + "</style>");
 const name = theme === "dark" ? "01-robot-anatomisi-koyu.html" : "01-robot-anatomisi.html";

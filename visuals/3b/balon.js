@@ -128,7 +128,9 @@ function start(E) {
       const px = ((v.x + 1) / 2) * W, py = ((1 - v.y) / 2) * H;
       const narrow = W <= 820;
       if (!narrow) {
-        const TOP = 58, BOT = 72;   // başlık ve araç çubuğu payı
+        // Başlık ve gezinti çubuğu payı: balon Geri düğmesini örtmez. Alt pay: araç çubuğu.
+        const hd = document.querySelector("header");
+        const TOP = hd ? Math.max(58, Math.round(hd.getBoundingClientRect().bottom - stage.getBoundingClientRect().top) + 8) : 58, BOT = 72;
         b.style.maxHeight = H - TOP - BOT + "px";
         const w = b.offsetWidth, h = b.offsetHeight;
         let x = px + 40 + w < W - 10 ? px + 40 : px - 40 - w;

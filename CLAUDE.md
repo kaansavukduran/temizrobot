@@ -206,6 +206,7 @@ Bu maddeler Bölüm B'yi değiştirmez. İlgili aşamadan önce kullanıcıya so
 - `anatomy` skill'i sadece düz, sabit açılı SVG figür içindir. AŞAMA 1–5 için üretilmiş izometrik figürler yerinde kalır. 3B istenen yerde anatomy kullanma.
 - Sayfa üretici: `node visuals/src/build-3b.mjs` (içinde `visuals/src/build-q.mjs`). Kurucu modüller: `visuals/3b/*.js`. Köprü: `visuals/3b/q.js`. Dosya adı: `visuals/NN-kisa-ad-3b.html`.
 - 3B denetimi: `node .claude/skills/exploded-3d-q/scripts/check.mjs <sayfa> <klasör>`. Kabul: audit hatası 0, içerik hatası 0, konsol hatası 0, 7 görüntü denetlendi.
+- Kullanıcı isteği (2026-12-11): her figür sayfası üstte gezinti çubuğu taşır: "← Geri", "Tüm aşamalar", "Rehber: AŞAMA N". Kaynak: `visuals/src/geri.mjs`. Yeni figür üreticisi bu modülü kullanır. Okuyucu hiçbir sayfada sıkışmaz.
 - Kısayollar: E parçala, C renk kodu, L etiketler, I sadece seçili, R sıfırla, M hareket, Esc seçimi kaldır.
 - Güç hattı ve sinyal hattı farklı renkte çizilir. Kırmızı = artı, siyah = eksi (GND).
 - Lehim noktaları numaralıdır. Numara rehberdeki adım numarasıyla aynıdır.
