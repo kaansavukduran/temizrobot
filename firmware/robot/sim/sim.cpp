@@ -303,6 +303,11 @@ int main(int argc, char** argv) {
   // Oda 4: dar alan. Yatak altı gibi: çok engel, sıkışma denemesi.
   rooms.push_back({ "dar", 2000, 1500, { { 700, 0, 760, 900 }, { 1300, 600, 1360, 1500 } },
     { { 400, 1100, 30 }, { 1000, 300, 30 }, { 1600, 400, 30 }, { 1650, 1200, 30 } }, {}, 300, 300, 0.8 });
+  // Oda 5: AŞAMA 18 test parkuru (docs/18). 200 × 150 cm alan, dört yanı duvar veya kutu. Bir uzun kenar boyunca
+  // 50 cm mat siyah karton şerit (y = 1500–2000): uçurum sensörü onu basamak gibi görür. İki kutu ve dört sandalye ayağı.
+  rooms.push_back({ "parkur", 2000, 2000, { { 1300, 200, 1600, 450 }, { 250, 900, 500, 1100 } },
+    { { 700, 400, 15 }, { 1100, 400, 15 }, { 700, 800, 15 }, { 1100, 800, 15 } },
+    { { 0, 1500, 2000, 2000 } }, 400, 400, 0.6 });
   // Bilgi (hedef değil, sonuca sayılmaz): masa üstü. Dört yanı ve dört köşesi açık.
   rooms.push_back({ "masa*", 2000, 1600, {}, {},
     { { 0, 0, 2000, 400 }, { 0, 1200, 2000, 1600 }, { 0, 0, 400, 1600 }, { 1600, 0, 2000, 1600 } }, 1000, 800, 0.3 });
