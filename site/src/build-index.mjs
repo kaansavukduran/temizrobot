@@ -30,6 +30,7 @@ const STAGES = [
   { n: 11, t: "Pil ölçümü", doc: "11-pil-olcumu", figs: [v("11-pil-olcumu.png", "11-pil-olcumu-3b.html", "Pil voltaj bölücüsü, 3B.")] },
   { n: 12, t: "Fan ve yan fırça", doc: "12-fan-ve-firca", figs: [v("12-fan-ve-firca-3b.png", "12-fan-ve-firca-3b.html", "MOSFET kanalları, fan ve fırça, 3B.")] },
   { n: 13, t: "Gövde tasarımı ve üretimi", doc: "13-govde", figs: [v("13-govde-3b.png", "13-govde-3b.html", "Gövde parçaları, 3B.")] },
+  { n: 14, t: "Ana devre kartı ve montaj", doc: "14-ana-kart-ve-montaj", figs: [v("14-ana-kart-3b.png", "14-ana-kart-3b.html", "Kartlar, kablo demetleri ve gövde montajı, 3B.")] },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");

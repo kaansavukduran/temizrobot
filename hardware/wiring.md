@@ -4,7 +4,7 @@ Bu dosya robotun bütün bağlantılarını tablo olarak verir. Pin numaraları 
 
 Renk kuralı: kırmızı = artı, siyah = eksi (GND). Denge kabloları ince ve renklidir.
 
-Durum: "Güç" (AŞAMA 6), "Motorlar" (AŞAMA 7), "Enkoderler" (AŞAMA 8) "Mesafe sensörleri" (AŞAMA 9) "Uçurum ve tampon" (AŞAMA 10) "Pil ölçümü" (AŞAMA 11) ve "Fan ve fırça" (AŞAMA 12) bölümleri hazır. Diğer bölümler AŞAMA 13–14'te eklenir.
+Durum: "Güç" (AŞAMA 6), "Motorlar" (AŞAMA 7), "Enkoderler" (AŞAMA 8) "Mesafe sensörleri" (AŞAMA 9) "Uçurum ve tampon" (AŞAMA 10) "Pil ölçümü" (AŞAMA 11) "Fan ve fırça" (AŞAMA 12) ve "Montaj" (AŞAMA 14) bölümleri hazır. AŞAMA 13 gövdesinde kablo yoktur.
 
 ## Güç (AŞAMA 6)
 
@@ -183,3 +183,68 @@ Figür: [Şekil 12.1 · 3B](../visuals/12-fan-ve-firca-3b.html). Rehber: [docs/1
 | M20 | P18 fırça motoru − ucu | Fırça kanalı arka yük eksi deliği | 24–26 AWG | Siyah | 12.3 |
 
 Kapı devresi (B5 notu): 100 Ω seri, 10 kΩ GND'ye. Yüke ters paralel 1N5819.
+
+## Montaj (AŞAMA 14)
+
+Figür: [Şekil 14.1 · 3B](../visuals/14-ana-kart-3b.html). Rehber: [docs/14-ana-kart-ve-montaj.md](../docs/14-ana-kart-ve-montaj.md).
+
+Koordinatlar mm'dir: x robotun önüne, y soluna doğru artar. Delikler ara kattadır (`hardware/cad/olculer.scad`, `KABLO_DELIK`). Kablolar ara kat ile pertinaks arasındaki 6 mm boşlukta yürür. Boylar hesaptır (DOĞRULANMADI); gerçek robotta ölç.
+
+### Kablo demetleri
+
+| Demet | Kablolar | Nereden | Delik (x, y, çap) | Nereye | Boy (yaklaşık) | Adım |
+|---|---|---|---|---|---|---|
+| H1 | G01–G04 | P09 pil yuvası | Arka sağ (−56, −62, 14) | Güç kartı, P11 BMS | 30 cm (uzatılır) | 14.3 / 14.4 |
+| H2 sol | K16–K17, E01, E03, E05 | Sol N20 motor | Orta sol (15, 58, 10) | Kontrol kartı, TB6612 ve enkoder fişi | 20 cm motor, 30 cm enkoder | 14.4 |
+| H2 sağ | K18–K19, E02, E04, E06 | Sağ N20 motor | Orta sağ (15, −58, 10) | Kontrol kartı, TB6612 ve enkoder fişi | 20 cm motor, 30 cm enkoder | 14.4 |
+| H3 sol | U01–U05 (sol) | Sol TCRT5000, sol switch | Ön sol (88, 50, 10) | Kontrol kartı, uçurum ve tampon delikleri | 20 cm | 14.4 |
+| H3 sağ | U01–U05 (sağ) | Sağ TCRT5000, sağ switch | Ön sağ (88, −50, 10) | Kontrol kartı, uçurum ve tampon delikleri | 20 cm | 14.4 |
+| H5 | M17–M18 | P17 fan | Arka sağ (−56, −62, 14) | Güç kartı, fan kanalı yük delikleri | 25 cm | 14.4 |
+| H6 | M19–M20 | P18 fırça motoru | Arka sol (−56, 62, 14) | Güç kartı, fırça kanalı yük delikleri | 30 cm | 14.4 |
+| — | T01–T05 | VL53L0X ×3 | Delik yok (ara kat üstünde) | Kontrol kartı, ön kenar | 15 cm | 14.5 |
+
+### Pil kablosu ekleri
+
+| No | Kablo | Ek | Kablo | Renk | Adım |
+|---|---|---|---|---|---|
+| H1-E1 | G01 (B−) | 20 cm | 18 AWG | Siyah | 14.3 |
+| H1-E2 | G02 (B1) | 20 cm | 24–26 AWG | İnce renkli | 14.3 |
+| H1-E3 | G03 (B2) | 20 cm | 24–26 AWG | İnce renkli | 14.3 |
+| H1-E4 | G04 (B+) | 20 cm | 18 AWG | Kırmızı | 14.3 |
+
+Ek yöntemi: Adım 4.6 (uç uca lehim + makaron). Fiş veya iki ucu lehimli kablo delikten geçmezse kabloyu deliğin altında kes, geçir ve aynı yöntemle ekle. Eki `<demet>-E<n>` diye numarala ve bu tabloya ekle.
+
+### ESP32 pin listesi (süreklilik testi, Adım 14.1)
+
+B5 tablosunun her pini burada bir kabloya bağlanır. Ölçüm: multimetre süreklilikte, bir uç ESP32 soket deliğinde, öteki uç "Ölç" sütunundaki noktada.
+
+| GPIO | Görev | Kablo | Ölç |
+|---|---|---|---|
+| 25 | TB6612 AIN1 | K03 | TB6612 AIN1 pini |
+| 26 | TB6612 AIN2 | K02 | TB6612 AIN2 pini |
+| 27 | TB6612 PWMA | K01 | TB6612 PWMA pini |
+| 14 | TB6612 BIN1 | K04 | TB6612 BIN1 pini |
+| 13 | TB6612 BIN2 | K05 | TB6612 BIN2 pini |
+| 23 | TB6612 PWMB | K06 | TB6612 PWMB pini |
+| 34 | Sol enkoder A | E01, E09 | Sol enkoder fişi C1 |
+| 36 | Sağ enkoder A | E02, E10 | Sağ enkoder fişi C1 |
+| 35 | Sol uçurum | U10 | Sol TCRT5000 DO |
+| 39 | Sağ uçurum | U11 | Sağ TCRT5000 DO |
+| 32 | Pil voltajı | B04 | 100 kΩ / 33 kΩ orta düğüm |
+| 21 | I2C SDA | T12 | Üç VL53L0X SDA |
+| 22 | I2C SCL | T13 | Üç VL53L0X SCL |
+| 16 | VL53L0X ön XSHUT | T15 | Ön sensör XSHUT |
+| 17 | VL53L0X sol XSHUT | T14 | Sol sensör XSHUT |
+| 4 | VL53L0X sağ XSHUT | T16 | Sağ sensör XSHUT |
+| 18 | Sol tampon | U12 | Sol switch NO |
+| 19 | Sağ tampon | U13 | Sağ switch NO |
+| 33 | Fan MOSFET kapısı | M14 | Fan kanalı sinyal deliği |
+| 5 | Fırça MOSFET kapısı | M15 | Fırça kanalı sinyal deliği |
+| 0 | BOOT düğmesi | — | Kart üstünde, kablo yok |
+| 2 | Kart LED'i | — | Kart üstünde, kablo yok |
+| 3V3 | Besleme | K07, K08, E03–E04, E07–E08, T10, U08 | TB6612 STBY ve VCC, enkoder VCC, VL53L0X VIN, TCRT5000 VCC |
+| 5V (VIN) | Besleme | G15, K10, K20 | Buck OUT+ |
+| GND | Ortak eksi | G16, K09, K11, K21, T11, U09, M16 | Buck OUT−, TB6612 GND, GND barası |
+
+Kısa devre ölçümü (bip OLMAMALI): VBAT–GND, buck OUT+–OUT−, VIN–GND, 3V3–GND.
+

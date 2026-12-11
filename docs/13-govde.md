@@ -352,7 +352,8 @@ Tamamsa AŞAMA 14'e geç.
 - DOĞRULANMADI: emiş gücü. Hava yolu tasarımdır. Fan ve filtre ile gerçek emişi AŞAMA 18'de ölçersin.
 - DOĞRULANMADI: TCRT5000 uçurum sensörü deliklerinin yeri senin modülüne uyar mı. Modül kartları farklı olabilir. Deliği kartına göre büyüt.
 - DOĞRULANMADI: yan fırça göbek deliği 5 mm. Kumpasla ölç ve `GOBEK_D` değerini değiştir.
-- 3B robot sayfası (Şekil 1.1) hâlâ basit gövde çizer. CAD gövdesi sadece Şekil 13.1'de vardır.
+- AŞAMA 14 taban plakasına ve ara kata delik ekledi: pil yuvası kablo bağı delikleri, yeni TCRT5000 kablo deliği, havşalı vida delikleri, dört yeni kablo deliği. STL ve şablon dosyaları günceldir. Eski baskıda bu delikleri elle aç (docs/14 "Kararlar").
+- 3B robot sayfası (Şekil 1.1) hâlâ basit gövde çizer. CAD gövdesi Şekil 13.1 ve 14.1'de vardır.
 
 ## Kaynaklar
 

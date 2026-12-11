@@ -17,6 +17,8 @@ EMIS_Y    = [-40, -10, 20];        // emiş yarıkları (y alt kenarı)
 FIRCA_MIL = [70, 92];              // P18 fırça motoru mili
 SARHOS    = [116, 0];              // P05 sarhoş teker merkezi
 UCURUM_Y  = 34;                    // P07 uçurum sensörleri ±y
+UCURUM_KABLO = [76, 45];           // P07 kablo deliği (x, ±y), pil yuvasının dışında
+PIL       = [58, -39, 61, 78];     // P09 pil yuvası tabanı [x, y, gen, der] (AŞAMA 14)
 SWITCH_A  = 28;                    // P08 tampon switch açısı ±
 TAMPON_KILAVUZ_A = 40;             // G4 kılavuz dilleri ±
 
@@ -25,7 +27,9 @@ ARA_Z     = 62;     // ara katın alt yüzü
 ARA_T     = 3;
 ARA_UST   = ARA_Z + ARA_T;       // 65
 ARA_R     = 126;
-KABLO_DELIK = [[-56, 62, 4], [-56, -62, 4]];   // kablo geçiş delikleri [x, y, r]
+KABLO_DELIK = [[-56, 62, 7], [-56, -62, 7],    // arka: pil, fan, fırça → güç kartı (14 mm: iki demet)
+               [15, 58, 5], [15, -58, 5],      // orta: motor ve enkoder → kontrol kartı (AŞAMA 14)
+               [88, 50, 5], [88, -50, 5]];     // ön: uçurum ve tampon → kontrol kartı (AŞAMA 14)
 KART_DELIK = [[-104.5, -42.5], [-104.5, 42.5], [-41.5, -42.5], [-41.5, 42.5],
               [-26.5, -31.5], [58.5, -31.5], [-26.5, 31.5], [58.5, 31.5]];   // pertinaks ayakları
 TOF_A     = [-40, 0, 40];          // P06 mesafe sensörleri açıları
