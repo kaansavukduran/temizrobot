@@ -1,0 +1,55 @@
+name: Üretim ve yazılım denetimi
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Kaynaklar ve üretilmiş dosyalar
+        run: |
+          node hardware/src/build-bom.mjs
+          node site/src/build-print.mjs
+          node site/src/build-index.mjs
+          node firmware/robot/lib/webui/build-page.mjs
+          node visuals/src/build-govde-mesh.mjs
+          node hardware/src/check-cad.mjs
+          node hardware/src/check-gorus.mjs
+          node visuals/src/check-codes.mjs
+          node site/src/check-links.mjs
+          node --check visuals/3b/balon.js
+          git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard)"
+      - name: Tarayıcı ve kumanda
+        run: |
+          npm install --prefix "$RUNNER_TEMP/check" playwright-core@1.66.0
+          NODE_PATH="$RUNNER_TEMP/check/node_modules" CHROME="$(which google-chrome)" node site/src/check-ui.cjs
+      - name: GitHub Pages
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Rehber sayfaları
+        run: |
+          test -s _site/baski/index.html
+          test -s _site/baski/paketler/tum.zip
+          for p in docs/*.md; do grep -q 'data-done=' "_site/${p%.md}.html"; done
+  esp32:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install platformio==6.2.0
+      - run: |
+          for p in firmware/robot firmware/tests/*; do
+            pio run -d "$p" -j 4
+          done
