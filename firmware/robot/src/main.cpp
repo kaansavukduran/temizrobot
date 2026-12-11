@@ -1,10 +1,11 @@
-// Ana program: Örümcek Temizlik Robotu (AŞAMA 15)
+// Ana program: Örümcek Temizlik Robotu (AŞAMA 15, telefon sayfası AŞAMA 16)
 //
 // Her döngüde:
 //   1. Modüller sensörleri okur (uçurum, tampon, mesafe, pil, enkoder).
 //   2. behavior modülü durumu seçer ve komut verir (B6 durum makinesi).
 //   3. Komutlar motorlara, fana ve fırçaya gider.
 // BOOT düğmesi: başlat / durdur. Kart LED'i: durum kodu (docs/15-ana-yazilim.md).
+// Telefon: Wi-Fi ağı WIFI_AP_SSID, sayfa http://192.168.4.1 (docs/16-telefon-sayfasi.md).
 // Seri ekran (115200): durum değişimleri ve her saniye bir durum satırı.
 
 #include <Arduino.h>
@@ -18,6 +19,8 @@
 #include "encoders.h"
 #include "cleaning.h"
 #include "behavior.h"
+#include "webui.h"
+#include <WiFi.h>
 
 static bool btnLast = true, btnStable = true;
 static uint32_t btnChangeMs = 0;
@@ -56,7 +59,7 @@ void setup() {
   pinMode(PIN_LED, OUTPUT);
   pinMode(PIN_BUTTON, INPUT_PULLUP);
   delay(300);
-  Serial.println("\n== Orumcek Temizlik Robotu (ASAMA 15) ==");
+  Serial.println("\n== Orumcek Temizlik Robotu (ASAMA 16) ==");
   motorsBegin();
   cleaningBegin();
   encodersBegin();
@@ -68,11 +71,24 @@ void setup() {
   Serial.printf("Mesafe sensoru: %d/3 calisiyor\n", n);
   if (n < 3) Serial.println("UYARI: eksik sensor 'engel yok' okur. Robotu kullanmadan once ASAMA 9 testini yap.");
   behaviorBegin(esp_random());
-  Serial.println("Baslatmak icin BOOT dugmesine bas (veya seri ekranda b). Durdurmak icin tekrar bas (veya d).");
+  if (webuiBegin()) {
+    Serial.printf("Wi-Fi agi: %s  Sayfa: http://%s\n", WIFI_AP_SSID, WiFi.softAPIP().toString().c_str());
+    if (String(WIFI_AP_PASS) == "temizlik2026") Serial.println("UYARI: Wi-Fi sifresi varsayilan. config.h icinde WIFI_AP_PASS degerini degistir.");
+  } else {
+    Serial.println("HATA: Wi-Fi erisim noktasi acilmadi. Robot dugmeyle calisir.");
+  }
+  Serial.println("Baslatmak icin BOOT dugmesine bas (veya seri ekranda b, veya telefonda Baslat). Durdurmak icin tekrar bas (veya d).");
 }
 
 void loop() {
   readSerial();
+  if (webuiTakeStart()) remoteStart = true;
+  if (webuiTakeStop()) remoteStop = true;
+  int webFan = webuiTakeFan();
+  if (webFan >= 0) {
+    behaviorSetFan(webFan);
+    Serial.printf("Telefon: fan gucu %d %%\n", webFan);
+  }
   bool press = buttonPressed();
 
   batteryUpdate();
@@ -136,5 +152,26 @@ void loop() {
                   in.cliffL, in.cliffR, in.bumpL, in.bumpR, motorsLeft(), motorsRight(), fanPct(), brushPct(),
                   (unsigned long)behaviorEscapes(), (unsigned long)behaviorCliffs());
   }
+  WebStatus ws;
+  ws.state = behaviorStateName(now);
+  ws.stopReason = (int)behaviorStopReason();
+  ws.volts = batteryVolts();
+  ws.battery = in.battery;
+  ws.tofFront = in.tofFront;
+  ws.tofLeft = in.tofLeft;
+  ws.tofRight = in.tofRight;
+  ws.cliffL = in.cliffL;
+  ws.cliffR = in.cliffR;
+  ws.bumpL = in.bumpL;
+  ws.bumpR = in.bumpR;
+  ws.motorL = motorsLeft();
+  ws.motorR = motorsRight();
+  ws.fan = fanPct();
+  ws.brush = brushPct();
+  ws.fanSet = behaviorFan();
+  ws.escapes = behaviorEscapes();
+  ws.cliffs = behaviorCliffs();
+  ws.ms = in.ms;
+  webuiLoop(ws);
   delay(2);
 }

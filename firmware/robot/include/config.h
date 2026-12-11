@@ -150,3 +150,10 @@
 #define CLIFF_CLEAR_MM    145      // yerinde dönmeden önce merkezin kenara en az uzaklığı, mm (tekerlek 111 mm yanda)
 #define CLIFF_VIRTUAL_MM  150      // sürüşte merkez hatırlanan kenara bu kadar yaklaşırsa sanal uçurum, mm
 #define CLIFF_EDGE_HALF_MM 400     // hatırlanan kenarın yarı boyu, mm
+
+// Telefon kontrol sayfası (AŞAMA 16). Robot kendi Wi-Fi erişim noktasını açar. Sayfa: http://192.168.4.1
+#define WIFI_AP_SSID      "Orumcek-Robot"  // Wi-Fi ağının adı. Telefonda bu ad görünür.
+#define WIFI_AP_PASS      "temizlik2026"   // Wi-Fi şifresi. En az 8 karakter. İlk kullanımdan önce DEĞİŞTİR (docs/16, Adım 16.1).
+#define WIFI_AP_CHANNEL   6                // Wi-Fi kanalı, 1–13. Evdeki modemle çakışırsa 1 veya 11 yap.
+#define WIFI_MAX_CLIENTS  2                // aynı anda bağlanabilen telefon sayısı
+#define WEB_PORT          80               // sayfa portu. DEĞİŞTİRME.
