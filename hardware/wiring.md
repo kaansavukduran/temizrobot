@@ -248,3 +248,19 @@ B5 tablosunun her pini burada bir kabloya bağlanır. Ölçüm: multimetre süre
 
 Kısa devre ölçümü (bip OLMAMALI): VBAT–GND, buck OUT+–OUT−, VIN–GND, 3V3–GND.
 
+
+## Servo bacak, isteğe bağlı (AŞAMA 17)
+
+Pin değişmez. PCA9685 aynı I2C hattını (GPIO21, GPIO22) kullanır. Adres 0x40, VL53L0X adresleriyle (0x30–0x32) çakışmaz. Figür: `visuals/17-servo-3b.html`.
+
+| Kod | Nereden | Nereye | Kablo | Renk | Adım |
+|---|---|---|---|---|---|
+| J-I2C | 5 pin erkek header | Sensör sütunlarının sağı; VIN, GND, SDA, SCL satırlarına köprü (XSHUT boş) | Kalaylı tel | — | 17.5 |
+| S01 | J-I2C VIN (3V3) | PCA9685 VCC | Dupont dişi-dişi | Turuncu | 17.6 |
+| S02 | J-I2C GND | PCA9685 GND | Dupont dişi-dişi | Siyah | 17.6 |
+| S03 | J-I2C SDA (GPIO21) | PCA9685 SDA | Dupont dişi-dişi | Mor | 17.6 |
+| S04 | J-I2C SCL (GPIO22) | PCA9685 SCL | Dupont dişi-dişi | Camgöbeği | 17.6 |
+| S05 | Servo buck OUT+ (5,0 V) | PCA9685 V+ vidalı soket | 22 AWG veya kalın | Kırmızı | 17.6 |
+| S06 | Servo buck OUT− | PCA9685 GND vidalı soket | 22 AWG veya kalın | Siyah | 17.6 |
+| S07 | Servo buck IN+ | Masada adaptör; robotta VBAT (anahtardan sonra) | 22 AWG veya kalın | Kırmızı | 17.6 |
+| S08 | Servo buck IN− | Masada adaptör; robotta GND barası | 22 AWG veya kalın | Siyah | 17.6 |

@@ -157,3 +157,14 @@
 #define WIFI_AP_CHANNEL   6                // Wi-Fi kanalı, 1–13. Evdeki modemle çakışırsa 1 veya 11 yap.
 #define WIFI_MAX_CLIENTS  2                // aynı anda bağlanabilen telefon sayısı
 #define WEB_PORT          80               // sayfa portu. DEĞİŞTİRME.
+
+// İsteğe bağlı servo bacak (AŞAMA 17). PCA9685 servo kartı I2C hattındadır (SDA 21, SCL 22).
+// Servolar ayrı 5 V 3 A buck ile beslenir. ESP32'nin 5 V hattını kullanma (PLAN.md AŞAMA 17).
+#define PCA9685_ADDR      0x40     // PCA9685 adresi (A0–A5 köprüleri açık). VL53L0X adresleriyle (0x30–0x32) çakışmaz.
+#define SERVO_FREQ_HZ     50       // servo sinyal frekansı, Hz. DEĞİŞTİRME.
+#define SERVO_COUNT       2        // bağlı servo sayısı: kanal 0'dan başlar (en çok 6)
+#define SERVO_MIN_US      500      // 0° darbe genişliği, µs. Servo sona dayanıp vızlıyorsa 600 yap.
+#define SERVO_MAX_US      2400     // 180° darbe genişliği, µs. Servo sona dayanıp vızlıyorsa 2300 yap.
+#define LEG_CENTER_DEG    90       // bacağın orta açısı, derece
+#define LEG_WAVE_DEG      20       // sallanma genliği: ortadan ± bu kadar, derece
+#define LEG_WAVE_MS       1500     // bir tam sallanma süresi, ms

@@ -1,4 +1,4 @@
-// G3 · Örümcek bacakları (8 adet). Ön iki bacak (±50°) yan fırça kolunu temsil eder ve biraz kalındır.
+// G3 · Örümcek bacakları (8 adet). Ön iki bacak (±27°) yan fırça kolunu temsil eder ve biraz kalındır.
 // Kullanım: openscad -D bacak=1 bacak.scad   (bacak 1–8 = BACAK_A sırası)
 // Bacağın bir yan yüzü 0,8 mm düzlenir. Bu yüz baskıda tablaya yatar; destek gerekmez.
 include <ortak.scad>
