@@ -16,6 +16,15 @@
 </nav>
 <main class="metin">
 {{ content }}
+{% if page.path contains 'docs/' %}
+{% assign rehber = site.pages | where_exp: "p", "p.path contains 'docs/'" | sort: "path" %}
+{% assign son = rehber | size | minus: 1 %}
+{% for p in rehber %}{% if p.path == page.path %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
+<nav class="gezinti" aria-label="Aşamalar arası gezinti">
+  {% if i > 0 %}{% assign j = i | minus: 1 %}<a class="onceki" href="{{ rehber[j].url | relative_url }}">← {{ rehber[j].title }}</a>{% else %}<span></span>{% endif %}
+  {% if i < son %}{% assign k = i | plus: 1 %}<a class="sonraki" href="{{ rehber[k].url | relative_url }}">{{ rehber[k].title }} →</a>{% endif %}
+</nav>
+{% endif %}
 </main>
 <footer class="alt">
   <p>Yazı tipi: IBM Plex, SIL OFL 1.1. Ayrıntı: <a href="https://github.com/kaansavukduran/temizrobot/blob/HEAD/CREDITS.md">CREDITS.md</a>.</p>

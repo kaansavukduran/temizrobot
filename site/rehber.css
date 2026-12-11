@@ -30,3 +30,7 @@ a { color: var(--color-accent); text-underline-offset: 3px; text-decoration-thic
 .metin hr { border: 0; border-top: var(--line-1) solid var(--color-line); margin: var(--space-8) 0; }
 .alt { max-width: 860px; margin: 0 auto; padding: var(--space-4) var(--space-4) var(--space-8); color: var(--color-muted); font-size: var(--fs-0); border-top: var(--line-1) solid var(--color-line); }
 .alt a { color: inherit; }
+.gezinti { display: flex; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-8); padding-top: var(--space-4); border-top: var(--line-1) solid var(--color-line); }
+.gezinti a { color: var(--color-text); text-decoration: none; font-weight: 600; max-width: 48%; }
+.gezinti a:hover { color: var(--color-accent); }
+.gezinti .sonraki { margin-left: auto; text-align: right; }

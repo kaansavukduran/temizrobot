@@ -35,6 +35,7 @@ const STAGES = [
   { n: 16, t: "Telefon kontrol sayfası", doc: "16-telefon-sayfasi", figs: [v("16-telefon-sayfasi.png", "png/16-telefon-sayfasi.png", "Telefondaki kontrol sayfası, koyu tema.")] },
   { n: 17, t: "Örümcek kabuğu ve bacaklar", doc: "17-orumcek-kabugu", figs: [v("17-orumcek-kabugu-3b.png", "17-orumcek-kabugu-3b.html", "Kabuk, bacaklar ve sensör görüş konileri, 3B."), v("17-servo-3b.png", "17-servo-3b.html", "İsteğe bağlı servo bağlantısı, 3B.")] },
   { n: 18, t: "Kalibrasyon, test parkuru, sorun giderme", doc: "18-test-ve-sorun-giderme", figs: [v("14-ana-kart-3b.png", "14-ana-kart-3b.html", "Monte robot: sorun ararken parçanın yerini bul, 3B.")] },
+  { n: 19, t: "Bakım ve yayın", doc: "19-bakim", figs: [v("01-robot-3b.png", "01-robot-3b.html", "Bütün robot: paspas, fırça, hazne ve sensörler, 3B.")] },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
