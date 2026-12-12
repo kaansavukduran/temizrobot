@@ -117,6 +117,9 @@ async function test() {
         return fonts.length > 0 && fonts.every((f) => f.status === "loaded");
       }),
     );
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
+    );
     await page.locator(".view canvas").click();
     assert.equal(await page.innerText(".how"), "Derse dön");
     await page.click(".how");
@@ -125,6 +128,7 @@ async function test() {
     await page.click(".reset");
     assert.equal(await page.getAttribute(".split", "aria-pressed"), "false");
     await page.click(".pager .next");
+    await page.waitForFunction(() => document.querySelector(".legend select").value === "G3");
     assert.equal(await page.inputValue(".legend select"), "G3");
     await page.click(".how");
     await page.selectOption(".legend select", "P01");
@@ -132,6 +136,7 @@ async function test() {
     await page.selectOption(".legend select", "G3");
     assert.match(await page.innerText(".status"), /Doğru/);
     await page.click(".pager .next");
+    await page.waitForFunction(() => document.querySelector(".legend select").value === "P01");
     assert.equal(await page.inputValue(".legend select"), "P01");
     await page.click(".pager .back");
     await page.click(".pager .back");

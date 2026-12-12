@@ -357,7 +357,12 @@
     async function load(keepView) {
       const token = ++version;
       const change = current !== lesson.file;
-      if (keepView && !change && parts.value === targetId() && loading.hidden) return;
+      // Aynı sahnede başlık ve seçili parça tek seferde değişsin.
+      if (!change && loading.hidden) {
+        const id = targetId();
+        if (!keepView || parts.value !== id) focus(id);
+        return;
+      }
       expand.href = "visuals/" + lesson.file + (lesson.id ? "#" + lesson.id : "");
       if (change) {
         loading.hidden = false;
