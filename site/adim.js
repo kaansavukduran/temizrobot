@@ -100,14 +100,17 @@
   }
   const normalize = (s) =>
     s.toLocaleLowerCase("tr").replaceAll("ı", "i").normalize("NFD").replace(/\p{M}/gu, "");
+  if ($(".guide") && !window.lessons) {
+    location.replace("?liste" + location.hash);
+    return;
+  }
   if ($(".guide")) home();
   else if ($(".family")) catalog();
   else reader();
 
   function home() {
     main.classList.add("workshop");
-    const rows = all(".chapter li"),
-      hero = $(".heroArt");
+    const rows = all(".chapter li");
     const title = (row) => $(".num", row).textContent + " · " + $(".stage a", row).textContent;
     const find = sheet("Aşama veya parça ara", mast, "Ara");
     mast.insertBefore(mast.lastElementChild, theme);
@@ -120,6 +123,7 @@
     for (const row of rows) {
       const li = node("<li></li>"),
         a = $(".stage a", row).cloneNode(true);
+      a.href = "#" + row.id;
       a.textContent = title(row);
       li.dataset.key = row.dataset.key;
       li.append(a);
@@ -150,70 +154,287 @@
     input.oninput = () => search(0);
     search(0);
     menu.insertBefore($(".quick"), toggle);
-    const scene = node(
-      '<section class="drawing"><div class="view"></div><div class="legend"><button aria-label="Önceki görsel">←</button><a></a><button aria-label="Sonraki görsel">→</button></div></section>',
-    );
+    const scene = node(`<section class="drawing" aria-label="Etkileşimli 3B model">
+      <div class="view"><canvas aria-label="Modeli döndürmek için sürükle, incelemek için parçaya dokun"></canvas>
+      <div class="loading" role="status">3B model hazırlanıyor…</div>
+      <a class="expand" aria-label="Ayrıntılı 3B modeli aç" title="Ayrıntılı 3B modeli aç">
+      <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7"/></svg></a></div>
+      <div class="legend"><button class="split">Ayır</button>
+      <label><span>Parçalar</span><select aria-label="Modelden parça seç"></select></label>
+      <button class="reset" title="Ders görünümüne dön">↺ Sıfırla</button></div></section>`);
     const head = node(
       '<div class="heading"><h1>Temizlik robotu</h1><a href="baski/">Baskı dosyaları ↓</a></div>',
     );
     const guide = $(".guide");
-    const panel = node(
-      '<div class="lesson"><div class="status"></div><h2></h2><p></p><div class="run"><a class="primary"></a></div></div>',
-    );
-    $(".status", panel).append($("#progress"));
+    const panel = node(`<section class="lesson">
+      <div class="status"></div><h2 aria-live="polite"></h2><p aria-live="polite"></p>
+      <div class="run"><button class="how">Nasıl yapılır?</button><a class="detail"></a></div>
+    </section>`);
+    menu.insertBefore($("#progress"), toggle);
     $(".run", panel).append(guide);
     main.replaceChildren(head, scene, panel);
-    $("h2", panel).setAttribute("aria-live", "polite");
-    const nav = pager("Aşama", (i) => show(rows[i]));
+    const nav = pager("Aşama", (i) => show(i));
     nav.options(rows.map(title));
-    const view = $(".view"),
-      legend = $(".legend"),
-      caption = $("a", legend);
-    function show(row) {
-      const i = rows.indexOf(row);
+    const parts = $(".legend select"),
+      split = $(".split"),
+      reset = $(".reset"),
+      canvas = $("canvas", scene),
+      loading = $(".loading"),
+      expand = $(".expand"),
+      detail = $(".detail"),
+      how = $(".how"),
+      prev = $(".pager .back"),
+      next = $(".pager .next");
+    const stages = window.lessons;
+    let quiz = false;
+    const stageNames = [
+      "Temizlik robotu",
+      "Parçaları tanı",
+      "Malzemeler",
+      "Güvenlik",
+      "Lehim",
+      "Ölçüm ve kod",
+      "Güç sistemi",
+      "Motorlar",
+      "Enkoder",
+      "Mesafe",
+      "Zemin ve tampon",
+      "Pil ölçümü",
+      "Fan ve fırça",
+      "Gövde",
+      "Montaj",
+      "Yazılım",
+      "Telefon",
+      "Kabuk",
+      "Test parkuru",
+      "Bakım",
+    ];
+    const activity = () => lesson.actions[action];
+    function targetId() {
+      const message = activity();
+      if (message?.[0] === "Uygula") {
+        const code = message[1].match(/\b(?:P\d{2}|G[1-8]|A\d{2})(?:-[A-Z0-9]+)?\b/)?.[0];
+        if (
+          code &&
+          defs.some(
+            (d) =>
+              d.id === code &&
+              (!(stage === 6 || stage === 13) || !d.installStep || d.installStep <= step + 1),
+          )
+        )
+          return code;
+      }
+      return lesson.id;
+    }
+    let current,
+      lesson,
+      stage,
+      step,
+      action,
+      selected,
+      defs = [],
+      viewer,
+      apart = false,
+      version = 0;
+    const anchor = () =>
+      rows[stage].id + (step ? "-" + (step + 1) : "") + (action >= 0 ? "~" + (action + 1) : "");
+
+    function renderPanel() {
+      $("h1", head).textContent = stageNames[stage];
+      const item = activity();
+      const status = $(".status", panel);
+      status.textContent = selected
+        ? selected.id +
+          " · " +
+          ({ mod: "Hazırı uyarla", diy: "Kendin yap", buy: "Hazır al" }[selected.make.mode] || "Parça")
+        : item
+          ? item[0] + " · " + (action + 1) + " / " + lesson.actions.length
+          : stage
+            ? "Aşama " +
+              String(stage).padStart(2, "0") +
+              "  /  Adım " +
+              (step + 1) +
+              " / " +
+              stages[stage].length
+            : "3B yapım rehberi";
+      status.classList.toggle("warning", item?.[0] === "Güvenlik" && !selected);
+      $("h2", panel).textContent = selected?.name || lesson.title;
+      const desc = $("p", panel);
+      desc.textContent = selected?.plain || item?.[1] || lesson.task;
+      panel.classList.toggle("dense", desc.textContent.length > 135);
+      const manual = $(".stage a", rows[stage]);
+      detail.href = selected
+        ? expand.href
+        : manual.href + (stage > 1 ? "#adim-" + stage + "-" + lesson.step : "");
+      detail.textContent = selected ? "Bağlantılar" : stage === 2 ? "Listeyi aç" : "Rehber";
+      if (selected && /^G[1-8]/.test(selected.id)) {
+        detail.href = "baski/#" + viewer.printId(selected.id);
+        detail.textContent = "STL indir ↓";
+      }
+      how.hidden = !selected && !item && !lesson.actions.length && stage !== 1;
+      how.textContent = selected
+        ? "Derse dön"
+        : stage === 1
+          ? "Modelde bul"
+          : item
+            ? "Özete dön"
+            : "Nasıl yapılır?";
+      how.disabled = false;
+      guide.hidden = !!(selected || item) || step !== stages[stage].length - 1;
+      const last = stage === rows.length - 1 && step === stages[stage].length - 1;
+      prev.disabled = !stage && !step && !item;
+      next.disabled = last && !item;
+      if (quiz) {
+        guide.hidden = true;
+        status.textContent = "Modelde bul";
+        $("h2", panel).textContent = defs.find((d) => d.id === lesson.id)?.name || lesson.title;
+        desc.textContent = "Bu parçayı modelde bulup dokun veya parça listesinden seç.";
+        how.textContent = "Yerini göster";
+      }
+      next.textContent =
+        item && action === lesson.actions.length - 1
+          ? "Özet ↑"
+          : !stage
+            ? "Başla →"
+            : last
+              ? "Son"
+              : "İleri →";
+    }
+    function focus(id, instant = false) {
+      const limit = stage === 6 || stage === 13 ? step + 1 : null;
+      const def = defs.find((d) => d.id === id);
+      $(".legend span").textContent = (def?.name || "Parçalar") + " ▾";
+      $(".legend span").title = def?.name || "Parçalar";
+      parts.value = id || "";
+      expand.href = "visuals/" + lesson.file + (id ? "#" + id : "");
+      split.textContent = apart ? "Birleştir" : "Ayır";
+      split.setAttribute("aria-pressed", apart);
+      viewer.show(id, apart, instant, selected || quiz ? null : limit);
+    }
+    function pick(def) {
+      if (quiz) {
+        if (!def) return;
+        if (def.id.split("-")[0] !== lesson.id) {
+          $("p", panel).textContent = "Seçtiğin parça " + def.name + ". Tekrar dene veya yerini göster.";
+          parts.value = "";
+          return;
+        }
+        quiz = false;
+        apart = false;
+        focus(def.id);
+        renderPanel();
+        $(".status", panel).textContent = "Doğru · " + def.name;
+        return;
+      }
+      selected = def;
+      if (!def) apart = false;
+      focus(def?.id || "");
+      renderPanel();
+    }
+    function resetView() {
+      apart = false;
+      selected = null;
+      quiz = false;
+      focus(targetId());
+      renderPanel();
+    }
+    reset.onclick = resetView;
+    parts.onchange = () => pick(defs.find((d) => d.id === parts.value));
+    split.onclick = () => {
+      apart = !apart;
+      selected = null;
+      focus("");
+      renderPanel();
+    };
+    function fail() {
+      loading.replaceChildren("3B açılamadı. ", node("<button>Tekrar dene</button>"));
+      $("button", loading).onclick = () => location.reload();
+      loading.hidden = false;
+      canvas.hidden = true;
+      if (stage === 1) how.hidden = true;
+      for (const el of [parts, split, reset]) el.disabled = true;
+    }
+    async function load(keepView) {
+      const token = ++version;
+      const change = current !== lesson.file;
+      if (keepView && !change && parts.value === targetId() && loading.hidden) return;
+      expand.href = "visuals/" + lesson.file + (lesson.id ? "#" + lesson.id : "");
+      if (change) {
+        loading.hidden = false;
+        if (stage === 1) how.disabled = true;
+        canvas.style.visibility = "hidden";
+        for (const el of [parts, split, reset]) el.disabled = true;
+      }
+      try {
+        const { workshop } = await import("./model.js");
+        if (token !== version) return;
+        viewer ??= workshop(canvas, pick, fail);
+        const data = await viewer.load(lesson.file);
+        if (token !== version || !data) return;
+        if (change) {
+          defs = data;
+          parts.replaceChildren(
+            new Option("Tüm model", ""),
+            ...defs.map((d) => new Option(d.id + " · " + d.name, d.id)),
+          );
+          current = lesson.file;
+        }
+        focus(targetId(), change);
+        canvas.style.visibility = "";
+        loading.hidden = true;
+        how.disabled = false;
+        for (const el of [parts, split, reset]) el.disabled = false;
+      } catch (error) {
+        if (token === version) {
+          console.error(error);
+          fail();
+        }
+      }
+    }
+    function show(i, j = 0, k = -1) {
+      const keepView = stage === i && step === j && !selected && !quiz && !apart;
+      stage = i;
+      step = stages[i][j] ? j : 0;
+      lesson = stages[i][step];
+      action = lesson.actions[k] ? k : -1;
+      quiz = false;
+      selected = null;
+      apart = false;
+      const row = rows[stage];
       for (const r of rows) r.hidden = r !== row;
       for (const c of all(".chapter")) c.hidden = !c.contains(row);
-      const stage = $(".stage a", row);
-      $("h2", panel).textContent = title(row);
-      $("p", panel).textContent = row.dataset.hint;
-      const open = $(".primary", panel);
-      open.href = stage.href;
-      open.textContent = i === 0 ? "Rehbere başla →" : "Aşamayı aç →";
-      const figures = all(".figure", row);
-      if (!figures.length) figures.push(hero);
-      function draw(j) {
-        const fig = figures[j].cloneNode(true);
-        const text = $("span", fig).textContent;
-        const image = $("img", fig);
-        image.loading = "eager";
-        image.alt = text;
-        fig.replaceChildren(image);
-        fig.className = "plate";
-        view.classList.toggle("robot", figures[j] === hero);
-        view.replaceChildren(fig);
-        caption.href = fig.href;
-        caption.title = text;
-        caption.textContent =
-          (figures.length > 1 ? `${j + 1}/${figures.length} · ` : "") +
-          (fig.href.includes("-3b.") ? "3B modeli aç →" : "Görseli aç →");
-        for (const b of all("button", legend)) b.hidden = figures.length === 1;
-        legend.firstChild.onclick = () => draw((j + figures.length - 1) % figures.length);
-        legend.lastChild.onclick = () => draw((j + 1) % figures.length);
-      }
-      draw(0);
-      refresh = () => draw(0);
-      nav.show(i, rows.length);
-      remember(row.id);
+      nav.show(stage, rows.length);
+      renderPanel();
+      remember(anchor());
+      toggle.hash = row.id;
+      load(keepView);
     }
-    let refresh;
-    theme.addEventListener("click", () => refresh());
+    function move(by) {
+      if (action >= 0) {
+        show(stage, step, action + by);
+      } else if (stages[stage][step + by]) show(stage, step + by);
+      else if (stages[stage + by]) show(stage + by, by < 0 ? stages[stage - 1].length - 1 : 0);
+    }
+    how.onclick = () => {
+      if (selected || quiz) resetView();
+      else if (stage === 1) {
+        if (!defs.length || current !== lesson.file) return;
+        quiz = true;
+        apart = true;
+        focus("");
+        renderPanel();
+      } else show(stage, step, action >= 0 ? -1 : 0);
+    };
+    prev.onclick = () => move(-1);
+    next.onclick = () => move(1);
     function restore() {
-      const target = document.getElementById(hash());
-      show(
-        rows.find((row) => target === row || (target?.matches(".chapter") && target.contains(row))) ||
-          rows.find((row) => !$("input", row).checked) ||
-          rows[0],
-      );
+      const [, key, j, k] = hash().match(/^(a\d+)(?:-(\d+))?(?:~(\d+))?$/) || [];
+      const target = document.getElementById(key || hash());
+      const row =
+        rows.find((r) => r === target || (target?.matches(".chapter") && target.contains(r))) ||
+        rows.find((r) => !$("input", r).checked) ||
+        rows[0];
+      show(rows.indexOf(row), Number(j || 1) - 1, Number(k || 0) - 1);
     }
     restore();
     addEventListener("hashchange", restore);
@@ -301,6 +522,11 @@
     const link = $("a", top);
     link.href = done ? toHome.href : "./";
     link.textContent = done ? "← Aşamalar" : "← Baskı dosyaları";
+    const lessonHash = hash().match(/^adim-(\d+)-(\d+)$/);
+    if (done && lessonHash) {
+      link.hash = "a" + lessonHash[1] + "-" + lessonHash[2];
+      link.textContent = "← 3B derse dön";
+    }
     const topics = $("select", top);
     const leaf = node('<article class="metin leaf"></article>');
     main.replaceChildren(top, leaf);
@@ -346,7 +572,11 @@
     const headings = blocks.filter(
       (el) => el.matches("h1,h2") || (el.matches("h3") && /^P\d\d\b/.test(el.textContent)),
     );
-    headings.forEach((el, i) => topics.add(new Option(el.textContent, i)));
+    headings.forEach((el, i) => {
+      const step = el.textContent.match(/^Adım (\d+)\.(\d+)\b/);
+      if (step) el.prepend(node(`<span id="adim-${step[1]}-${step[2]}"></span>`));
+      topics.add(new Option(el.textContent, i));
+    });
     let pages = [],
       current = 0;
     const anchors = new Map();

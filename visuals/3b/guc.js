@@ -233,8 +233,11 @@ export function buildPower(api, opts = {}) {
   });
   linkRopes(...ropes);
   // Yerçekimiyle otur (kısa süre: elle döşenmiş kablo sürtünmeyle yerinde kalır), sonra gevşet.
-  for (let t = 0; t < 1.2; t += 1 / 240) for (const r of ropes) r.step(1 / 240, 16);
-  for (let k = 0; k < 200; k++) for (const r of ropes) r.relax(1);
+  if (api.restoreWires) api.restoreWires(ropes);
+  else {
+    for (let t = 0; t < 1.2; t += 1 / 240) for (const r of ropes) r.step(1 / 240, 16);
+    for (let k = 0; k < 200; k++) for (const r of ropes) r.relax(1);
+  }
   for (const r of ropes) r.update();
   for (const s of [1, 2, 3, 4]) add(`P28-${s}`, group(...ropes.filter((r) => r.wstep === s).map((r) => r.mesh)), { ex: [0, 0, 80], stage: 0, step: s });
 

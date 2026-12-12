@@ -148,21 +148,15 @@ Bu tablo `PLAN.md` B5 pin haritası ile aynıdır.
 
 GEREKENLER
 
-- Bilgisayar ve bir web tarayıcısı.
-- Şekil 1 ve Şekil 2 dosyaları.
-- Süre: 20 dakika.
+- Telefon veya bilgisayar ve WebGL 2 destekleyen bir tarayıcı.
+- Süre yaklaşık 20 dakika.
 
-1. Şekil 1 dosyasını tarayıcıda aç.
-2. Fareyi bir parçanın üstüne getir.
-3. Sağ alt köşedeki kodu ve adı oku.
-4. Figürün altındaki kutuda parçanın görevini oku.
-5. Kod listesinden "P10" satırına tıkla.
-6. Çizimde koyu çizgiyle gösterilen üç hücreyi bul.
-7. "Katları birleştir" düğmesine bas.
-8. Robotun birleşmiş halini incele.
-9. Şekil 2 dosyasını aç.
-10. "Sadece pil gücü" düğmesine bas.
-11. Kırmızı kabloyu pilden fana kadar parmağınla izle.
+1. [3B parça dersini aç](../index.html#a1). Kabuğun yönünü görmek için robotu döndür.
+2. **Ayır** ile katları ayır. Bir parçaya dokunup kodunu ve görevini oku.
+3. **Derse dön** ile kamerayı geri getir. **Modelde bul** ile adı verilen parçayı bulmayı dene.
+4. **İleri** ile kontrol kartını, tekerleği ve sensörleri incele.
+5. Pil yuvasındaki üç hücreyi bul. Gücün fana nasıl ulaştığını yukarıdaki güç akışından takip et.
+6. **Birleştir** ile ayrılmış parçaları yerine getir.
 
 BAŞARI KONTROLÜ
 
@@ -171,7 +165,7 @@ BAŞARI KONTROLÜ
 
 OLMAZSA
 
-- Figür açılmıyorsa: dosyayı GitHub'dan "Download raw file" ile indir. Sonra dosyaya çift tıkla.
+- Model açılmıyorsa tarayıcıda donanım hızlandırmayı kontrol et. Parça tablosu ve yazılı adımlar model olmadan da okunabilir.
 - Fare yoksa (telefon): parçaya dokun. Kod listesindeki satıra da dokunabilirsin.
 - Bir parçanın görevini anlamadıysan: "Terimler" tablosunu tekrar oku.
 

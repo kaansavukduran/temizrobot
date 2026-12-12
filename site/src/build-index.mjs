@@ -1,11 +1,13 @@
 // GitHub Pages açılış sayfası: aşamalar, figür önizlemeleri ve 3B model linkleri.
 // Kullanım: node site/src/build-index.mjs  →  index.html (depo kökü)
 // Pages kökten yayınlar. index.html, README.md yerine açılış sayfası olur.
-import { writeFileSync, existsSync } from "node:fs";
+import { writeFileSync, existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
+import { PAGES, IMPORTMAP } from "../../visuals/src/build-q.mjs";
 import { frame } from "./frame.mjs";
+import { course } from "./lessons.mjs";
 import { PARTS } from "../../visuals/src/parts.mjs";
 import { catalog } from "./catalog.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -212,7 +214,7 @@ const body = `<section class="hero">
 <div><h1>Örümcek<br>Temizlik Robotu</h1>
 <p>Parçaları tanı, gövdeyi bas ve kendi robotunu kur. İlk kez lehim yapıyorsan da adım adım ilerleyebilirsin.</p>
 <div class="actions"><a class="btn" href="docs/00-baslamadan-once.html">Yapmaya başla →</a><a href="baski/">Baskı dosyaları ↓</a></div></div>
-<a class="heroArt" href="visuals/01-robot-3b.html"><img width="1440" height="1080" src="site/robot.webp" fetchpriority="high" alt="Örümcek kabuklu, tekerlekli robot"><span>3B olarak incele →</span></a>
+<a class="heroArt" href="visuals/01-robot-3b.html"><img width="1440" height="1080" src="site/robot.webp" loading="lazy" alt="Örümcek kabuklu, tekerlekli robot"><span>3B olarak incele →</span></a>
 </section>
 <div class="quick"><a href="docs/03-guvenlik.html">Güvenlik</a><a href="baski/rehber.html">İlk baskım</a><a href="baski/rehber.html#hizmet">Yazıcım yok</a><a href="docs/16-telefon-sayfasi.html">Telefon kumandası</a><a href="docs/18-test-ve-sorun-giderme.html">Sorun giderme</a></div>
 <div id="rehber" class="sectionTitle"><h2>Yapım rehberi</h2>
@@ -221,4 +223,41 @@ const body = `<section class="hero">
 <ul class="results" hidden>${matches.map(([code, name, url]) => `<li data-key="${esc(code + " " + name).replaceAll('"', "&quot;")}"><a href="${url}">${code} · ${esc(name)}</a></li>`).join("")}</ul>
 <div class="guide"><nav aria-label="Bölümler">${chapters.map(([n, , t]) => `<a href="#bolum-${n}">${t}</a>`).join("")}</nav>
 <div>${list}</div></div>`;
-writeFileSync(join(ROOT, "index.html"), frame("Yapım rehberi", body));
+// Kullanıcı bir aşamaya geçtiğinde yalnızca o sahnenin kurucusunu yükle.
+const loaders = PAGES.map(({ file, imports, build, opts }) => {
+  const lazy = imports.replace(
+    /import (\{[^}]+\}) from "\.\/3b\/([^"]+)";/g,
+    'const $1 = await import("../visuals/3b/$2");',
+  );
+  if (/^import /m.test(lazy)) throw Error(file + " için sahne yükleyicisi oluşturulamadı");
+  return `  "${file}": async (restoreWires) => {
+    ${lazy.replaceAll("\n", "\n    ")}
+    return toParts(${build}, { restoreWires, ...${opts} });
+  }`;
+});
+writeFileSync(
+  join(ROOT, "site/scenes.js"),
+  `// Üretildi: node site/src/build-index.mjs
+export const scenes = {
+${loaders.join(",\n")}
+};
+`,
+);
+const lessons = course(
+  STAGES,
+  PAGES.map((p) => p.file),
+  (doc) => readFileSync(join(ROOT, "docs", doc + ".md"), "utf8"),
+);
+writeFileSync(
+  join(ROOT, "site/steps.js"),
+  `// Üretildi: node site/src/build-index.mjs
+window.lessons = [
+${lessons.map((stage) => "  [\n" + stage.map((row) => "    " + JSON.stringify(row)).join(",\n") + "\n  ]").join(",\n")}
+];
+`,
+);
+const head = '<script defer src="site/steps.js"></script>\n' + IMPORTMAP.replaceAll("./3b/", "./visuals/3b/");
+writeFileSync(
+  join(ROOT, "index.html"),
+  frame("Yapım rehberi", body).replace("<script defer", head + "\n<script defer"),
+);

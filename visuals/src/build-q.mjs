@@ -11,7 +11,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const VIS = join(here, "..");
 const starter = readFileSync(join(here, "../../.claude/skills/exploded-3d-q/assets/starter.html"), "utf8");
 
-const IMPORTMAP = `<script type="importmap">
+export const IMPORTMAP = `<script type="importmap">
 { "imports": {
   "three": "./3b/vendor/three/three.module.min.js",
   "three/addons/controls/OrbitControls.js": "./3b/vendor/three/OrbitControls.js",
@@ -156,9 +156,11 @@ export const PAGES = [
   },
 ];
 
-const only = process.argv[2];
-for (const p of PAGES) {
-  if (only && !p.file.includes(only)) continue;
-  writeFileSync(join(VIS, p.file), page(p));
-  console.log("yazıldı:", p.file);
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const only = process.argv[2];
+  for (const p of PAGES) {
+    if (only && !p.file.includes(only)) continue;
+    writeFileSync(join(VIS, p.file), page(p));
+    console.log("yazıldı:", p.file);
+  }
 }

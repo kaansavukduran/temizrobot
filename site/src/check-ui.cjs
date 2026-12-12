@@ -16,6 +16,7 @@ const server = createServer((req, res) => {
     if (!file.startsWith(root + sep)) throw Error();
     const type = {
       js: "text/javascript",
+      mjs: "text/javascript",
       html: "text/html",
       css: "text/css",
       webp: "image/webp",
@@ -106,10 +107,97 @@ async function test() {
     await page.reload();
     assert(await page.isChecked("#a0 input"));
     assert.equal(await page.getAttribute("html", "data-theme"), "light");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const waitModel = () => page.waitForSelector(".legend .split:enabled", { timeout: 20000 });
+    await waitModel();
+    assert(
+      await page.evaluate(async () => {
+        const glyphs = "ğüşıöçİĞŞ";
+        const fonts = await document.fonts.load('16px "Plex Sans"', glyphs);
+        return fonts.length > 0 && fonts.every((f) => f.status === "loaded");
+      }),
+    );
+    await page.locator(".view canvas").click();
+    assert.equal(await page.innerText(".how"), "Derse dön");
+    await page.click(".how");
+    await page.click(".split");
+    assert.equal(await page.getAttribute(".split", "aria-pressed"), "true");
+    await page.click(".reset");
+    assert.equal(await page.getAttribute(".split", "aria-pressed"), "false");
     await page.click(".pager .next");
-    assert(await page.isVisible("#a1 input"));
+    assert.equal(await page.inputValue(".legend select"), "G3");
+    await page.click(".how");
+    await page.selectOption(".legend select", "P01");
+    assert.match(await page.innerText(".lesson p"), /Tekrar dene/);
+    await page.selectOption(".legend select", "G3");
+    assert.match(await page.innerText(".status"), /Doğru/);
+    await page.click(".pager .next");
+    assert.equal(await page.inputValue(".legend select"), "P01");
+    await page.click(".pager .back");
     await page.click(".pager .back");
     assert(await page.isVisible("#a0 input"));
+    const overflow = await page.evaluate(() => {
+      const bad = [];
+      const select = document.querySelector(".pager select");
+      const next = document.querySelector(".pager .next"),
+        how = document.querySelector(".how");
+      function measure() {
+        const root = document.documentElement;
+        if (root.scrollHeight > innerHeight || root.scrollWidth > innerWidth) bad.push(location.hash);
+      }
+      function choose(i) {
+        select.selectedIndex = i;
+        select.dispatchEvent(new Event("change"));
+      }
+      for (const [i, rows] of window.lessons.entries()) {
+        choose(i);
+        for (const [j, row] of rows.entries()) {
+          if (j) next.click();
+          if (document.querySelector(".lesson h2").textContent !== row.title) throw Error(row.title);
+          measure();
+          if (!row.actions.length) continue;
+          how.click();
+          for (const [, text] of row.actions) {
+            if (document.querySelector(".lesson p").textContent !== text) throw Error(location.hash);
+            measure();
+            next.click();
+          }
+        }
+      }
+      choose(0);
+      return bad;
+    });
+    assert.deepEqual(overflow, []);
+    const tours = await page.evaluate(() =>
+      window.lessons.map((group) => group.map(({ file, id }) => ({ file, id }))),
+    );
+    const seen = new Set();
+    for (const [i, group] of tours.entries()) {
+      for (const [j, { file }] of group.entries()) {
+        if (seen.has(file)) continue;
+        seen.add(file);
+        await page.goto(url + "#a" + i + (j ? "-" + (j + 1) : ""));
+        await page.waitForFunction((file) => document.querySelector(".expand").href.includes(file), file);
+        await waitModel();
+        const keys = await page.locator(".legend option").evaluateAll((opts) => opts.map((o) => o.value));
+        for (const step of tours.flat().filter((s) => s.file === file))
+          assert(keys.includes(step.id), file + " " + step.id);
+      }
+    }
+    assert.equal(seen.size, 16);
+    await page.goto(url + "#a13");
+    await page.waitForSelector('.legend option[value="G1-1"]', { state: "attached" });
+    await page.selectOption(".legend select", "G1-2");
+    assert.equal(await page.getAttribute(".detail", "href"), "baski/#taban-2");
+    await page.click(".how");
+    await page.click(".how");
+    assert.match(page.url(), /#a13~1$/);
+    await page.click(".pager .next");
+    await page.reload();
+    assert.match(page.url(), /#a13~2$/);
+    await page.click(".how");
+    assert.match(await page.getAttribute(".detail", "href"), /#adim-13-1$/);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.getByRole("button", { name: "Ara", exact: true }).click();
     await page.fill("input[type=search]", "fırça");
     assert((await page.locator(".results li:visible").count()) > 0);
@@ -258,7 +346,9 @@ async function test() {
     await page.waitForSelector("#go:enabled");
     assert.equal(posts, 4);
     assert.deepEqual(errors, []);
-    console.log("GEÇTİ: 6 ekran genişliği, ilerleme, arama, 40 STL, ZIP, 3B yön ve kumanda benzetimi.");
+    console.log(
+      "GEÇTİ: 6 ekran genişliği, 16 canlı model, tüm dersler ve işlemler, ilerleme, arama, 40 STL, ZIP, 3B yön ve kumanda benzetimi.",
+    );
   } finally {
     await browser.close();
   }

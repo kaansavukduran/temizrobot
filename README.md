@@ -8,6 +8,12 @@ Bu depo, evde kendi temizlik robotunu yapman için adım adım bir rehberdir. Re
 
 [Filament, reçine ve yazıcısız üretim](https://kaansavukduran.github.io/temizrobot/baski/rehber.html). Fiziksel baskı ve robot testleri tamamlanmış kabul edilmemelidir. Aşağıdaki özellikler tasarım hedefleridir.
 
+## 3B atölyede başla
+
+[Robotu döndür ve parçaları bul](https://kaansavukduran.github.io/temizrobot/#a1). **Ayır** ile içini incele. Bir parçaya dokun veya listeden seç. **Modelde bul** ile kendini sına.
+
+[Gövde montajında](https://kaansavukduran.github.io/temizrobot/#a13) her adımda yeni parçalar eklenir. **Nasıl yapılır?** ile işlemleri ve ölçümleri tek tek izle. **Rehber** ile ilgili tablo ve sorun giderme bölümüne git. 3B görünüm için WebGL 2 gerekir. [Tümünü listele](https://kaansavukduran.github.io/temizrobot/?liste) görünümü yazılı rehbere doğrudan erişim sağlar.
+
 ## Robot ne yapar
 
 - Sert zeminde dolaşır ve toz, saç ve küçük kiri toplar.
@@ -42,6 +48,9 @@ Bu depo, evde kendi temizlik robotunu yapman için adım adım bir rehberdir. Re
 | Sürüş | iki tekerlek, her biri ayrı motorlu |
 
 ## Doğrulama
+
+- Ders özetleri `site/src/lessons.mjs` içinde. Ayrıntılı işlemler ve kontroller `docs/` içindeki numaralı adımlardan geliyor. Bu kaynakları veya 3B sahne tanımlarını değiştirdiğinde `node site/src/build-index.mjs` çalıştır.
+- Kablo yolları veya fizik modeli değiştiğinde, yerel sunucu açıkken `node site/src/bake-wires.cjs http://127.0.0.1:4377/` ile konumları yeniden üret. Betik Playwright Core ve Chromium kullanır. Konum dosyası yoksa atölye kabloları tarayıcıda hesaplar.
 
 - Katalog üretimi her STL’nin tek bir kapalı gövde oluşturduğunu ve tabladaki ölçülerini denetler. Depo kökünde `node site/src/build-print.mjs` çalıştır.
 - CuraEngine 5.0.0 ve Cura kaynakları kuruluysa `python3 hardware/src/check-slices.py /usr/share/cura/resources` ile 40 parçayı ayrı ayrı dilimleyebilirsin. Dizin farklıysa kendi Cura kaynak yolunu kullan. Denetim ZIP içeriğini, eksik katmanı, yüksekliği ve tabla sınırlarını kontrol eder. Yazıcıya dosya göndermez.

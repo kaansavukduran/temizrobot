@@ -30,6 +30,17 @@ Her adım beş bölümden oluşur:
 
 Güvenlik uyarısı varsa adımın en başında durur. Uyarıyı okumadan adıma başlama.
 
+## 3B atölyeyi kullanma
+
+[Atölyeyi aç](../index.html#a0). Tek parmakla döndür, iki parmakla yakınlaştır. Bir parçaya dokununca adı ve görevi görünür. Parçayı listeden de seçebilirsin.
+
+1. **Başla** ile parçaları tanı. **Modelde bul** ile kendini dene.
+2. **Aşamalar** ile bir konu seç. **İleri** ve **Geri** birer adım ilerletir.
+3. İşe başlamadan **Nasıl yapılır?** ile gerekenleri, güvenlik uyarılarını ve işlemleri sırayla oku. **Rehber** bağlantısında ayrıntılı tablo ve sorun giderme bilgileri var.
+4. Sonucu kendi robotunda kontrol et. Aşamanın son adımında **Tamam** kutusunu işaretle. İlerleme bu tarayıcıda saklanır.
+
+Model parçaların konumunu gösterir. Kablo bağlantısı için şemayı ve kendi kartının pin etiketlerini kontrol et. Robot fiziksel olarak denenmedi. Açık kenar ve merdivenlerden uzak, çevrili ve düz bir alan kullan.
+
 ## Rehberi kullanma
 
 GEREKENLER

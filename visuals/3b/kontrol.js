@@ -721,13 +721,16 @@ export function buildBench(api, opts = {}) {
   const bundle = (r) => (r.wst === 10 ? "k10" : r.wst === 9 ? "tof" + r.sk : r.wst === 8 ? "enc" : r.wstep === 1 ? "mot" : "pwr");
   for (const b of ["mot", "pwr", "enc", "tof0", "tof1", "tof2", "k10"]) linkRopes(...ropes.filter((r) => bundle(r) === b));
   // Benzetim süresi sayfa açılış süresini belirler: yol (via) şekli zaten verir, kısa benzetim yeterlidir.
-  for (let t = 0; t < 0.7; t += 1 / 240) for (const r of ropes) r.step(1 / 240, 16);
-  for (let k = 0; k < 110; k++) for (const r of ropes) r.relax(1);
-  // Bükülmesi sınıra yakın kablolar ek dinlendirme alır (sadece onlar: açılış hızlı kalır).
-  for (let pass = 0; pass < 3; pass++) {
-    const hard = ropes.filter((r) => r.stats().maxBend > 32 || r.stats().stretch > 1.02);
-    if (!hard.length) break;
-    for (let k = 0; k < 80; k++) for (const r of hard) r.relax(1);
+  if (api.restoreWires) api.restoreWires(ropes);
+  else {
+    for (let t = 0; t < 0.7; t += 1 / 240) for (const r of ropes) r.step(1 / 240, 16);
+    for (let k = 0; k < 110; k++) for (const r of ropes) r.relax(1);
+    // Bükülmesi sınıra yakın kablolar ek dinlendirme alır (sadece onlar: açılış hızlı kalır).
+    for (let pass = 0; pass < 3; pass++) {
+      const hard = ropes.filter((r) => r.stats().maxBend > 32 || r.stats().stretch > 1.02);
+      if (!hard.length) break;
+      for (let k = 0; k < 80; k++) for (const r of hard) r.relax(1);
+    }
   }
   for (const r of ropes) r.update();
   add("P28-1", group(...ropes.filter((r) => r.wst === 7 && r.wstep === 1).map((r) => r.mesh)), { ex: [0, 0, 60], stage: 0, step: 1 });

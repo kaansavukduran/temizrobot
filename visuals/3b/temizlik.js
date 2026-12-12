@@ -296,12 +296,15 @@ export function buildClean(api) {
     return r;
   });
   for (const b of ["g", "f"]) linkRopes(...ropes.filter((r) => r.bundle === b));
-  for (let t = 0; t < 0.7; t += 1 / 240) for (const r of ropes) r.step(1 / 240, 16);
-  for (let k = 0; k < 110; k++) for (const r of ropes) r.relax(1);
-  for (let pass = 0; pass < 3; pass++) {
-    const hard = ropes.filter((r) => r.stats().maxBend > 32 || r.stats().stretch > 1.02);
-    if (!hard.length) break;
-    for (let k = 0; k < 80; k++) for (const r of hard) r.relax(1);
+  if (api.restoreWires) api.restoreWires(ropes);
+  else {
+    for (let t = 0; t < 0.7; t += 1 / 240) for (const r of ropes) r.step(1 / 240, 16);
+    for (let k = 0; k < 110; k++) for (const r of ropes) r.relax(1);
+    for (let pass = 0; pass < 3; pass++) {
+      const hard = ropes.filter((r) => r.stats().maxBend > 32 || r.stats().stretch > 1.02);
+      if (!hard.length) break;
+      for (let k = 0; k < 80; k++) for (const r of hard) r.relax(1);
+    }
   }
   for (const r of ropes) r.update();
   add("P28-12.3", group(...ropes.map((r) => r.mesh)), { ex: [0, 0, 50], stage: 0, step: 3 });

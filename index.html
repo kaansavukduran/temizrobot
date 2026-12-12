@@ -8,6 +8,15 @@
 <link rel="stylesheet" href="site/rehber.css">
 <link rel="stylesheet" href="site/atolye.css">
 <link rel="stylesheet" href="site/adim.css">
+<script defer src="site/steps.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "./visuals/3b/vendor/three/three.module.min.js",
+  "three/addons/controls/OrbitControls.js": "./visuals/3b/vendor/three/OrbitControls.js",
+  "three/addons/geometries/RoundedBoxGeometry.js": "./visuals/3b/vendor/three/RoundedBoxGeometry.js",
+  "three/addons/environments/RoomEnvironment.js": "./visuals/3b/vendor/three/RoomEnvironment.js"
+} }
+</script>
 <script defer src="site/atolye.js"></script>
 <script defer src="site/adim.js"></script>
 </head>
@@ -19,7 +28,7 @@
 <div><h1>Örümcek<br>Temizlik Robotu</h1>
 <p>Parçaları tanı, gövdeyi bas ve kendi robotunu kur. İlk kez lehim yapıyorsan da adım adım ilerleyebilirsin.</p>
 <div class="actions"><a class="btn" href="docs/00-baslamadan-once.html">Yapmaya başla →</a><a href="baski/">Baskı dosyaları ↓</a></div></div>
-<a class="heroArt" href="visuals/01-robot-3b.html"><img width="1440" height="1080" src="site/robot.webp" fetchpriority="high" alt="Örümcek kabuklu, tekerlekli robot"><span>3B olarak incele →</span></a>
+<a class="heroArt" href="visuals/01-robot-3b.html"><img width="1440" height="1080" src="site/robot.webp" loading="lazy" alt="Örümcek kabuklu, tekerlekli robot"><span>3B olarak incele →</span></a>
 </section>
 <div class="quick"><a href="docs/03-guvenlik.html">Güvenlik</a><a href="baski/rehber.html">İlk baskım</a><a href="baski/rehber.html#hizmet">Yazıcım yok</a><a href="docs/16-telefon-sayfasi.html">Telefon kumandası</a><a href="docs/18-test-ve-sorun-giderme.html">Sorun giderme</a></div>
 <div id="rehber" class="sectionTitle"><h2>Yapım rehberi</h2>

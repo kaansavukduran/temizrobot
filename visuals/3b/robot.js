@@ -20,13 +20,23 @@ export function buildRobot(api) {
   let led = null;
   const ropes = [];
   // Kablo: fizik benzetimiyle yerleşir (yerçekimi, sabit boy, bükülme direnci, çarpışma).
-  const cable = (name, o) => { const r = new Rope(o).settle(o.settle ?? 3); r.name = name; ropes.push(r); return r; };
+  const cable = (name, o) => {
+    const r = new Rope(o);
+    if (api.restoreWires) { api.restoreWires([r]); r.update(); }
+    else r.settle(o.settle ?? 3);
+    r.name = name;
+    ropes.push(r);
+    return r;
+  };
   // Birlikte yerleşen kablolar: birbirine çarpar, iç içe geçmez.
   const cableSet = (specs) => {
     const rs = specs.map(([name, o]) => { const r = new Rope(o); r.name = name; ropes.push(r); return r; });
     linkRopes(...rs);
-    for (let t = 0; t < 3; t += 1 / 240) for (const r of rs) r.step(1 / 240);
-    for (let k = 0; k < 300; k++) for (const r of rs) r.relax(1);
+    if (api.restoreWires) api.restoreWires(rs);
+    else {
+      for (let t = 0; t < 3; t += 1 / 240) for (const r of rs) r.step(1 / 240);
+      for (let k = 0; k < 300; k++) for (const r of rs) r.relax(1);
+    }
     for (const r of rs) r.update();
     return rs;
   };

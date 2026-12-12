@@ -39,7 +39,7 @@ export function toParts(build, o = {}) {
   const spinners = [];
   const loose = new THREE.Group(); // api.root'a doğrudan eklenen görsel yardımcılar (ölçüm konisi)
   const api = {
-    THREE, theme: "dark", root: loose, scene: new THREE.Scene(), renderer: null,
+    THREE, restoreWires: o.restoreWires, theme: "dark", root: loose, scene: new THREE.Scene(), renderer: null,
     layer: () => ({}),
     spin(obj, axis, rate, when = "run") { spinners.push({ obj, axis: new THREE.Vector3(...axis).normalize(), rate, base: obj.quaternion.clone() }); },
     add(code, obj, opt = {}) {
@@ -113,6 +113,7 @@ export function toParts(build, o = {}) {
       color: inf.color || FAMILIES[fi][n % FAMILIES[fi].length],
       explode: v3(ex),
       stage: it.stage,
+      installStep: it.step,
       mass: o.masses?.[code] ?? massFor(code) / nOf,
       plain: inf.role || inf.name || code,
       like: inf.like, without: inf.without,
