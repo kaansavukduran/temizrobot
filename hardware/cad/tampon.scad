@@ -38,11 +38,14 @@ module tampon() {
       // alt yarı 0°'den, üst yarı BIND_A'dan bölünür
       // açı boşluğu: r = 137'de yaklaşık BOSLUK mm
       g = BOSLUK / 2 / 137 * 180 / PI;
-      yay(0, 300, s > 0 ? g : -90, s > 0 ? 90 : -g, 0, T_Z0 + T_H / 2 - BOSLUK / 2);
-      yay(0, 300, s > 0 ? BIND_A + g : -90, s > 0 ? 90 : BIND_A - g, T_Z0 + T_H / 2 + BOSLUK / 2, 100);
+      // Dar açılı dilim tüm yükseklik boyunca devam eder. Yalnızca
+      // 0° ile BIND_A arasındaki bindirmede iki yarı arasında pay bırak.
+      yay(0, 300, s > 0 ? g : -90, s > 0 ? 90 : -g, 0, s > 0 ? T_Z0 + T_H / 2 - BOSLUK / 2 : 100);
+      yay(0, 300, s > 0 ? BIND_A + g : -90, s > 0 ? 90 : BIND_A - g, s > 0 ? 0 : T_Z0 + T_H / 2 + BOSLUK / 2, 100);
     }
   }
 }
 
 if (yerlesim == 1) tampon();
-else translate([0, 0, -TABAN_UST]) tampon();
+// Geniş üst kenarı tablaya yatır. Kılavuz dillerinin altında destek gerekir.
+else translate([0, 0, T_Z0 + T_H]) rotate([180, 0, 0]) tampon();

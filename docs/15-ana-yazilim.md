@@ -2,7 +2,9 @@
 
 Bu aşamada robotun ana programını yüklersin. Robot ilk kez kendi başına sürer ve temizler. Program engelde yavaşlar, tamponda geri gider, uçurumda durur ve düşük pilde durur.
 
-Sonuç: BOOT düğmesine basınca robot 15 dakika boyunca düşmeden dolaşır. Sıkışınca kendini kurtarır. Pil 10,5 V altına inince durur.
+Hedef, gözetim altında 15 dakika boyunca düşmeden dolaşması, sıkışınca kurtulması ve düşük pilde durmasıdır. Bu hedefler gerçek robotta henüz doğrulanmadı.
+
+> UYARI · Benzetimde 500 sürüşün 18’inde bir tekerlek kenarı geçti. Robotu yalnızca merdiven ve açık kenarlara erişemeyeceği, çevrili düz bir zeminde çalıştır. Gözetimsiz bırakma.
 
 Robotun neresindesin: AŞAMA 14'te robotu birleştirdin ve her modülü monte robotta test ettin. Bu aşama modülleri tek programda birleştirir. Lehim yoktur.
 
@@ -42,7 +44,7 @@ Bu kararlar B kararlarını değiştirmez. Pinler, voltajlar, güç sırası ve 
 | Yan fırça motoru (P18) (103, 52) noktasına taşındı. | Fırça kılları sol sensörün gözüne değmez. Yatak pil yuvasına değmez. | `olculer.scad` (`FIRCA_MIL`), `robot.js`, `govde.js`, `montaj.js` |
 | Tampon switchleri (P08) ±50° açısına, ön bacaklar ±27° açısına taşındı. | Yeni sensör yerine yer açar. Bacaklar yine gövde çapı içinde kalır. | `olculer.scad` (`SWITCH_A`, `BACAK_A`), `robot.js` |
 | Ana program `firmware/robot` içinde. Davranış kodu `lib/behavior` modülündedir. Bu modül Arduino komutu kullanmaz. | Aynı kod hem robotta hem bilgisayardaki benzetimde çalışır. | `lib/behavior/`, `src/main.cpp` |
-| Benzetim programı `firmware/robot/sim/sim.cpp`. Kabul: 15 dakikalık 100 denemede düşme oranı en çok %5. | Gerçek robotla 100 kez merdiven denemesi güvenli değildir. Benzetim hatayı önce bulur. | `sim/sim.cpp` |
+| Benzetim programı `firmware/robot/sim/sim.cpp`. Benzetimde toplam düşme sınırı %5. Fiziksel denemede düşmeye izin verilmez. | Gerçek robotla 100 kez merdiven denemesi güvenli değildir. Benzetim hatayı önce bulur. | `sim/sim.cpp` |
 | Uçurum kenar hafızası ve iki kural eklendi. Kural 1: robot hafızadaki bir kenara 145 mm'den yakınsa yerinde dönmeden önce uzaklaşır. Kural 2: robot kenara 150 mm'den yakın ve kenara doğru gidiyorsa bunu uçurum sayar. | Benzetimde kenara paralel gelen robot dönerken tekerleği boşluğa düşürüyordu. Kurallar bu düşmeleri azalttı. | `behavior.cpp`, `config.h` (`CLIFF_*`) |
 | Eşik ve hız değerleri `config.h` sonundaki AŞAMA 15 bölümündedir. | B6 kuralı: sayılar sadece `config.h` içinde durur. | `include/config.h` |
 
@@ -81,7 +83,7 @@ Seri ekran komutları: `b` başlatır, `d` durdurur. BOOT düğmesi aynı işi y
 - AŞAMA 14 montaj testi altı satırda GECTI yazmalı.
 - Pil dolu olmalı: 12,0 V üstü.
 - Boş bir oda seç. Yerde kablo, çorap ve ince halı bırakma.
-- Merdiven veya basamak varsa önüne bir engel koy (kutu, kitap). Sensör bir kenarı kaçırırsa robot engele çarpar, düşmez.
+- Merdiven, basamak ve balkon girişlerini robotun itemeyeceği sağlam bir engelle kapat. Sensörlere tek başına güvenme.
 
 ## Adım 15.1 · Ana programı yükle
 
@@ -269,7 +271,7 @@ GEREKENLER
    g++ -O2 -std=c++17 -I ../include -I ../lib/behavior sim.cpp ../lib/behavior/behavior.cpp -o sim
    ```
 
-3. `./sim` komutunu çalıştır.
+3. Hızlı deneme için `./sim`, aşağıdaki genişletilmiş test için `./sim 15 100` komutunu çalıştır.
 4. Son iki satırı oku.
 
 BAŞARI KONTROLÜ
@@ -283,27 +285,32 @@ OLMAZSA
 
 NEDEN
 
-Benzetim robotu riske atmadan 100 deneme yapar. Bir ayarın düşme riskini artırıp artırmadığını gösterir.
+Varsayılan test beş odada 25’er sürüşü kapsar. Genişletilmiş testte her odada 100 farklı başlangıçla en çok 15 dakika sürüş denenir. Modelde herhangi bir tekerleğin temas noktası boşluğa geçerse deneme düşme olarak kaydedilir.
 
-Benzetim sonucu (2026-12-11, `config.h` varsayılan değerleri, 15 dakika, oda başına 25 deneme):
+## Benzetim sonuçları
 
-| Oda | Ne içerir | Düşme | Not |
+12 Aralık 2026 tarihinde `./sim 15 100` çalıştırıldı. Her satır 100 denemeyi gösterir.
+
+| Ortam | Düşme | Güvenli durma | Ortalama kapsama |
 |---|---|---|---|
-| salon | Mobilya, korkuluklu merdiven ağzı | 2 / 25 | 2 güvenli durma (sıkıştı) |
-| koridor | Sonunda merdiven | 2 / 25 | |
-| basamak | Bir kenarı boyunca basamak | 0 / 25 | 3 güvenli durma (2 sıkışma, 1 uçurum) |
-| dar | Sık mobilya | 0 / 25 | |
-| Toplam | | 4 / 100 (%4) | GEÇTİ. Ortalama kapsama %73. 5 güvenli durma. |
-| Eski yerleşim (sensör 113, ±34; teker 116) | Aynı odalar | 68 / 100 (%68) | KALDI |
+| Salon | 3 | 8 | %74,0 |
+| Koridor | 3 | 0 | %87,7 |
+| Basamak | 6 | 17 | %77,9 |
+| Dar alan | 0 | 1 | %53,5 |
+| Test parkuru | 6 | 28 | %53,7 |
 
-Masa üstü odası sadece bilgi içindir ve sonuca sayılmaz. Masa üstünde robot 25 denemenin 4'ünde düştü. Robotu masa üstünde çalıştırma.
+Toplam 500 denemede 18 düşme (%3,6) ve 54 güvenli durma görüldü. Ortalama kapsama %69 oldu. Basamak ve parkurda ayrı ayrı %6 düşme görüldü. Toplam için belirlenen %5 sınırının altında kalmak gerçek kullanım güvenliğini kanıtlamaz.
+
+Düşme görülen 18 denemeyi aynı ayarlarla tekrar çalıştırdık. 11’inde sol, 7’sinde sağ sürüş tekerleği kenarı geçti. 17’si normal sürüşte, biri geri çekilme sırasında oldu. Geri çekilme örneğini bilgisayarda `SIMDBG=1 ODA=parkur TOHUM=63 ./sim` ile inceleyebilirsin.
+
+Masa üstü senaryosunda 100 denemede 25 düşme oldu. Bu senaryo toplamın dışında tutuldu. Robotu masa üstünde çalıştırma.
 
 ## Bu aşamanın sonu
 
 Kabul ölçütü (PLAN.md AŞAMA 15):
 
-- [x] B6 durum makinesi uygulandı. `pio run` başarılı (RAM %8,0, Flash %26,4).
-- [x] Benzetimde 100 denemede düşme oranı %4. Kabul sınırı %5.
+- [x] B6 durum makinesi uygulandı. `pio run` başarılı.
+- [x] Benzetimde 500 denemede düşme oranı %3,6. Toplam için sınır %5.
 - [ ] 15 dakika boyunca robot düşmüyor. Bunu sen ölçersin (15.4).
 - [ ] Sıkışınca robot kendini kurtarıyor. Bunu sen ölçersin (15.3, 15.4).
 - [ ] Düşük pilde robot duruyor. Bunu sen ölçersin (15.5).
@@ -313,7 +320,7 @@ Tamamsa AŞAMA 16'ya geç. AŞAMA 16 telefondan kontrol sayfası ekler.
 ## Açık noktalar
 
 - DOĞRULANMADI: benzetim gerçek robotu tam temsil etmez. Zemin kayması, sensör gecikmesi ve parlak zemin yansıması benzetimde basittir. 15.4 testi esastır.
-- DOĞRULANMADI: kenara çok dar açıyla (kenarın dikine göre yaklaşık 81°'den fazla) gelen robot tekerleğini boşluğa indirebilir. Benzetimdeki düşmelerin çoğu bu durumdur. İlk haftalarda merdiven ağzını engelle kapat.
+- DOĞRULANMADI: kenara çok dar açıyla (kenarın dikine göre yaklaşık 81°'den fazla) gelen robot tekerleğini boşluğa indirebilir. Benzetimdeki düşmelerin çoğu bu durumdur. Merdiven ağzını her kullanımda kapat.
 - DOĞRULANMADI: hafızada olmayan bir kenarın yanında yerinde dönüş risklidir. Kenar hafızası 2 dakika sonra silinir.
 - DOĞRULANMADI: yan fırça çapı. Hesap 88 mm çaplı fırçaya göre yapıldı. Fırçan 90 mm'den büyükse kılları 45 mm boya kısalt. Uzun kıl sol sensörün önünden geçer ve yanlış uçurum okutur.
 - Şekil 1.1 (robot anatomisi) ve AŞAMA 1 düz figürü eski bacak açılarını (±50°) gösterir. Ölçü kaynağı `hardware/cad/olculer.scad` dosyasıdır.

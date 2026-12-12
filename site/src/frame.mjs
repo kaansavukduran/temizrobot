@@ -19,6 +19,6 @@ export function frame(title, body, base = "", page = "home") {
 <nav aria-label="Ana menü">${nav("home", "index.html#rehber", "Rehber")}${nav("model", "visuals/01-robot-3b.html", "3B model")}${nav("baski", "baski/", "Baskı dosyaları")}${nav("tools", "docs/02-malzeme-listesi.html", "Malzemeler")}</nav>
 <button class="tema" type="button" id="tema" hidden>Açık tema</button></header>
 <main id="icerik" tabindex="-1" class="wrap">${body}</main>
-<footer class="wrap foot"><a href="${base}baski/rehber.html#surum">v2.0.0 · Sürüm notları</a><a href="${base}baski/LISANS.txt">Model lisansı</a><a href="https://github.com/kaansavukduran/temizrobot">Kaynak kod</a><a href="https://github.com/kaansavukduran/temizrobot/blob/HEAD/CREDITS.md">IBM Plex · Three.js · Katkılar</a></footer>
+<footer class="wrap foot"><a href="${base}baski/rehber.html#surum">v2.0.1 · Sürüm notları</a><a href="${base}baski/LISANS.txt">Model lisansı</a><a href="https://github.com/kaansavukduran/temizrobot">Kaynak kod</a><a href="https://github.com/kaansavukduran/temizrobot/blob/HEAD/CREDITS.md">IBM Plex · Three.js · Katkılar</a></footer>
 </body></html>`;
 }

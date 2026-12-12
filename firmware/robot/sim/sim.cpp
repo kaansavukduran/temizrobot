@@ -7,7 +7,7 @@
 //
 // Derle ve çalıştır (Linux, macOS):
 //   g++ -O2 -std=c++17 -I ../include -I ../lib/behavior sim.cpp ../lib/behavior/behavior.cpp -o sim && ./sim
-// Varsayılan: 15 dk, oda başına 25 tohum (100 deneme). Ölçüt (ÖNERİ): düşme oranı en çok %5. Çıkış kodu 0 = geçti.
+// Varsayılan: 15 dk, oda başına 25 tohum (125 deneme). Ölçüt (ÖNERİ): düşme oranı en çok %5. Çıkış kodu 0 = geçti.
 // Kullanım: ./sim [dakika] [tohum]   Tek oda izi: ODA=salon TOHUM=3 ./sim
 // Ölçü denemesi: CX, CY (sol göz), CXR, CYR (sağ göz), KX (sarhoş teker), BRAKE (mm/s²), VMAX (mm/s).
 //
@@ -336,6 +336,7 @@ int main(int argc, char** argv) {
     }
   }
   printf("* bilgi: hedef zemin degil, sonuca sayilmaz.\n");
+  if (falls) printf("UYARI: %d dusme kaydedildi. Acik kenarlari fiziksel engelle kapat.\n", falls);
   printf("Ozet: %d deneme, dusme %d (%%%.1f), guvenli durma %d (%%%.1f), ortalama kapsama %%%.0f\n", runs, falls, 100.0 * falls / runs, stops,
          100.0 * stops / runs, covSum / runs);
   // Benzetim ölçütü (ÖNERİ): düşme oranı en çok %5. Gerçek kabul ölçütü fiziksel denemedir (docs/15).

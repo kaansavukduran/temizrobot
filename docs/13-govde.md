@@ -81,17 +81,19 @@ python3 hardware/src/build-sablon.py
 
 Filament için başlangıç önerisi 0,4 mm meme ve 0,2 mm katmandır. Her dosyadan bir adet bas. Ölçek %100 olsun. Baskı süresi ve malzeme miktarını kendi dilimleyicinde kontrol et. Fiziksel baskı doğrulanmadı.
 
+v2.0.1 öncesinde indirdiysen taban, ara kat ve tampon dosyalarını yenile. Eski sürümde iki yarı arasında boşluk vardı. Tamponun üst kenarı tablaya gelsin. Kılavuz dillerinin ve plaka çıkıntılarının altında destek olduğunu katman önizlemesinde kontrol et.
+
 <!-- node site/src/build-print.mjs -->
 | Dosya | Öneri | Tabladaki yüz | Destek | Ölçü |
 |---|---|---|---|---|
 | [taban-1](../baski/#taban-1) | PETG · %30 dolgu · 3 duvar | Alt yüz | Yok | 139,95 × 137,49 × 4 mm |
-| [taban-2](../baski/#taban-2) | PETG · %30 dolgu · 3 duvar | Alt yüz | Yok | 155,95 × 137,49 × 4 mm |
-| [taban-3](../baski/#taban-3) | PETG · %30 dolgu · 3 duvar | Alt yüz | Yok | 155,95 × 153,49 × 4 mm |
-| [taban-4](../baski/#taban-4) | PETG · %30 dolgu · 3 duvar | Alt yüz | Yok | 139,95 × 153,49 × 4 mm |
+| [taban-2](../baski/#taban-2) | PETG · %30 dolgu · 3 duvar | Alt yüz | Tabladan | 155,95 × 137,49 × 4 mm |
+| [taban-3](../baski/#taban-3) | PETG · %30 dolgu · 3 duvar | Alt yüz | Tabladan | 155,95 × 153,49 × 4 mm |
+| [taban-4](../baski/#taban-4) | PETG · %30 dolgu · 3 duvar | Alt yüz | Tabladan | 139,95 × 153,49 × 4 mm |
 | [ara-kat-1](../baski/#ara-kat-1) | PETG · %25 dolgu · 3 duvar | Alt yüz | Yok | 125,95 × 125,95 × 3 mm |
-| [ara-kat-2](../baski/#ara-kat-2) | PETG · %25 dolgu · 3 duvar | Alt yüz | Yok | 141,95 × 125,95 × 3 mm |
-| [ara-kat-3](../baski/#ara-kat-3) | PETG · %25 dolgu · 3 duvar | Alt yüz | Yok | 141,95 × 141,95 × 3 mm |
-| [ara-kat-4](../baski/#ara-kat-4) | PETG · %25 dolgu · 3 duvar | Alt yüz | Yok | 125,95 × 141,95 × 3 mm |
+| [ara-kat-2](../baski/#ara-kat-2) | PETG · %25 dolgu · 3 duvar | Alt yüz | Tabladan | 141,95 × 125,95 × 3 mm |
+| [ara-kat-3](../baski/#ara-kat-3) | PETG · %25 dolgu · 3 duvar | Alt yüz | Tabladan | 141,95 × 141,95 × 3 mm |
+| [ara-kat-4](../baski/#ara-kat-4) | PETG · %25 dolgu · 3 duvar | Alt yüz | Tabladan | 125,95 × 141,95 × 3 mm |
 | [kabuk-1](../baski/#kabuk-1) | PLA · %15 dolgu · 3 duvar | Alt kenar | Tabladan ağaç destek | 139,95 × 139,95 × 24,78 mm |
 | [kabuk-2](../baski/#kabuk-2) | PLA · %15 dolgu · 3 duvar | Alt kenar | Tabladan ağaç destek | 139,95 × 139,95 × 24,4 mm |
 | [kabuk-3](../baski/#kabuk-3) | PLA · %15 dolgu · 3 duvar | Alt kenar | Tabladan ağaç destek | 139,95 × 139,95 × 24,4 mm |
@@ -108,8 +110,8 @@ Filament için başlangıç önerisi 0,4 mm meme ve 0,2 mm katmandır. Her dosya
 | [bacak-6](../baski/#bacak-6) | PLA · %100 dolgu | Düz yan | Yok | 31,58 × 19,67 × 2,79 mm |
 | [bacak-7](../baski/#bacak-7) | PLA · %100 dolgu | Düz yan | Yok | 31,58 × 19,67 × 2,79 mm |
 | [bacak-8](../baski/#bacak-8) | PLA · %100 dolgu | Düz yan | Yok | 31,58 × 19,67 × 2,79 mm |
-| [tampon-sol](../baski/#tampon-sol) | PETG · %40 dolgu · 4 duvar | Kılavuz dilleri | Yok | 97,14 × 130,25 × 30 mm |
-| [tampon-sag](../baski/#tampon-sag) | PETG · %40 dolgu · 4 duvar | Kılavuz dilleri | Yok | 97,14 × 142,18 × 30 mm |
+| [tampon-sol](../baski/#tampon-sol) | PETG · %40 dolgu · 4 duvar | Üst kenar | Tabladan | 97,14 × 130,25 × 30 mm |
+| [tampon-sag](../baski/#tampon-sag) | PETG · %40 dolgu · 4 duvar | Üst kenar | Tabladan | 97,14 × 142,18 × 30 mm |
 | [hazne](../baski/#hazne) | PETG · %25 dolgu · 3 duvar | Taban | Yok | 95 × 116 × 36 mm |
 | [hazne-kapak](../baski/#hazne-kapak) | PETG · %25 dolgu · 3 duvar | Üst yüz | Yok | 79 × 100 × 8,6 mm |
 | [hava-kanali](../baski/#hava-kanali) | PETG · %20 dolgu · 3 duvar | Üst yüz | Yok | 126 × 89 × 13 mm |
@@ -292,7 +294,7 @@ GEREKENLER
 - Süre: 20 dakika + 24 saat kuruma.
 
 1. Figürde 4. adımı seç.
-2. İki yarıyı bindirmeden epoksiyle yapıştır. 24 saat kurusun.
+2. İki yarının kademeli uçlarını üst üste oturt ve epoksiyle yapıştır. 24 saat kurusun.
 3. İki kılavuz dilini tabandaki ±40° yarıklarına oturt.
 4. Vidayı alttan yarıktan geçir. Pulu ve kontra somunu tak.
 5. Somunu sık, sonra çeyrek tur geri gevşet.

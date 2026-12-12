@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { PARTS, readStl } from "../../hardware/src/build-cad.mjs";
 
-export const version = "2.0.0";
+export const version = "2.0.1";
 export const groups = [
   "Taban plakası",
   "Elektronik ara katı",
@@ -23,7 +23,7 @@ const rules = [
   ["kabuk", "Kabuk", 15, 3, "Alt kenar", 6],
   ["kabuk-serit", "Kabuk ek şeridi", 100, null, "İç yüz", 6, "G3-S"],
   ["bacak", "Süs bacağı", 100, null, "Düz yan", 6, "G3-B"],
-  ["tampon", "Tampon", 40, 4, "Kılavuz dilleri", 4],
+  ["tampon", "Tampon", 40, 4, "Üst kenar", 4],
   ["hazne", "Toz haznesi", 25, 3, "Taban", 3, "G5"],
   ["hazne-kapak", "Hazne kapağı", 25, 3, "Üst yüz", 3, "G5-K"],
   ["hava-kanali", "Hava kanalı", 20, 3, "Üst yüz", 3, "G5-H"],
@@ -38,7 +38,17 @@ function measure(file) {
   const data = readFileSync(file);
   assert(data.length > 84 && data.length === 84 + 50 * data.readUInt32LE(80), file);
   const tri = readStl(file),
-    edges = new Set();
+    edges = new Map();
+  // İki ayrı kapalı katı da kenar denetimini geçebilir. Ortak kenarlı
+  // üçgenleri birleştirerek her baskı parçasının tek gövde olduğunu doğrula.
+  const parent = Int32Array.from({ length: tri.length / 9 }, (_, i) => i);
+  function root(i) {
+    while (i !== parent[i]) {
+      parent[i] = parent[parent[i]];
+      i = parent[i];
+    }
+    return i;
+  }
   const lo = [Infinity, Infinity, Infinity],
     hi = [-Infinity, -Infinity, -Infinity];
   let volume = 0;
@@ -55,10 +65,18 @@ function measure(file) {
       hi[k] = Math.max(hi[k], a[k], b[k], c[k]);
       const key = pts[k] + ":" + pts[(k + 1) % 3];
       assert(!edges.has(key), file + " tekrarlanan kenar");
-      edges.add(key);
+      edges.set(key, i / 9);
     }
   }
-  for (const edge of edges) assert(edges.has(edge.split(":").reverse().join(":")), file + " açık kenar");
+  for (const [edge, face] of edges) {
+    const adjacent = edges.get(edge.split(":").reverse().join(":"));
+    assert(adjacent !== undefined, file + " açık kenar");
+    parent[root(face)] = root(adjacent);
+  }
+  assert(
+    parent.every((_, i) => root(i) === root(0)),
+    file + " ayrık gövdeler",
+  );
   assert(volume > 0 && Number.isFinite(volume) && lo[2] === 0, file);
   const mm = hi.map((x, k) => +(x - lo[k]).toFixed(2));
   assert(mm[0] <= 220 && mm[1] <= 220, file);
@@ -95,7 +113,12 @@ export function catalog() {
       face,
       infill,
       walls,
-      support: key === "kabuk" ? "Tabladan ağaç destek" : "Yok",
+      support:
+        key === "kabuk"
+          ? "Tabladan ağaç destek"
+          : key === "tampon" || (["taban", "ara-kat"].includes(key) && suffix !== "1")
+            ? "Tabladan"
+            : "Yok",
       physicalTest: false,
     };
   });

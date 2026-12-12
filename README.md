@@ -4,7 +4,9 @@ Bu depo, evde kendi temizlik robotunu yapman için adım adım bir rehberdir. Re
 
 [Yapım rehberi](https://kaansavukduran.github.io/temizrobot/) · [40 baskı dosyası](https://kaansavukduran.github.io/temizrobot/baski/) · [Tüm STL seti](baski/paketler/tum.zip) · [Kullanım koşulları](baski/LISANS.txt)
 
-**v2.0.0** · [Filament, reçine ve yazıcısız üretim](https://kaansavukduran.github.io/temizrobot/baski/rehber.html). Fiziksel baskı ve robot testleri tamamlanmış kabul edilmemelidir. Aşağıdaki özellikler tasarım hedefleridir.
+**v2.0.1** · Daha önce indirdiysen [taban, ara kat ve tampon dosyalarını yenile](baski/paketler/tum.zip). Eski dosyalarda alt ve üst yarıları ayıran bir boşluk vardı. [Düzeltmeler ve dilimleme sonuçları](https://kaansavukduran.github.io/temizrobot/baski/rehber.html#surum).
+
+[Filament, reçine ve yazıcısız üretim](https://kaansavukduran.github.io/temizrobot/baski/rehber.html). Fiziksel baskı ve robot testleri tamamlanmış kabul edilmemelidir. Aşağıdaki özellikler tasarım hedefleridir.
 
 ## Robot ne yapar
 
@@ -38,6 +40,12 @@ Bu depo, evde kendi temizlik robotunu yapman için adım adım bir rehberdir. Re
 | Beyin | ESP32 DevKit V1 (Wi-Fi içeren küçük bilgisayar kartı) |
 | Pil | 3S 18650 Li-ion (seri bağlı 3 lityum hücre, 9,0–12,6 V) |
 | Sürüş | iki tekerlek, her biri ayrı motorlu |
+
+## Doğrulama
+
+- Katalog üretimi her STL’nin tek bir kapalı gövde oluşturduğunu ve tabladaki ölçülerini denetler. Depo kökünde `node site/src/build-print.mjs` çalıştır.
+- CuraEngine 5.0.0 ve Cura kaynakları kuruluysa `python3 hardware/src/check-slices.py /usr/share/cura/resources` ile 40 parçayı ayrı ayrı dilimleyebilirsin. Dizin farklıysa kendi Cura kaynak yolunu kullan. Denetim ZIP içeriğini, eksik katmanı, yüksekliği ve tabla sınırlarını kontrol eder. Yazıcıya dosya göndermez.
+- [Sürüş benzetiminde](docs/15-ana-yazilim.md) 500 denemede 18 düşme görüldü. Açık kenarları fiziksel olarak kapat. Robotu gözetimsiz çalıştırma.
 
 ## Başlamadan önce
 

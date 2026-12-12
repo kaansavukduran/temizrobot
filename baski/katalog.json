@@ -8,14 +8,14 @@
     "cad": "taban.scad",
     "qty": 1,
     "step": 1,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       139.95,
       137.49,
       4
     ],
-    "bytes": 124084,
-    "sha256": "7f4ce4b0198081cd648214b429aee3688cb2495d2af17c259ba3b438893d8e31",
+    "bytes": 78284,
+    "sha256": "b46b88e7712b6c89d2a4ab72dab7552750ebcd1c074c7cb72ea80f9104ece7a5",
     "material": "PETG",
     "resin": false,
     "face": "Alt yüz",
@@ -33,20 +33,20 @@
     "cad": "taban.scad",
     "qty": 1,
     "step": 1,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       155.95,
       137.49,
       4
     ],
-    "bytes": 66284,
-    "sha256": "aa5a285892f7d7186edd86524656faf223f2a80f9a7a85cf1847c734709d149e",
+    "bytes": 42684,
+    "sha256": "293529060ed2476f34d1c7edd23de6ef27e0379a6be799ffc0643ab08d1df43a",
     "material": "PETG",
     "resin": false,
     "face": "Alt yüz",
     "infill": 30,
     "walls": 3,
-    "support": "Yok",
+    "support": "Tabladan",
     "physicalTest": false
   },
   {
@@ -58,20 +58,20 @@
     "cad": "taban.scad",
     "qty": 1,
     "step": 1,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       155.95,
       153.49,
       4
     ],
-    "bytes": 67684,
-    "sha256": "5468589c81c0d14133287861c40860b1aa793cf2c1d55359dccb4bbe7c13d4ae",
+    "bytes": 43484,
+    "sha256": "8dc3e2d30fe9d78e0454eb4833bd0525c00a74784496021d3734aeff869a72a5",
     "material": "PETG",
     "resin": false,
     "face": "Alt yüz",
     "infill": 30,
     "walls": 3,
-    "support": "Yok",
+    "support": "Tabladan",
     "physicalTest": false
   },
   {
@@ -83,20 +83,20 @@
     "cad": "taban.scad",
     "qty": 1,
     "step": 1,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       139.95,
       153.49,
       4
     ],
-    "bytes": 125484,
-    "sha256": "2d7bb540682c634948a2f8120bcf8b93682fcf00194d2d41c5339907a7a7ed78",
+    "bytes": 88284,
+    "sha256": "123195bb9de28eca99239d27a6b2a86e5fbcd0ce0abd510fca1389ae92e5f37f",
     "material": "PETG",
     "resin": false,
     "face": "Alt yüz",
     "infill": 30,
     "walls": 3,
-    "support": "Yok",
+    "support": "Tabladan",
     "physicalTest": false
   },
   {
@@ -108,14 +108,14 @@
     "cad": "ara-kat.scad",
     "qty": 1,
     "step": 5,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       125.95,
       125.95,
       3
     ],
-    "bytes": 75084,
-    "sha256": "1e5a95b1589a06c91e73f4efc32809dfd79110034b3e1ef0025f97ce288d4ecc",
+    "bytes": 45484,
+    "sha256": "3901f590cb3d07ffa40fc9378b8d4bc132917cb6dc620f08b2543d4e64e64832",
     "material": "PETG",
     "resin": false,
     "face": "Alt yüz",
@@ -133,20 +133,20 @@
     "cad": "ara-kat.scad",
     "qty": 1,
     "step": 5,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       141.95,
       125.95,
       3
     ],
-    "bytes": 89484,
-    "sha256": "1a82186fa0be3d6d12348f7034725cac0d8050682a0eba9c3dcee0fb62d7bd3a",
+    "bytes": 54084,
+    "sha256": "c18bc0dc288a5ac6aeea2875ff6a270db1dccdd06aa52ea9730e54722115868c",
     "material": "PETG",
     "resin": false,
     "face": "Alt yüz",
     "infill": 25,
     "walls": 3,
-    "support": "Yok",
+    "support": "Tabladan",
     "physicalTest": false
   },
   {
@@ -158,20 +158,20 @@
     "cad": "ara-kat.scad",
     "qty": 1,
     "step": 5,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       141.95,
       141.95,
       3
     ],
-    "bytes": 89284,
-    "sha256": "d4caa6a7b90afe3395e1c88e9c6398125495d5866e031bd97271a7d83a2e70e7",
+    "bytes": 53884,
+    "sha256": "26b8f14f88859af4d156ad9539d2c2f97226810790c42393f5b3ed12e9459fa5",
     "material": "PETG",
     "resin": false,
     "face": "Alt yüz",
     "infill": 25,
     "walls": 3,
-    "support": "Yok",
+    "support": "Tabladan",
     "physicalTest": false
   },
   {
@@ -183,20 +183,20 @@
     "cad": "ara-kat.scad",
     "qty": 1,
     "step": 5,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       125.95,
       141.95,
       3
     ],
-    "bytes": 79884,
-    "sha256": "80efe2247472d810ba8182805021611de11ecc6bec10c6d99072bb13ac9ab1f0",
+    "bytes": 48484,
+    "sha256": "8842ee22a67d5f834d8e1afe05bc379ce4703dd08a366f00ffa5542b9c092482",
     "material": "PETG",
     "resin": false,
     "face": "Alt yüz",
     "infill": 25,
     "walls": 3,
-    "support": "Yok",
+    "support": "Tabladan",
     "physicalTest": false
   },
   {
@@ -208,7 +208,7 @@
     "cad": "kabuk.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       139.95,
       139.95,
@@ -233,7 +233,7 @@
     "cad": "kabuk.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       139.95,
       139.95,
@@ -258,7 +258,7 @@
     "cad": "kabuk.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       139.95,
       139.95,
@@ -283,7 +283,7 @@
     "cad": "kabuk.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       139.95,
       139.95,
@@ -308,7 +308,7 @@
     "cad": "kabuk.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       83,
       16,
@@ -333,7 +333,7 @@
     "cad": "kabuk.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       16,
       83,
@@ -358,7 +358,7 @@
     "cad": "kabuk.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       83,
       16,
@@ -383,7 +383,7 @@
     "cad": "kabuk.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       16,
       83,
@@ -408,7 +408,7 @@
     "cad": "bacak.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       31.9,
       20.11,
@@ -433,7 +433,7 @@
     "cad": "bacak.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       31.9,
       20.11,
@@ -458,7 +458,7 @@
     "cad": "bacak.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       31.58,
       19.67,
@@ -483,7 +483,7 @@
     "cad": "bacak.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       31.58,
       19.67,
@@ -508,7 +508,7 @@
     "cad": "bacak.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       31.58,
       19.67,
@@ -533,7 +533,7 @@
     "cad": "bacak.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       31.58,
       19.67,
@@ -558,7 +558,7 @@
     "cad": "bacak.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       31.58,
       19.67,
@@ -583,7 +583,7 @@
     "cad": "bacak.scad",
     "qty": 1,
     "step": 6,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       31.58,
       19.67,
@@ -608,20 +608,20 @@
     "cad": "tampon.scad",
     "qty": 1,
     "step": 4,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       97.14,
       130.25,
       30
     ],
-    "bytes": 42684,
-    "sha256": "cd4d86507d26199388caf5c896bd6f18920e5b93c32daed94fc64c7d1b4cac10",
+    "bytes": 30484,
+    "sha256": "2e710ee22ad67c5935c555587dcc88c3cf993d056aa592a8639d7ff142967820",
     "material": "PETG",
     "resin": false,
-    "face": "Kılavuz dilleri",
+    "face": "Üst kenar",
     "infill": 40,
     "walls": 4,
-    "support": "Yok",
+    "support": "Tabladan",
     "physicalTest": false
   },
   {
@@ -633,20 +633,20 @@
     "cad": "tampon.scad",
     "qty": 1,
     "step": 4,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       97.14,
       142.18,
       30
     ],
-    "bytes": 45684,
-    "sha256": "e37f7605162e44b05e2db38bed97b1459a88cadf8aea6305922149cabf83f510",
+    "bytes": 32684,
+    "sha256": "307e473b5f5ecac0fbb83b2858d1c8860ee572a3df1232981c7d6ee1fbfb5a85",
     "material": "PETG",
     "resin": false,
-    "face": "Kılavuz dilleri",
+    "face": "Üst kenar",
     "infill": 40,
     "walls": 4,
-    "support": "Yok",
+    "support": "Tabladan",
     "physicalTest": false
   },
   {
@@ -658,7 +658,7 @@
     "cad": "hazne.scad",
     "qty": 1,
     "step": 3,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       95,
       116,
@@ -683,7 +683,7 @@
     "cad": "hazne.scad",
     "qty": 1,
     "step": 3,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       79,
       100,
@@ -708,7 +708,7 @@
     "cad": "hazne.scad",
     "qty": 1,
     "step": 3,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       126,
       89,
@@ -733,7 +733,7 @@
     "cad": "motor-yatagi.scad",
     "qty": 1,
     "step": 2,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       22,
       24,
@@ -758,7 +758,7 @@
     "cad": "motor-yatagi.scad",
     "qty": 1,
     "step": 2,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       22,
       24,
@@ -783,7 +783,7 @@
     "cad": "motor-yatagi.scad",
     "qty": 1,
     "step": 2,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       22,
       22,
@@ -808,7 +808,7 @@
     "cad": "motor-yatagi.scad",
     "qty": 1,
     "step": 2,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       22,
       5,
@@ -833,7 +833,7 @@
     "cad": "motor-yatagi.scad",
     "qty": 1,
     "step": 2,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       22,
       5,
@@ -858,7 +858,7 @@
     "cad": "tutucu.scad",
     "qty": 1,
     "step": 5,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       16.54,
       17.28,
@@ -883,7 +883,7 @@
     "cad": "tutucu.scad",
     "qty": 1,
     "step": 5,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       9,
       15,
@@ -908,7 +908,7 @@
     "cad": "tutucu.scad",
     "qty": 1,
     "step": 5,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       16.54,
       17.28,
@@ -933,7 +933,7 @@
     "cad": "tutucu.scad",
     "qty": 1,
     "step": 2,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       19.66,
       18.03,
@@ -958,7 +958,7 @@
     "cad": "tutucu.scad",
     "qty": 1,
     "step": 2,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       19.66,
       18.03,
@@ -983,7 +983,7 @@
     "cad": "firca-ara-parca.scad",
     "qty": 1,
     "step": 2,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "mm": [
       5,
       5,

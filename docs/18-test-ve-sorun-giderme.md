@@ -38,7 +38,7 @@ Bu kararlar B kararlarını değiştirmez. Pinler, voltajlar ve mimari aynıdır
 | Basamak taklidi mat siyah kartondur. Yükseltilmiş levha kullanılmaz. | TCRT5000 (kızılötesi yansıma sensörü) siyah mat yüzeyden ışık almaz ve uçurum okur. Robot gerçekten düşmez. | `docs/18` |
 | Test parkuru benzetime yeni oda olarak eklendi: `parkur`. | Parkurdaki gerçek deneme öncesinde aynı yerleşimi bilgisayarda denersin. | `firmware/robot/sim/sim.cpp` |
 | Kalibrasyon sırası: motor yönü → enkoder → tekerlek çapı → düz gitme → mesafe → uçurum → pil → fan ve fırça. | Her ayar bir öncekine dayanır. Örnek: düz gitme ayarı doğru enkoder sayısı ister. | `docs/18` |
-| Gerçek merdiven testi bu aşamada yapılmaz. | Gerçek düşme robotu kırar. AŞAMA 15 benzetimi ve AŞAMA 10 masa kenarı testi gerçek kenarı denedi. | `docs/18` |
+| Gerçek merdiven testi bu aşamada yapılmaz. | Gerçek düşme robotu kırar. Açık kenar tehlikelidir. Yalnızca zemindeki siyah şeridi kullan. | `docs/18` |
 
 ## Dosyalar
 
@@ -154,11 +154,11 @@ Parkur gerçek bir odanın küçük örneğidir: duvar, kutu, ince sandalye aya�
 ODA=parkur TOHUM=1 ./sim
 ```
 
-Bu proje benzetiminde parkur odası 25 denemenin 25'inde düşmeden bitti (aşağıda kabul ölçütü).
+Genişletilmiş benzetimde 100 parkur denemesinin 6’sında tekerlek şeridin sınırını geçti. Gerçek denemeyi yalnızca düz zeminde, siyah şeritle yap.
 
 ## Adım 18.3 · Parkur testini yap
 
-> UYARI · Robot kendi başına sürer. Parkurun yanından ayrılma. Bir sorun olursa BOOT düğmesine bas veya robotu kaldır. Robotu kaldırınca uçurum sensörleri zemini görmez ve robot durur.
+> UYARI · Robot kendi başına sürer. Parkurun yanından ayrılma. Bir sorun olursa BOOT düğmesiyle durdur ve anahtarı kapat. Hareketli parçalar durmadan robotu kaldırma.
 
 GEREKENLER
 
@@ -268,7 +268,7 @@ Kabul ölçütü (PLAN.md AŞAMA 18):
 
 - [x] Sorun tablosunda en az 20 satır var: 28 satır. Her satır belirti, olası neden, kontrol ve çözüm içerir.
 - [x] Test parkuru tanımlı: kutu engeller, sandalye ayağı, yere serilen basamak taklidi.
-- [x] Benzetim: `parkur` odası 15 dakikalık 25 denemede 0 düşme, 7 güvenli durma, ortalama kapsama %53. Bütün odalar: 125 deneme, 4 düşme (%3,2). Benzetim ölçütü en çok %5: GEÇTİ.
+- [x] Benzetimde 100 parkur denemesinde 6 sınır geçişi ve 28 güvenli durma görüldü. Ortalama kapsama %53,7. [Beş ortamın sonuçları](15-ana-yazilim.md)
 - [x] Ana program ve bütün test programları derlenir (`pio run`).
 - [ ] Kalibrasyon kayıt tablosu dolu. Bunu sen ölçersin (18.1).
 - [ ] Parkurda üç 15 dakikalık testte 0 siyah şerit geçişi. Bunu sen ölçersin (18.3).

@@ -24,6 +24,12 @@ module ceyrek_kes(i, L, z0, t, h_ust = 200) {
   else intersection() {
     children();
     union() {
+      // Z boşluğu yalnızca iki ayrı parçanın bindirmesinde kalmalı.
+      // Aynı çeyreğin alt ve üst izdüşümü kesiştiği yerde levha kesintisizdir.
+      intersection() {
+        ceyrek_bolge(i, 0, z0 - 1, t + 2);
+        ceyrek_bolge(i, L, z0 - 1, t + 2);
+      }
       ceyrek_bolge(i, 0, z0 - 1, t / 2 + 1 - BOSLUK / 2);
       ceyrek_bolge(i, L, z0 + t / 2 + BOSLUK / 2, h_ust);
     }

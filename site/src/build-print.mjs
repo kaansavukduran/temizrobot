@@ -51,7 +51,7 @@ const body = `<section class="intro"><div><h1>Baskı dosyaları</h1>
 <div class="actions"><a class="btn" href="paketler/tum.zip" download>Tüm seti indir ↓ ZIP</a><a href="rehber.html">İlk baskım</a></div></div>
 <aside><b>Yazıcın yok mu?</b><p>Parçaları bir atölyeye gönder veya iki plakayı kendin kes.</p><a href="rehber.html#hizmet">Sipariş ve kesim rehberi</a> · <a download href="../hardware/templates/sablonlar.pdf">A4 PDF</a></aside></section>
 <details id="paketler"><summary>Grup paketleri ve düzenlenebilir CAD dosyaları</summary><div class="packs">${packLinks}</div></details>
-<p class="note">Dijital olarak denetlendi. Fiziksel baskı doğrulanmadı. Ayarlar filament için öneridir. <a href="rehber.html#recine">Reçine uyarıları</a> · <a href="LISANS.txt">Kişisel ve eğitim amaçlı kullanım</a></p>
+<p class="note"><a href="rehber.html#surum">v${version}</a> · Dijital olarak denetlendi. Fiziksel baskı doğrulanmadı. Ayarlar filament için öneridir. <a href="rehber.html#recine">Reçine uyarıları</a> · <a href="LISANS.txt">Kişisel ve eğitim amaçlı kullanım</a></p>
 <div class="search" hidden><label>Parça bul<input type="search" placeholder="Örn. G3, tampon, PETG"></label>
 <label>Üretim yöntemi<select><option value="">Filament · tümü</option><option value="resin">Reçine adayları</option></select></label><output aria-live="polite"></output></div>
 <nav class="jump" aria-label="Parça grupları">${groups.map((g, i) => `<a href="#G${i + 1}">G${i + 1} ${g}</a>`).join("")}</nav>
@@ -82,6 +82,8 @@ writeFileSync(
 [40 parçayı indir](../baski/) · [Filament ve reçine rehberi](../baski/rehber.html)
 
 Filament için başlangıç önerisi 0,4 mm meme ve 0,2 mm katmandır. Her dosyadan bir adet bas. Ölçek %100 olsun. Baskı süresi ve malzeme miktarını kendi dilimleyicinde kontrol et. Fiziksel baskı doğrulanmadı.
+
+v2.0.1 öncesinde indirdiysen taban, ara kat ve tampon dosyalarını yenile. Eski sürümde iki yarı arasında boşluk vardı. Tamponun üst kenarı tablaya gelsin. Kılavuz dillerinin ve plaka çıkıntılarının altında destek olduğunu katman önizlemesinde kontrol et.
 
 <!-- node site/src/build-print.mjs -->
 | Dosya | Öneri | Tabladaki yüz | Destek | Ölçü |

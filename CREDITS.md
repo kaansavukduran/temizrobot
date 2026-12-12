@@ -13,7 +13,7 @@ Fontlar woff2 dosyası olarak sitede barındırılır. Dış font sunucusuna ist
 
 Sitedeki görünür atıf: `index.html` alt bandı.
 
-## Üretim dosyaları ve görseller · v2.0.0
+## Üretim dosyaları ve görseller · v2.0.1
 
 - [Model kullanım koşulları](baski/LISANS.txt) özgün OpenSCAD, STL ve kesim şablonları içindir.
 - `site/robot.webp` projenin Three.js robot modelinden saydam zeminde oluşturuldu.

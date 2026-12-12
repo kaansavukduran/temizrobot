@@ -1,4 +1,4 @@
-Örümcek Temizlik Robotu • Model kullanım koşulları • v2.0.0
+Örümcek Temizlik Robotu • Model kullanım koşulları • v2.0.1
 
 Projenin özgün STL, OpenSCAD ve kesim şablonlarını kişisel ve eğitim
 amaçlı indirebilir, değiştirebilir ve basabilirsiniz. Okulda ders için

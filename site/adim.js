@@ -230,7 +230,11 @@
     packs.append($(".packs"), $(".intro aside"));
     const note = $(".note");
     packs.append($('a[href="LISANS.txt"]', note));
-    note.innerHTML = 'Baskı denenmedi. <a href="rehber.html#recine">Reçine uyarıları</a>';
+    note.replaceChildren(
+      $('a[href="rehber.html#surum"]', note),
+      " · Baskı denenmedi. ",
+      $('a[href="rehber.html#recine"]', note),
+    );
     const search = $(".search"),
       input = $("input", search),
       method = $("select", search);
