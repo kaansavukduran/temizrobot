@@ -144,7 +144,9 @@ function instructions(section) {
       .replace('Figürde "Güç kartı" görünümünü aç. ', "");
     for (const message of warning ? text.split(" · ") : [text]) {
       if (!message || message === "GÜVENLİK UYARISI") continue;
-      list.push([warning ? "Güvenlik" : action ? "Uygula" : cue, message]);
+      // Küçük yatay ekranlarda uzun uyarıları yalnızca tam cümleler arasından böl.
+      const sentences = message.length > 180 ? message.split(/(?<=\.) (?=[A-ZÇĞİÖŞÜ])/) : [message];
+      for (const sentence of sentences) list.push([warning ? "Güvenlik" : action ? "Uygula" : cue, sentence]);
     }
   }
   return list;

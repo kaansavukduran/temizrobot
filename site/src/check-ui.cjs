@@ -141,14 +141,21 @@ async function test() {
       [320, 568],
     ]) {
       await page.setViewportSize({ width, height });
+      await page.evaluate(() => document.fonts.ready);
       const overflow = await page.evaluate(() => {
         const bad = [];
+        // Bu döngü yalnızca yerleşimi ölçer. Binlerce yapay tıklamayla Chrome'un
+        // gezinme sınırını doldurma. Gerçek URL geçişleri ayrıca sınanır.
+        const save = history.replaceState;
+        history.replaceState = () => {};
+        let screen;
         const select = document.querySelector(".pager select");
         const next = document.querySelector(".pager .next"),
           how = document.querySelector(".how");
         function measure() {
           const root = document.documentElement;
-          if (root.scrollHeight > innerHeight || root.scrollWidth > innerWidth) bad.push(location.hash);
+          if (root.scrollHeight > innerHeight || root.scrollWidth > innerWidth)
+            bad.push([screen, root.scrollWidth - innerWidth, root.scrollHeight - innerHeight]);
         }
         function choose(i) {
           select.selectedIndex = i;
@@ -157,22 +164,25 @@ async function test() {
         for (const [i, rows] of window.lessons.entries()) {
           choose(i);
           for (const [j, row] of rows.entries()) {
+            screen = i + "." + (j + 1);
             if (j) next.click();
             if (document.querySelector(".lesson h2").textContent !== row.title) throw Error(row.title);
             measure();
             if (!row.actions.length) continue;
             how.click();
-            for (const [, text] of row.actions) {
+            for (const [k, [, text]] of row.actions.entries()) {
+              screen = i + "." + (j + 1) + " işlem " + (k + 1);
               if (document.querySelector(".lesson p").textContent !== text) throw Error(location.hash);
               measure();
               next.click();
             }
           }
         }
+        history.replaceState = save;
         choose(0);
         return bad;
       });
-      assert.deepEqual(overflow, [], width + "×" + height);
+      assert.deepEqual(overflow, [], width + "×" + height + " " + JSON.stringify(overflow.slice(0, 4)));
     }
     const tours = await page.evaluate(() =>
       window.lessons.map((group) => group.map(({ file, id }) => ({ file, id }))),
@@ -359,4 +369,16 @@ async function test() {
     await browser.close();
   }
 }
-test().finally(() => server.close());
+test()
+  .catch((error) => {
+    if (process.env.GITHUB_ACTIONS) {
+      const summary = error.stack
+        .slice(0, 800)
+        .replaceAll("%", "%25")
+        .replaceAll("\n", "%0A")
+        .replaceAll("\r", "%0D");
+      console.error("::error file=site/src/check-ui.cjs::" + summary);
+    }
+    throw error;
+  })
+  .finally(() => server.close());
