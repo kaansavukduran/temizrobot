@@ -136,38 +136,44 @@ async function test() {
     await page.click(".pager .back");
     await page.click(".pager .back");
     assert(await page.isVisible("#a0 input"));
-    const overflow = await page.evaluate(() => {
-      const bad = [];
-      const select = document.querySelector(".pager select");
-      const next = document.querySelector(".pager .next"),
-        how = document.querySelector(".how");
-      function measure() {
-        const root = document.documentElement;
-        if (root.scrollHeight > innerHeight || root.scrollWidth > innerWidth) bad.push(location.hash);
-      }
-      function choose(i) {
-        select.selectedIndex = i;
-        select.dispatchEvent(new Event("change"));
-      }
-      for (const [i, rows] of window.lessons.entries()) {
-        choose(i);
-        for (const [j, row] of rows.entries()) {
-          if (j) next.click();
-          if (document.querySelector(".lesson h2").textContent !== row.title) throw Error(row.title);
-          measure();
-          if (!row.actions.length) continue;
-          how.click();
-          for (const [, text] of row.actions) {
-            if (document.querySelector(".lesson p").textContent !== text) throw Error(location.hash);
+    for (const [width, height] of [
+      [568, 320],
+      [320, 568],
+    ]) {
+      await page.setViewportSize({ width, height });
+      const overflow = await page.evaluate(() => {
+        const bad = [];
+        const select = document.querySelector(".pager select");
+        const next = document.querySelector(".pager .next"),
+          how = document.querySelector(".how");
+        function measure() {
+          const root = document.documentElement;
+          if (root.scrollHeight > innerHeight || root.scrollWidth > innerWidth) bad.push(location.hash);
+        }
+        function choose(i) {
+          select.selectedIndex = i;
+          select.dispatchEvent(new Event("change"));
+        }
+        for (const [i, rows] of window.lessons.entries()) {
+          choose(i);
+          for (const [j, row] of rows.entries()) {
+            if (j) next.click();
+            if (document.querySelector(".lesson h2").textContent !== row.title) throw Error(row.title);
             measure();
-            next.click();
+            if (!row.actions.length) continue;
+            how.click();
+            for (const [, text] of row.actions) {
+              if (document.querySelector(".lesson p").textContent !== text) throw Error(location.hash);
+              measure();
+              next.click();
+            }
           }
         }
-      }
-      choose(0);
-      return bad;
-    });
-    assert.deepEqual(overflow, []);
+        choose(0);
+        return bad;
+      });
+      assert.deepEqual(overflow, [], width + "×" + height);
+    }
     const tours = await page.evaluate(() =>
       window.lessons.map((group) => group.map(({ file, id }) => ({ file, id }))),
     );
