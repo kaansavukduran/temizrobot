@@ -45,6 +45,15 @@ async function test() {
     page.on("response", (r) => {
       if (r.status() === 404) errors.push(r.url());
     });
+    // Okuyucu sayfaları ResizeObserver içinde yeniden böler. Eski genişlikte
+    // hesaplanan sayfa listesini ölçmemek için bir çizim döngüsünü tamamla.
+    async function resize(width, height) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      });
+    }
     async function checkWidth() {
       for (const [width, height] of [
         [320, 568],
@@ -54,10 +63,7 @@ async function test() {
         [1280, 720],
         [1440, 820],
       ]) {
-        await page.setViewportSize({ width, height });
-        await page.evaluate(
-          () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
-        );
+        await resize(width, height);
         assert(
           await page.evaluate(
             () =>
@@ -70,8 +76,7 @@ async function test() {
     }
     // Her seçenekten sonra hem belgeyi hem okuma alanını ölç.
     async function checkPages() {
-      await page.setViewportSize({ width: 320, height: 568 });
-      await page.evaluate(() => document.fonts.ready);
+      await resize(320, 568);
       await page.waitForFunction(() => document.querySelector(".pager select")?.options.length > 0);
       const overflow = await page.evaluate(() => {
         const select = document.querySelector(".pager select"),
@@ -145,8 +150,7 @@ async function test() {
       [568, 320],
       [320, 568],
     ]) {
-      await page.setViewportSize({ width, height });
-      await page.evaluate(() => document.fonts.ready);
+      await resize(width, height);
       const overflow = await page.evaluate(() => {
         const bad = [];
         // Bu döngü yalnızca yerleşimi ölçer. Binlerce yapay tıklamayla Chrome'un
