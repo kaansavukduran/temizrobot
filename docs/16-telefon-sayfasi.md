@@ -25,7 +25,7 @@ Sayfanın bölümleri, yukarıdan aşağıya:
 4. Tepki süresi. Komuttan sonra robotun durum değiştirmesine kadar geçen süre, ms.
 5. Pil. Voltaj ve durum (Normal, Düşük, Kesme). Çubuk 9,0–12,6 V aralığını gösterir.
 6. Fan gücü. Temizlikte fanın gücü, %. 0 fanı kapatır.
-7. Sensörler ve teknik bilgiler. Başlığına dokunarak aç. Üç mesafe sensörü, iki uçurum sensörü, iki tampon, motor hızları ve sayaçlar.
+7. Sensörler ve teknik bilgiler. Başlığa dokununca pil ve fan ayarlarının yerini ölçüm tablosu alır. Tekrar dokununca ayarlara dönersin. Durdur düğmesi üstte kalır. Üç mesafe sensörü, iki uçurum sensörü, iki tampon, motor hızları ve sayaçlar.
 
 Komut doğrulanamadıysa ekrandaki eski değerlere güvenme. Robotun hareketini kontrol et. Gerekirse fiziksel anahtarla kapat. Sayfa kendiliğinden komut tekrarlamaz. Başlat ve Durdur için bir saniye hedefi fiziksel deneme gerektirir.
 

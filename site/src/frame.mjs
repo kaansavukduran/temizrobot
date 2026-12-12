@@ -10,7 +10,9 @@ export function frame(title, body, base = "", page = "home") {
 <link rel="stylesheet" href="${base}site/tema.css">
 <link rel="stylesheet" href="${base}site/rehber.css">
 <link rel="stylesheet" href="${base}site/atolye.css">
+<link rel="stylesheet" href="${base}site/adim.css">
 <script defer src="${base}site/atolye.js"></script>
+<script defer src="${base}site/adim.js"></script>
 </head>
 <body><a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="mast wrap"><a class="brand" href="${base}index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path d="M5 13h7l3-6m16 6h-7l-3-6M5 23h7l3 6m16-6h-7l-3 6"/><circle cx="18" cy="18" r="4" fill="currentColor"/></svg>Örümcek</a>

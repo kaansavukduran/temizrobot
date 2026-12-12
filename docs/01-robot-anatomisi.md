@@ -10,7 +10,7 @@ Bu sayfa robotun her parçasını ve görevini anlatır. Bu sayfada lehim ve ele
 | Şekil 1 · 3B robot (döndür, parçala, çalıştır) | [visuals/01-robot-3b.html](../visuals/01-robot-3b.html) (exploded-3d-q: Parça, Malzeme listesi, Montaj sırası sekmeleri) | [PNG](../visuals/png/01-robot-3b.png) |
 | Şekil 2 · Güç ve sinyal akışı | [visuals/01-blok-sema.html](../visuals/01-blok-sema.html) ([koyu tema](../visuals/01-blok-sema-koyu.html)) | [PNG](../visuals/png/01-blok-sema.png) |
 
-GitHub, HTML dosyasını sayfa olarak göstermez. Etkileşimli figürü görmek için dosyayı bilgisayarına indir ve tarayıcıda aç. AŞAMA 19'dan sonra figürler GitHub Pages sitesinde doğrudan açılır.
+[3B robotu aç](https://kaansavukduran.github.io/temizrobot/visuals/01-robot-3b.html). Parmağınla modeli döndür. Bir parçaya dokun veya **Parça seç** listesini kullan. **Montaj sırası** ile parçaları sırayla gör. **Ayrıntılar** içinde malzeme listesi ve bağlantı bilgileri yer alır.
 
 ![Şekil 1: Robotun patlatılmış izometrik çizimi](../visuals/png/01-robot-anatomisi.png)
 

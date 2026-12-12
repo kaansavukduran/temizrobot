@@ -45,33 +45,96 @@ async function test() {
       if (r.status() === 404) errors.push(r.url());
     });
     async function checkWidth() {
-      for (const width of [320, 375, 430, 768, 1280, 1440]) {
-        await page.setViewportSize({ width, height: 820 });
+      for (const [width, height] of [
+        [320, 568],
+        [375, 667],
+        [430, 932],
+        [768, 1024],
+        [1280, 720],
+        [1440, 820],
+      ]) {
+        await page.setViewportSize({ width, height });
+        await page.evaluate(
+          () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
+        );
         assert(
-          await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          await page.evaluate(
+            () =>
+              document.documentElement.scrollWidth <= innerWidth &&
+              document.documentElement.scrollHeight <= innerHeight,
+          ),
           page.url() + " " + width,
         );
       }
     }
+    // Her seçenekten sonra hem belgeyi hem okuma alanını ölç.
+    async function checkPages() {
+      await page.setViewportSize({ width: 320, height: 568 });
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForFunction(() => document.querySelector(".pager select")?.options.length > 0);
+      const overflow = await page.evaluate(() => {
+        const select = document.querySelector(".pager select"),
+          root = document.documentElement;
+        const leaf = document.querySelector(".leaf"),
+          bad = [];
+        const old = select.selectedIndex;
+        function choose(i) {
+          select.selectedIndex = i;
+          select.dispatchEvent(new Event("change"));
+        }
+        for (let i = 0; i < select.options.length; i++) {
+          choose(i);
+          if (
+            root.scrollWidth > innerWidth ||
+            root.scrollHeight > innerHeight ||
+            (leaf && leaf.scrollHeight > leaf.clientHeight + 1)
+          )
+            bad.push(i + 1);
+        }
+        choose(old);
+        return bad;
+      });
+      assert.deepEqual(overflow, [], page.url());
+    }
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
     await checkWidth();
+    await checkPages();
     assert.equal(await page.locator(".stage").count(), 20);
     await page.check("#a0 input");
     await page.click("#tema");
     await page.reload();
     assert(await page.isChecked("#a0 input"));
     assert.equal(await page.getAttribute("html", "data-theme"), "light");
+    await page.click(".pager .next");
+    assert(await page.isVisible("#a1 input"));
+    await page.click(".pager .back");
+    assert(await page.isVisible("#a0 input"));
+    await page.getByRole("button", { name: "Ara", exact: true }).click();
     await page.fill("input[type=search]", "fırça");
     assert((await page.locator(".results li:visible").count()) > 0);
+    await page.getByRole("button", { name: "Kapat", exact: true }).click();
+    await page.getByRole("button", { name: "Menü", exact: true }).click();
+    await page.click(".mode");
+    assert.equal(await page.locator(".stage:visible").count(), 20);
     await page.goto(url + "baski/rehber.html");
     await checkWidth();
+    await checkPages();
+    await page.goto(url + "baski/rehber.html#recine");
+    await page.waitForSelector("#recine");
+    await page.click(".pager .next");
+    assert(await page.isVisible(".pager .back:enabled"));
     await page.goto(url + "baski/");
     await checkWidth();
+    await checkPages();
     assert.equal(await page.locator("[data-part]").count(), 40);
-    await page.selectOption("select", "resin");
-    assert.equal(await page.locator("[data-part]:visible").count(), 8);
-    await page.selectOption("select", "");
+    await page.selectOption(".search select", "resin");
+    assert.equal(await page.locator(".pager option").count(), 8);
+    for (let i = 0; i < 8; i++) {
+      await page.selectOption(".pager select", String(i));
+      assert.equal(await page.locator("[data-part][data-resin]:visible").count(), 1);
+    }
+    await page.selectOption(".search select", "");
     for (const p of require("../../baski/katalog.json")) {
       const href = await page.getAttribute("#" + p.id + " [download]", "href");
       const body = await (await page.request.get(new URL(href, page.url()).href)).body();
@@ -89,10 +152,23 @@ async function test() {
     assert.equal(await page.locator("dialog[open]").count(), 0);
     // Modeldeki her seçimin gerçekten doğru indirmelere bağlandığını dene.
     page.setDefaultTimeout(120000);
-    await page.setViewportSize({ width: 680, height: 620 });
+    await page.setViewportSize({ width: 320, height: 568 });
     await page.goto(url + "visuals/13-govde-3b.html#G1-1");
     await page.waitForSelector("#balon a[download]");
     assert.equal(await page.getAttribute("#balon a[download]", "href"), "../hardware/stl/taban-1.stl");
+    assert(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollHeight <= innerHeight &&
+          document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    assert.equal(await page.inputValue("#pickPart"), "G1-1");
+    await page.click("#balon .kapat");
+    await page.click("#btnMontaj");
+    await page.click('#balon [data-k="s1"]');
+    await page.waitForFunction(() => window.__exploded.S.step === 1);
+    await page.click("#balon .kapat");
     const files = await page.evaluate(async () => {
       const engine = window.__exploded,
         selected = {};
@@ -148,6 +224,9 @@ async function test() {
     await page.goto(url + "firmware/robot/lib/webui/page.html");
     await page.waitForSelector("#go:enabled");
     await checkWidth();
+    await page.click("details summary");
+    await checkWidth();
+    await page.click("details summary");
     await page.setViewportSize({ width: 390, height: 844 });
     await page.click("#go");
     await page.waitForSelector("#go.stop");

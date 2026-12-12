@@ -162,6 +162,28 @@ const chapters = [
   [17, 19, "Test et ve kullan"],
 ];
 process.chdir(ROOT);
+const hints = [
+  "Önce çalışma alanını hazırla ve rehberin nasıl kullanıldığını öğren.",
+  "Robotu 3B modelde aç. Motorları, sensörleri ve hava yolunu bul.",
+  "Alışverişten önce parça kodlarını ve gerekli aletleri kontrol et.",
+  "Pil, lehim ve dönen parçalar için güvenlik kurallarını oku.",
+  "Deneme kartında lehim yap ve bağlantılarını kontrol et.",
+  "Ölçü aletini tanı ve ilk deneme programını karta yükle.",
+  "Güç bağlantılarını kur ve çıkış gerilimini ölç.",
+  "Sağ ve sol motorların dönüş yönlerini kontrol et.",
+  "Tekerleklerin dönüşünü say ve düz gidişi ayarla.",
+  "Ön ve yan sensörlerin ölçtüğü uzaklıkları karşılaştır.",
+  "Kenar algılamayı ve tampon anahtarlarını ayrı ayrı dene.",
+  "Pil gerilimini ölç ve yazılımın gösterdiği değerle karşılaştır.",
+  "Emiş fanını ve yan fırçayı sırayla dene.",
+  "Baskı dosyalarını indir, parçaları hazırla ve gövdeyi kur.",
+  "Modülleri ana karta bağla ve bağlantıları denetle.",
+  "Robotun temizleme programını karta yükle.",
+  "Telefonu robota bağla ve kumandayı dene.",
+  "Kabuğu ve sekiz süs bacağını tak.",
+  "Sensörleri ayarla ve robotu test parkurunda dene.",
+  "Temizlik sonrası bakımı ve son kontrolleri öğren.",
+];
 const card = (s) => {
   const fig = s.figs
     .map(
@@ -169,7 +191,7 @@ const card = (s) => {
         `<a class="figure" href="${koyu(f.html)}" data-acik="${f.html}" data-koyu="${koyu(f.html)}"><img src="${f.png}" loading="lazy" alt=""><span>${esc(f.cap)}</span></a>`,
     )
     .join("");
-  return `<li id="a${s.n}" data-key="${s.t} ${s.n} ${s.figs.map((f) => f.cap).join(" ")}">
+  return `<li id="a${s.n}" data-hint="${hints[s.n]}" data-key="${s.t} ${s.n} ${s.figs.map((f) => f.cap).join(" ")}">
 <div class="stage"><span class="num">${String(s.n).padStart(2, "0")}</span><a href="docs/${s.doc}.html">${s.t}</a>
 <label hidden><input type="checkbox" data-done="${s.n}" aria-label="${s.t} tamamlandı">Tamam</label></div>
 ${fig ? `<div class="figs">${fig}</div>` : ""}</li>`;

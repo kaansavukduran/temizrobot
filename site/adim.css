@@ -1,0 +1,673 @@
+/* Tek ekranlık teknik kılavuz. Uzun içerik ve yakınlaştırma için doğal taşmayı koru. */
+.manual {
+  --color-bg: #171715;
+  --color-text: #f2eedf;
+  --color-surface: #22221f;
+  --color-muted: #b8b6a9;
+  --color-line: #43433e;
+  --color-accent: #89e3de;
+  --color-accent-text: #142020;
+  --space: clamp(10px, 2.2dvh, 24px);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+  height: 100dvh;
+  line-height: 1.4;
+}
+[data-theme="light"] .manual {
+  --color-bg: #f3efe4;
+  --color-text: #21221f;
+  --color-surface: #faf8f1;
+  --color-muted: #54584f;
+  --color-line: #c5c1b4;
+  --color-accent: #006862;
+  --color-accent-text: white;
+}
+.manual .wrap {
+  width: min(1080px, 92%);
+  margin: 0 auto;
+}
+.manual .mast {
+  gap: 8px;
+  padding: clamp(4px, 1.5dvh, 16px) 0;
+  flex-wrap: nowrap;
+}
+.manual .brand {
+  font-size: 20px;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.manual .brand svg {
+  width: 29px;
+}
+.manual button,
+.manual select,
+.manual .btn,
+.manual .outline,
+.primary {
+  border-radius: 5px;
+  padding: 8px 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.manual button {
+  background: transparent;
+  border-color: var(--color-line);
+}
+.manual button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.manual .tema {
+  width: 44px;
+  padding: 0;
+  font: 24px/1 system-ui;
+}
+.manual a:hover,
+.manual button:enabled:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+.manual .primary,
+.manual .pager .next,
+.manual .outline {
+  display: grid;
+  align-items: center;
+  text-align: center;
+  min-height: 46px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+.manual .primary:hover,
+.manual .pager .next:enabled:hover,
+.manual .outline:hover,
+.manual .btn:hover {
+  color: var(--color-accent-text);
+  background: var(--color-accent);
+}
+.manual main {
+  display: grid;
+  gap: var(--space);
+  padding-top: var(--space);
+  padding-bottom: max(8px, env(safe-area-inset-bottom), var(--space));
+  grid-template-columns: minmax(0, 1fr);
+}
+.heading,
+.topic,
+.extras,
+.findNav,
+.legend,
+.run {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.heading h1 {
+  font-size: clamp(21px, 4vw, 36px);
+  letter-spacing: -0.035em;
+}
+.heading a,
+.extras a,
+.topic a {
+  font-size: 15px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.pager {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.36fr 1fr;
+  gap: 8px;
+  padding-top: var(--space);
+  border-top: 1px solid var(--color-muted);
+  font-size: 16px;
+}
+.pager button {
+  min-height: 46px;
+}
+.pager label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  font: 14px var(--font-mono);
+}
+.pager label:hover,
+.pager label:focus-within {
+  outline: 2px solid var(--color-accent);
+}
+.pager select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 16px;
+}
+.sheet {
+  width: min(92%, 470px);
+  max-height: 96dvh;
+  line-height: 1.3;
+  border-radius: 6px;
+  padding: 16px;
+}
+.sheet h2 {
+  font-size: 20px;
+}
+.sheet form {
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.sheet nav,
+.sheet .quick,
+.sheet footer,
+.sheet .packs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+  padding: 0;
+  margin: 0;
+  font-size: 15px;
+}
+.sheet a,
+.sheet .mode {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+}
+.sheet footer {
+  font-size: 13px;
+}
+.sheet [aria-current],
+.sheet .mode {
+  color: var(--color-accent);
+}
+.sheet input {
+  width: 100%;
+  font-size: 16px;
+}
+.sheet .results {
+  margin: 8px 0;
+}
+.sheet .results li {
+  padding: 4px 0;
+  font-size: 15px;
+}
+.sheet aside {
+  border-top: 1px solid var(--color-line);
+  padding-top: 10px;
+}
+.sheet aside p {
+  font-size: 15px;
+}
+.sheet aside a {
+  display: inline-flex;
+}
+.workshop {
+  grid-template-rows: auto 1fr auto auto;
+}
+.workshop .chapter,
+.workshop .chapter li,
+.workshop .chapter li:target,
+.workshop .guide {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  display: block;
+}
+.workshop .guide :is(nav, h3, .figs, .stage a, .num),
+.workshop #progress a {
+  display: none;
+}
+.workshop .stage label {
+  width: auto;
+  font-size: 15px;
+  gap: 5px;
+}
+.drawing {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  min-height: 98px;
+}
+.view {
+  position: relative;
+  background: radial-gradient(var(--color-line) 1px, transparent 1px) center/19px 19px;
+}
+.plate,
+.plate img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.legend {
+  justify-content: center;
+  border-top: 1px solid var(--color-line);
+  font-size: 15px;
+}
+.legend a {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  font-weight: 600;
+  padding-inline: 16px;
+}
+.legend button {
+  border: none;
+  min-width: 48px;
+  font-size: 20px;
+}
+.lesson {
+  align-self: center;
+  display: grid;
+  gap: 12px;
+}
+.lesson h2 {
+  font-size: clamp(25px, 4vw, 40px);
+  letter-spacing: -0.03em;
+}
+.lesson p {
+  color: var(--color-muted);
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+.lesson .primary {
+  flex: 1;
+}
+#progress {
+  display: flex;
+}
+.workshop #progress {
+  padding: 0;
+  margin: 0;
+  background: none;
+  flex-wrap: nowrap;
+  font: 13px var(--font-mono);
+  gap: 12px;
+  color: var(--color-muted);
+}
+.workshop progress {
+  flex: 1;
+  min-width: 20px;
+  height: 7px;
+}
+.manual .catalog,
+.manual .reader {
+  max-width: 760px;
+}
+.catalog {
+  grid-template-rows: auto auto 1fr auto auto auto;
+}
+.catalog .btn {
+  font-size: 15px;
+}
+.catalog .search {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.catalog .search label {
+  min-width: 0;
+}
+.catalog .search :is(input, select) {
+  width: 100%;
+  padding-inline: 8px;
+}
+.catalog output {
+  grid-column: 1/-1;
+}
+.catalog output:empty {
+  display: none;
+}
+.catalog .family {
+  margin: 0;
+}
+.pieceList {
+  display: grid;
+  align-content: center;
+}
+.catalog .family h2 {
+  font: 14px var(--font-mono);
+  color: var(--color-muted);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-line);
+}
+.catalog .family li,
+.catalog .family li:target {
+  grid-template-columns: 1fr;
+  gap: var(--space);
+  padding: var(--space) 0 0;
+  box-shadow: none;
+  border: 0;
+  background: none;
+  font-size: 16px;
+}
+.catalog h3 {
+  font-size: clamp(21px, 3vw, 30px);
+}
+.catalog .downloads > * {
+  flex: 1;
+}
+.catalog .note {
+  margin: 0;
+  padding: 10px;
+  font-size: 14px;
+}
+.catalog .extras {
+  justify-content: space-around;
+  font-size: 15px;
+}
+.manual #preview {
+  padding: 12px;
+  max-height: 97dvh;
+}
+.manual #viewport canvas {
+  height: min(44dvh, 440px);
+}
+.manual #preview form {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.manual #preview h2 {
+  font-size: 18px;
+}
+.manual #preview .actions {
+  gap: 8px;
+  font-size: 15px;
+}
+.manual #info {
+  font-size: 14px;
+}
+.manual .reader {
+  grid-template-rows: auto minmax(8rem, 1fr) auto;
+}
+.topic select {
+  width: 65%;
+  font-size: 16px;
+}
+.reader .leaf {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  line-height: 1.5;
+}
+.leaf > * {
+  flex: none;
+  max-width: none;
+  margin: 0 !important;
+}
+.leaf h1 {
+  font-size: clamp(24px, 4vw, 36px);
+  padding-bottom: 10px;
+}
+.leaf h2 {
+  font-size: clamp(22px, 3vw, 30px);
+}
+.leaf :is(ul, ol) {
+  padding-left: 1.5em;
+}
+.leaf li {
+  margin: 0;
+}
+.leaf li::marker {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.leaf img {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: var(--picture);
+}
+.leaf pre,
+.leaf code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.leaf .record {
+  background: var(--color-surface);
+  padding: 8px 12px;
+  font-size: 16px;
+}
+.record b {
+  color: var(--color-accent);
+  margin-right: 5px;
+}
+.leaf label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+@media (min-width: 800px), (orientation: landscape) and (min-width: 560px) {
+  .manual .workshop {
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    column-gap: clamp(18px, 4vw, 54px);
+  }
+  .workshop .heading,
+  .workshop .pager {
+    grid-column: 1/-1;
+  }
+  .workshop .lesson {
+    gap: clamp(14px, 3dvh, 32px);
+  }
+  .drawing {
+    max-height: 65dvh;
+    align-self: center;
+    height: 100%;
+  }
+  .workshop .primary {
+    min-height: 54px;
+  }
+  .pager {
+    grid-template-columns: minmax(120px, 200px) 1fr minmax(120px, 200px);
+  }
+}
+@media (max-width: 480px), (max-height: 690px) {
+  .manual .mast {
+    gap: 5px;
+  }
+  .manual .brand {
+    font-size: 18px;
+  }
+  .manual button,
+  .manual .btn {
+    padding-inline: 9px;
+  }
+  .manual .tema {
+    padding: 0;
+  }
+  .manual .pager {
+    gap: 4px;
+    font-size: 15px;
+  }
+  .manual .pager label {
+    font-size: 13px;
+  }
+  .heading a,
+  .heading .btn {
+    font-size: 14px;
+  }
+  .reader .leaf {
+    font-size: 16px;
+    gap: 9px;
+  }
+}
+@media (max-height: 785px), (max-width: 355px) {
+  .manual {
+    --space: 8px;
+  }
+  .manual .mast {
+    padding-block: 4px;
+  }
+  .workshop .lesson {
+    gap: 7px;
+  }
+  .lesson p {
+    font-size: 16px;
+  }
+  .lesson h2 {
+    font-size: 23px;
+  }
+  .catalog .family li,
+  .catalog .family li:target {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .catalog .family p {
+    margin: 2px 0;
+  }
+  .catalog .note {
+    padding: 4px 6px;
+  }
+  .catalog .search label {
+    gap: 2px;
+    font-size: 14px;
+  }
+  .catalog .family h2 {
+    padding-bottom: 4px;
+  }
+  .sheet {
+    padding: 10px;
+  }
+  .sheet nav,
+  .sheet .quick,
+  .sheet footer {
+    font-size: 14px;
+  }
+}
+@media (max-width: 355px) {
+  .manual .brand svg {
+    width: 22px;
+  }
+  .manual .pager label {
+    font-size: 12px;
+  }
+  .manual .pager button {
+    padding-inline: 3px;
+  }
+  .manual .heading h1 {
+    font-size: 20px;
+  }
+  .manual .heading a {
+    font-size: 13px;
+  }
+  .catalog .search select {
+    font-size: 14px;
+    padding-inline: 3px;
+  }
+  .manual #preview .actions {
+    font-size: 14px;
+  }
+}
+
+.view.robot img {
+  transform: translateY(-5%) scale(1.23);
+}
+.view.robot {
+  overflow: clip;
+}
+.workshop progress {
+  appearance: none;
+  border: none;
+  background: var(--color-line);
+  height: 5px;
+}
+.workshop progress::-webkit-progress-bar {
+  background: var(--color-line);
+}
+.workshop progress::-webkit-progress-value {
+  background: var(--color-accent);
+}
+.workshop .next:enabled {
+  color: var(--color-text);
+  background: none;
+  border-color: var(--color-muted);
+}
+@media (max-height: 615px) {
+  .manual .catalog {
+    --space: 5px;
+  }
+  .catalog .search label {
+    gap: 0;
+  }
+  .catalog .family code {
+    display: none;
+  }
+  .catalog .note {
+    font-size: 13px;
+  }
+}
+@media (orientation: landscape) and (max-height: 510px) and (min-width: 560px) {
+  .manual .catalog {
+    grid-template-columns: 40% 1fr;
+    grid-template-rows: auto auto 1fr auto auto;
+    column-gap: 16px;
+  }
+  .catalog .heading,
+  .catalog .pager {
+    grid-column: 1/-1;
+  }
+  .catalog .search {
+    grid-template-columns: 1fr;
+  }
+  .catalog .pieceList {
+    grid-column: 2;
+    grid-row: 2/5;
+  }
+  .catalog .heading {
+    justify-content: start;
+    gap: 16px;
+  }
+  .catalog .extras {
+    gap: 4px;
+  }
+  .catalog .extras > * {
+    font-size: 14px;
+  }
+  .catalog .heading h1 {
+    font-size: 20px;
+  }
+  .catalog .family h2 {
+    display: none;
+  }
+  .catalog .family li,
+  .catalog .family li:target {
+    padding: 0;
+    gap: 4px;
+  }
+}
+.manual:has(.reader) {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.reader .leaf {
+  min-height: 0;
+}
+.leaf .cue {
+  color: var(--color-accent);
+  font: 600 0.94rem var(--font-sans);
+  letter-spacing: 0.025em;
+}
+.manual input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}

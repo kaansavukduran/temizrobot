@@ -1,3 +1,5 @@
+window.adimModu =
+  !new URLSearchParams(location.search).has("liste") && !!document.querySelector(".guide,.family,.metin");
 (() => {
   const $ = (s) => document.querySelector(s),
     all = (s) => Array.from(document.querySelectorAll(s));
@@ -60,7 +62,7 @@
     update();
   });
   const search = $(".search");
-  if (search) {
+  if (search && !window.adimModu) {
     const input = $(".search input"),
       method = $(".search select");
     const normalize = (s) =>
@@ -102,7 +104,7 @@
       toc.append(a);
     }
     // Küçük ekranda uzun listelerde de bir bölüme doğrudan atlanabilsin.
-    if (toc.children.length) {
+    if (!window.adimModu && toc.children.length) {
       const menu = document.createElement("details");
       menu.className = "mobileToc";
       menu.innerHTML = "<summary>Bu sayfada</summary>";
@@ -123,7 +125,7 @@
       }
     }
     for (const h of all(".metin h2")) {
-      if (!/^(Kaynaklar|Kararlar|Terimler)\b/.test(h.textContent)) continue;
+      if (window.adimModu || !/^(Kaynaklar|Kararlar|Terimler)\b/.test(h.textContent)) continue;
       const more = document.createElement("details");
       const summary = document.createElement("summary");
       summary.textContent = h.textContent;
@@ -165,6 +167,7 @@
       if (details) details.open = true;
       target.scrollIntoView();
     }
+    if (window.adimModu) return;
     addEventListener("hashchange", reveal);
     reveal();
   }

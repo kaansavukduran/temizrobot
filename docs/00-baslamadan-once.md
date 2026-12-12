@@ -12,7 +12,9 @@ Başlangıçta rehberi telefonundan okuyabilirsin. Yazılımı yüklemek için b
 
 Robot sert zemin içindir. Merdiven önünü kapat. Cihazı gözetimsiz kullanma. Önce masada modülleri dene, sonra gövdeye tak. Hazır kodu Aşama 15'te yükleyeceksin.
 
-[Tüm aşamalar](../index.html#rehber) sayfasındaki kutulardan bitirdiklerini işaretle. İlerleme sadece bu tarayıcıda tutulur. Site verilerini silersen işaretler de silinir.
+Alt sıradaki **Geri** ve **İleri** ile sayfaları çevir. Üst listeden konu seçebilir, alttaki sayfa numarasına dokunarak sayfa atlayabilirsin. **Menü → Tümünü listele** ile metnin tamamını açabilirsin.
+
+Aşamayı bitirince son sayfadaki kutuyu işaretle. [Ana ekranda](../index.html#rehber) **Aşamalar** ile önceki bir aşamaya dönebilirsin. İlerleme sadece bu tarayıcıda tutulur. Site verilerini silersen işaretler de silinir.
 
 ## Bir adım nasıl okunur
 

@@ -40,7 +40,7 @@ const row = (
 ) => `<li id="${p.id}" data-part data-key="${p.group} ${p.id} ${p.model} ${p.name} ${p.material}" ${p.resin ? "data-resin" : ""}>
 <div><h3>${p.name}</h3><code>${p.id}.stl</code><p>${size(p)} · 1 adet</p>
 <a href="../visuals/13-govde-3b.html#${p.model}">Robotta göster</a> · <a href="../docs/13-govde.html#montaj-${p.step}">Adım 13.${p.step}</a></div>
-<div><strong>${settings(p)}</strong><p>Tablada ${p.face.toLocaleLowerCase("tr")} · Destek: ${p.support}</p>
+<div><strong>Filament · ${settings(p)}</strong><p>Tablada ${p.face.toLocaleLowerCase("tr")} · Destek: ${p.support}</p>
 ${p.resin ? '<a href="rehber.html#recine">Reçine adayı · deneysel</a>' : ""}
 ${p.group === "G8" ? '<strong class="warn">Önce fırça göbeğini ölç. Bu model 5 mm içindir.</strong>' : ""}</div>
 <div class="downloads"><button type="button" hidden data-preview="${p.id}" aria-label="${p.name} 3B önizleme">3B incele</button>

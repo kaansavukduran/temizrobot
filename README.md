@@ -47,7 +47,9 @@ Bu depo, evde kendi temizlik robotunu yapman için adım adım bir rehberdir. Re
 
 ## Resimli rehber
 
-Figürler ve 3B modeller GitHub Pages sitesindedir: <https://kaansavukduran.github.io/temizrobot/>. Rehberdeki görsellere dokunarak çizimleri ve etkileşimli modelleri açabilirsin.
+[Yapım rehberini aç](https://kaansavukduran.github.io/temizrobot/). **Rehbere başla** ile ilk aşamaya gir. **Geri** ve **İleri** ile sayfaları çevir. Ortadaki sayfa numarasına dokunarak istediğin sayfaya geçebilirsin. Tüm metni okumak veya yazdırmak için **Menü → Tümünü listele** seçeneğini kullan.
+
+Ana ekrandaki **Aşamalar** ile doğrudan bir aşamaya geçebilirsin. **Ara** ile parça adı veya kodu bul. **Baskı dosyaları** sayfasında tek bir STL veya 40 parçalık ZIP setini indir.
 
 ## Aşamalar
 
