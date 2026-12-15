@@ -115,6 +115,7 @@ body.model-view { display:flex; flex-direction:column; height:100dvh; --acc:#89e
 
 function start(E) {
   const stage = document.getElementById("stage");
+  const heal = healer(E, stage);
   const st = document.createElement("style"); st.textContent = CSS; document.head.append(st);
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.id = "balonCizgi";
   svg.innerHTML = `<line stroke-width="1.5" /><circle r="4" />`;
@@ -137,6 +138,7 @@ function start(E) {
   const header = stage.querySelector("header");
   const bar = document.getElementById("bar");
   const library = document.createElement("button");
+  library.id = "btnAyrinti";   // denetim betiği (check.mjs) ayrıntı panelini bu kimlikle açar
   const picker = document.createElement("select");
   picker.id = "pickPart";
   picker.setAttribute("aria-label", "Parça seç");
@@ -225,6 +227,7 @@ function start(E) {
       document.body.classList.toggle("balon-acik", b.classList.contains("acik"));
       mb.setAttribute("aria-pressed", String(S.step !== null));
     }
+    heal();
     if (id && P.get(id) && b.classList.contains("acik")) {
       const obj = P.get(id).obj;
       obj.updateWorldMatrix(true, true);
@@ -232,7 +235,10 @@ function start(E) {
       const W = stage.clientWidth, H = stage.clientHeight;
       const px = ((v.x + 1) / 2) * W, py = ((1 - v.y) / 2) * H;
       const narrow = W <= 820;
-      if (!narrow) {
+      // Sahne gizliyse (Ayrıntılar paneli) ya da konum hesaplanamıyorsa çizgiyi gizle. Geçersiz (NaN) değer yazma.
+      const ok = W > 0 && H > 0 && Number.isFinite(px) && Number.isFinite(py);
+      if (!ok) { svg.style.display = "none"; bx = by = null; }
+      if (ok && !narrow) {
         // Başlık ve gezinti çubuğu payı: balon Geri düğmesini örtmez. Alt pay: araç çubuğu.
         const hd = document.querySelector("header");
         const TOP = hd ? Math.max(58, Math.round(hd.getBoundingClientRect().bottom - stage.getBoundingClientRect().top) + 8) : 58, BOT = 72;
@@ -241,18 +247,40 @@ function start(E) {
         let x = px + 40 + w < W - 10 ? px + 40 : px - 40 - w;
         x = Math.min(Math.max(x, 10), W - w - 10);
         const y = Math.max(Math.min(py - h / 2, H - BOT - h), TOP);
-        bx = bx === null ? x : bx + (x - bx) * 0.25; by = by === null ? y : by + (y - by) * 0.25;
+        bx = bx === null || !Number.isFinite(bx) ? x : bx + (x - bx) * 0.25; by = by === null || !Number.isFinite(by) ? y : by + (y - by) * 0.25;
         b.style.left = bx + "px"; b.style.top = by + "px";
         const ex = bx > px ? bx : bx + w, ey = Math.min(Math.max(py, by + 14), by + h - 14);
-        const onScreen = v.z < 1 && px > 0 && px < W && py > 0 && py < H;
-        line.setAttribute("x1", px); line.setAttribute("y1", py); line.setAttribute("x2", ex); line.setAttribute("y2", ey);
-        line.setAttribute("stroke", P.get(id).def.color); dot.setAttribute("cx", px); dot.setAttribute("cy", py); dot.setAttribute("fill", P.get(id).def.color);
+        const onScreen = v.z < 1 && px > 0 && px < W && py > 0 && py < H && Number.isFinite(ex + ey + bx + by);
+        if (onScreen) {
+          line.setAttribute("x1", px); line.setAttribute("y1", py); line.setAttribute("x2", ex); line.setAttribute("y2", ey);
+          line.setAttribute("stroke", P.get(id).def.color); dot.setAttribute("cx", px); dot.setAttribute("cy", py); dot.setAttribute("fill", P.get(id).def.color);
+        }
         svg.style.display = onScreen ? "block" : "none";
       }
     } else svg.style.display = "none";
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+}
+
+// Kamera onarımı: "Ayrıntılar" açıkken sahnenin boyu 0 olur. O sırada kamera hesaplanırsa (montaj adımı, parça seçimi)
+// konum geçersiz (NaN) olur ve modele dönünce sahne boş görünür. Sahne yeniden görününce bütün modeli kadraja al.
+function healer(E, stage) {
+  const { camera, controls, root, THREE } = E;
+  const bad = (v) => !Number.isFinite(v.x + v.y + v.z);
+  return function heal() {
+    if (!stage.clientWidth || !stage.clientHeight) return;
+    if (!Number.isFinite(camera.aspect) || camera.aspect <= 0) { camera.aspect = stage.clientWidth / stage.clientHeight; camera.updateProjectionMatrix(); }
+    if (!bad(camera.position) && !bad(controls.target)) return;
+    root.updateWorldMatrix(true, true);
+    const box = new THREE.Box3().setFromObject(root), c = box.getCenter(new THREE.Vector3());
+    const r = box.getSize(new THREE.Vector3()).length() * 0.5;
+    const v = THREE.MathUtils.degToRad(camera.fov / 2), h = Math.atan(Math.tan(v) * camera.aspect);
+    const dist = (r / Math.sin(Math.min(v, h))) * 1.08;
+    controls.target.copy(c);
+    camera.position.copy(c).addScaledVector(new THREE.Vector3(1.1, 0.75, 1.6).normalize(), dist);
+    camera.updateMatrixWorld(); controls.update?.();
+  };
 }
 
 (function wait() { if (window.__exploded) start(window.__exploded); else setTimeout(wait, 50); })();

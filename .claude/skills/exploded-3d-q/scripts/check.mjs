@@ -89,16 +89,21 @@ if (!flags.has("--no-shots")) {
   await pg.keyboard.press("c"); await pg.waitForTimeout(800);
   await pg.screenshot({ path: `${out}/3-colour-code.png` });
   await pg.keyboard.press("c");
+  // Tek ekran düzeni (visuals/3b/balon.js): alt panel "Ayrıntılar" düğmesinin arkasındadır. Düğme varsa paneli aç.
+  const ayr = await pg.$("#btnAyrinti");
+  if (ayr) { await ayr.click(); await pg.waitForTimeout(400); }
   const first = await pg.$("#parts button.name");
   if (first) { await first.click(); await pg.waitForTimeout(2200); await pg.screenshot({ path: `${out}/4-selected-card.png`, fullPage: true }); }
   await pg.click("#tabBom"); await pg.waitForTimeout(400);
   await pg.screenshot({ path: `${out}/5-bom.png`, fullPage: true });
   await pg.click("#tabBuild"); await pg.waitForTimeout(200);
   await pg.evaluate(() => window.__exploded.setStep(Math.floor(window.__exploded.ORDER.length / 2)));
+  if (ayr) { await ayr.click(); await pg.waitForTimeout(400); }   // montaj adımını modelde göster
   await pg.evaluate(() => scrollTo(0, 0)); await pg.waitForTimeout(2600);
   await pg.screenshot({ path: `${out}/6-assembly-step.png`, fullPage: true });
   await pg.setViewportSize({ width: 390, height: 800 }); await pg.waitForTimeout(1200);
-  await pg.click("#tabPart"); await pg.waitForTimeout(400);
+  if (ayr) { await pg.evaluate(() => window.__exploded.select(window.__exploded.PARTS[0].id, true)); await pg.waitForTimeout(800); }
+  else { await pg.click("#tabPart"); await pg.waitForTimeout(400); }
   await pg.screenshot({ path: `${out}/7-phone.png`, fullPage: true });
 }
 console.log(JSON.stringify({ pageErrors: errs, content, audit, shots: out }, null, 1));
